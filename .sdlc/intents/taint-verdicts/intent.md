@@ -1,6 +1,6 @@
 # Intent — tool-argument taint verdicts
 
-**Status:** review · **Opened:** 2026-12-09 · **Owner:** `@ofri-peretz`
+**Status:** approved · **Opened:** 2026-12-09 · **Owner:** `@ofri-peretz`
 
 ## What is wanted
 ringosec reports a finding on an MCP server only when a tool argument (from the server's declared

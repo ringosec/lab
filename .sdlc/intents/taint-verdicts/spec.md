@@ -1,6 +1,6 @@
 # Design — tool-argument taint verdicts
 
-Intent: [`intent.md`](./intent.md). **Status:** draft.
+Intent: [`intent.md`](./intent.md). **Status:** approved.
 
 ## Requirements
 - R1: A finding needs a source → sink path. The source is a parameter of a tool handler registered

@@ -7,8 +7,11 @@ Every other rule still binds.
 
 ## How we win (business)
 
-A. **Velocity is our most important asset.** We pick whatever ships this week over what scales next
-   year, and we keep the build cheap. A change that slows the loop needs a measured reason.
+A. **Velocity is our edge, and our most important asset.** We pick whatever ships this week over
+   what scales next year, and we keep the build cheap. A change that slows the loop needs a
+   measured reason. We do not try to be impossible to copy: anything we ship can be copied. The
+   bet is that a competitor would rather acquire a team that out-ships them every week than keep
+   chasing it. Velocity is the thing we show them, so we measure it and publish it.
 B. **PLG.** Free, no-signup first use in under a minute, and paid when a team needs freshness,
    history or volume. No sales motion is required to start.
 C. **We sell data.** The product is the verdict and drift record, not a dashboard. Everything else
@@ -44,10 +47,30 @@ E. **We dogfood Interlace OSS.** The verdict engine is our open ESLint security 
    Each one gets the same verdict.
 7. **Smallest thing that works, then measure.** Static JSON on a CDN before a database, and a
    cron before a crawler fleet. Infra arrives when a measured limit is hit, not before.
-8. **The moat is the history, not the code.** Code is open and copyable. A registry-wide,
-   per-version record of tool definitions, findings and drift since day one cannot be copied
-   after the fact. Every tick adds to it.
+8. **The edge is how fast we ship, not what cannot be copied.** Code is open and copyable, and we
+   expect it to be copied. The registry-wide, per-version history of tool definitions, findings
+   and drift grows with every tick, but it is a product of shipping fast, not a wall to hide
+   behind. Nothing is justified by "no one else can do this".
 9. **A milestone is done when it is public.** A number in a private file does not count.
+
+## How we know (every value is measured)
+
+The values are what drive the company, so each one has a number. Two numbers sit above them all:
+**free-tier adoption** and **revenue**. A value with no number is a slogan; if a row reads "not
+yet", getting that number is the next piece of work on it. Adoption is counted from what we see
+anyway (request counts, installs, issued keys), never from who the user is (rule 5).
+
+| Driver | Number | Source |
+| --- | --- | --- |
+| Free-tier adoption | weekly verdict requests; weekly distinct API keys; npm + Action installs | CDN/API counts, npm, GitHub. Not yet |
+| Revenue | MRR, paying teams, free→paid conversion | Stripe. Not yet |
+| A Velocity | intent→shipped lead time; PRs merged per week; median PR open→merge | git + `gh`. Not yet scripted |
+| B PLG | seconds from zero to first verdict, no signup | CI smoke test. Not yet |
+| C Data | servers × versions with a verdict; tick freshness (hours) | `data/` row counts |
+| D Channels | channels live (npm, PyPI, crates, Go, GHA, CI, MCP, CLI, API); days to add one | release log |
+| E Dogfood | Interlace PRs merged that ringosec needed | `gh` search |
+| 1–3 Trust | strict precision per rule on ≥20 hand-verified findings | `check-precision.mjs` |
+| 5 No telemetry | user-identifying fields collected (must stay 0) | data contract review |
 
 Kill criteria (from the plan; rechecked every loop tick):
 - Strict precision of 50% or more cannot be reached on 20+ hand-verified findings.
