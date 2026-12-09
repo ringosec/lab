@@ -1,10 +1,9 @@
-import mcp from 'eslint-plugin-mcp-sdk-security';
-import node from 'eslint-plugin-node-security';
-import sc from 'eslint-plugin-secure-coding';
-const rec = (p) => p.configs?.recommended ?? p.configs?.['flat/recommended'] ?? {};
+// Oracle config: the MCP taint rules only (spec taint-verdicts R6). MCP_PLUGIN points at an
+// unpublished build, e.g. the eslint worktree's packages/eslint-plugin-mcp-sdk-security/dist/src/index.js.
+const mcp = (await import(process.env.MCP_PLUGIN ?? 'eslint-plugin-mcp-sdk-security')).default;
 export default [
   { ignores: ['**/node_modules/**', '**/*.min.js', '**/*.map'] },
   { files: ['**/*.{js,mjs,cjs}'], languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
     linterOptions: { reportUnusedDisableDirectives: 'off' } },
-  rec(mcp), rec(node), rec(sc),
+  mcp.configs?.recommended ?? mcp.configs?.['flat/recommended'],
 ];

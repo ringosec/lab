@@ -1,313 +1,323 @@
 [
  {
-  "server": "io.github.USHIKUNDESUYO/shiwake-mcp",
-  "pkg": "shiwake-mcp",
-  "version": "0.3.1"
- },
- {
-  "server": "io.github.mimo-3/mcp-imagenate",
-  "pkg": "mcp-imagenate",
-  "version": "0.1.5"
- },
- {
-  "server": "io.github.ranklancer/pihole-mcp",
-  "pkg": "@ranklancer/pihole-mcp",
-  "version": "0.2.0"
- },
- {
-  "server": "ai.klype/klype",
-  "pkg": "klype-mcp",
+  "server": "io.github.mrfentmen/dhall-mcp",
+  "pkg": "@mrfentmen/dhall-mcp",
   "version": "1.0.0"
  },
  {
-  "server": "io.github.pipeworx-io/ia-dmv",
-  "pkg": "@pipeworx/mcp-ia-dmv",
-  "version": "0.2.1"
+  "server": "io.github.thevrus/marklayer",
+  "pkg": "marklayer-mcp",
+  "version": "0.6.2"
  },
  {
-  "server": "io.github.ArtyKOMarkets/warda",
-  "pkg": "@warda_protocol/mcp",
-  "version": "0.4.2"
- },
- {
-  "server": "io.github.jmshinhwa/connection-string-secret-audit",
-  "pkg": "@readystack/connection-string-secret-audit",
+  "server": "com.serpdive/serpdive-mcp",
+  "pkg": "serpdive-mcp",
   "version": "0.1.4"
  },
  {
-  "server": "io.github.pipeworx-io/sfda-drugs",
-  "pkg": "@pipeworx/mcp-sfda-drugs",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.infoinlet-marketplace/mcp-stripe",
-  "pkg": "@infoinlet/mcp-stripe",
-  "version": "0.1.1"
- },
- {
-  "server": "io.github.CloudCorpRecords/readmeaudit",
-  "pkg": "@reneturcios/readmeaudit",
-  "version": "0.1.0"
- },
- {
-  "server": "io.github.mrfentmen/vb6-mcp",
-  "pkg": "@mrfentmen/vb6-mcp",
+  "server": "io.github.mrfentmen/grain-mcp",
+  "pkg": "@mrfentmen/grain-mcp",
   "version": "1.0.0"
  },
  {
-  "server": "io.github.YogiAdhik/civicrm-mcp",
-  "pkg": "civicrm-mcp",
-  "version": "0.1.2"
+  "server": "io.github.eins78/meteoswiss-mcp",
+  "pkg": "meteoswiss-mcp",
+  "version": "2.0.2"
  },
  {
-  "server": "io.github.SHREESHMAN/lineupify",
-  "pkg": "lineupify-mcp",
+  "server": "io.github.mmohrx/spurlos",
+  "pkg": "spurlos",
   "version": "0.6.0"
  },
  {
-  "server": "com.wensity/mcp",
-  "pkg": "@wensity/mcp",
-  "version": "0.1.7"
+  "server": "io.github.earonesty/boxpdf-html",
+  "pkg": "boxpdf-html",
+  "version": "1.7.0"
  },
  {
-  "server": "io.github.gamaze-labs/hicortex",
-  "pkg": "@gamaze/hicortex",
-  "version": "0.29.9"
+  "server": "io.github.RLabs-Inc/gemini-mcp",
+  "pkg": "@rlabs-inc/gemini-mcp",
+  "version": "0.7.1"
  },
  {
-  "server": "io.github.mrfentmen/tandem-bike-guide-mcp",
-  "pkg": "@mrfentmen/tandem-bike-guide-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.mrfentmen/water-tds-brew-guide-mcp",
-  "pkg": "@mrfentmen/water-tds-brew-guide-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.talonicdev/talonic-mcp",
-  "pkg": "@talonic/mcp",
-  "version": "0.1.113"
- },
- {
-  "server": "io.github.littleblakew/msds-chain",
-  "pkg": "msds-chain-mcp",
-  "version": "1.5.13"
- },
- {
-  "server": "io.github.mrfentmen/edl-cmx3600-mcp",
-  "pkg": "@mrfentmen/edl-cmx3600-mcp",
+  "server": "io.github.yuvrajangadsingh/brandmd",
+  "pkg": "brandmd",
   "version": "1.0.1"
  },
  {
-  "server": "io.github.pipeworx-io/app-reviews",
-  "pkg": "@pipeworx/mcp-app-reviews",
-  "version": "0.1.0"
+  "server": "io.github.open-finding-s4/mcp-open-finding-s3",
+  "pkg": "open-finding-3",
+  "version": "0.2.2"
  },
  {
-  "server": "io.github.codeurali/dataverse",
-  "pkg": "mcp-dataverse",
-  "version": "0.7.10"
- },
- {
-  "server": "io.github.thunderphone/thunderphone",
-  "pkg": "@thunderphone/mcp",
-  "version": "0.1.0"
- },
- {
-  "server": "io.github.bartholomej/node-csfd-api",
-  "pkg": "node-csfd-api",
-  "version": "5.19.0"
- },
- {
-  "server": "io.github.mrfentmen/hoon-mcp",
-  "pkg": "@mrfentmen/hoon-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.mrfentmen/traceql-mcp",
-  "pkg": "@mrfentmen/traceql-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.pipeworx-io/wipo-ipc",
-  "pkg": "@pipeworx/mcp-wipo-ipc",
+  "server": "io.github.pipeworx-io/quran",
+  "pkg": "@pipeworx/mcp-quran",
   "version": "0.2.1"
  },
  {
-  "server": "io.github.5dive-ai/5dive-mcp",
-  "pkg": "@5dive/mcp",
-  "version": "0.3.0"
+  "server": "io.github.aivigator-ai/open-finding-s6",
+  "pkg": "open-finding-5",
+  "version": "2.0.4"
  },
  {
-  "server": "io.github.netchuu/tinkercad-circuits-mcp",
-  "pkg": "tinkercad-circuits-mcp",
-  "version": "0.1.0"
+  "server": "io.github.mrfentmen/seattle-ferry-commute-sim-mcp",
+  "pkg": "@mrfentmen/seattle-ferry-commute-sim-mcp",
+  "version": "1.0.0"
  },
  {
-  "server": "io.github.SuperAgentic/spines",
-  "pkg": "@spines/mcp-server",
+  "server": "io.github.yaminbkk/nexusmem",
+  "pkg": "nexusmem",
+  "version": "0.10.5"
+ },
+ {
+  "server": "ai.circulara/plugin",
+  "pkg": "@circulara/plugin",
+  "version": "0.1.2"
+ },
+ {
+  "server": "io.github.mrfentmen/goose-mcp",
+  "pkg": "goose-mcp",
   "version": "1.1.0"
  },
  {
-  "server": "io.github.CloudCorpRecords/lettzalens",
-  "pkg": "@reneturcios/lettzalens",
-  "version": "0.1.0"
+  "server": "io.github.jmshinhwa/en16931-einvoice-lint",
+  "pkg": "@readystack/en16931-einvoice-lint",
+  "version": "1.0.4"
  },
  {
-  "server": "io.github.mrfentmen/st-patricks-guide-mcp",
-  "pkg": "@mrfentmen/st-patricks-guide-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.Open-Cosmic-Software/nyxmix",
-  "pkg": "nyxmix",
-  "version": "0.1.0"
- },
- {
-  "server": "io.github.snayyar00/webability",
-  "pkg": "@webability/mcp",
-  "version": "1.12.0"
- },
- {
-  "server": "io.github.tareq7/muslim-prayer-mcp",
-  "pkg": "muslim-prayer-mcp",
-  "version": "1.1.1"
- },
- {
-  "server": "io.github.krax1337/mcp-server-zenmoney",
-  "pkg": "mcp-server-zenmoney",
+  "server": "io.github.mrfentmen/sibelius-mcp",
+  "pkg": "@mrfentmen/sibelius-mcp",
   "version": "1.0.1"
  },
  {
-  "server": "io.github.mrfentmen/traccar-mcp",
-  "pkg": "traccar-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "com.renzojohnson/bigquery-mcp",
-  "pkg": "@renzo.johnson/bigquery-mcp",
-  "version": "26.11.14"
- },
- {
-  "server": "io.github.mrfentmen/mailgun-mcp",
-  "pkg": "mailgun-mcp",
+  "server": "io.github.jmshinhwa/agentforce-action-audit",
+  "pkg": "@readystack/agentforce-action-audit",
   "version": "1.0.1"
  },
  {
-  "server": "io.github.pipeworx-io/entso-e",
-  "pkg": "@pipeworx/mcp-entso-e",
+  "server": "io.github.nolindnaidoo/dates-le",
+  "pkg": "dates-le-mcp",
+  "version": "2.5.0"
+ },
+ {
+  "server": "net.storelift/storelift",
+  "pkg": "storelift-mcp",
+  "version": "1.7.0"
+ },
+ {
+  "server": "io.github.mrfentmen/wine-glass-care-polish-plan-mcp",
+  "pkg": "@mrfentmen/wine-glass-care-polish-plan-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "com.darkradar/mcp",
+  "pkg": "darkradar-mcp",
+  "version": "0.8.4"
+ },
+ {
+  "server": "io.github.mrfentmen/jet-lag-plan-mcp",
+  "pkg": "@mrfentmen/jet-lag-plan-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.pipeworx-io/ecfr",
+  "pkg": "@pipeworx/mcp-ecfr",
   "version": "0.2.1"
  },
  {
-  "server": "io.form/formio-mcp",
-  "pkg": "@formio/mcp",
+  "server": "io.github.namyunsu/crewdroid",
+  "pkg": "crewdroid",
+  "version": "0.2.7"
+ },
+ {
+  "server": "io.github.bytebase/dbhub",
+  "pkg": "@bytebase/dbhub",
+  "version": "2.1.0"
+ },
+ {
+  "server": "io.github.kesslerio/attio-mcp-server",
+  "pkg": "attio-mcp",
+  "version": "3.0.0"
+ },
+ {
+  "server": "io.github.pipeworx-io/ai-feeds",
+  "pkg": "@pipeworx/mcp-ai-feeds",
+  "version": "0.2.1"
+ },
+ {
+  "server": "io.github.jmshinhwa/dora-register-lint",
+  "pkg": "@readystack/dora-register-lint",
   "version": "1.0.1"
  },
  {
-  "server": "io.github.Aelethion/agentsocks",
-  "pkg": "agentsocks",
-  "version": "0.4.0"
+  "server": "io.github.miller-joe/comfyui-mcp",
+  "pkg": "@miller-joe/comfyui-mcp",
+  "version": "0.2.1"
  },
  {
-  "server": "io.github.ChocoData-com/amazon-scraper-api-mcp",
-  "pkg": "amazon-scraper-api-mcp",
-  "version": "0.1.4"
+  "server": "io.github.pipeworx-io/moldova-tenders",
+  "pkg": "@pipeworx/mcp-moldova-tenders",
+  "version": "0.2.1"
  },
  {
-  "server": "com.newlyfiled/newly-filed",
-  "pkg": "newly-filed-mcp",
-  "version": "0.5.1"
+  "server": "io.github.pipeworx-io/shovels",
+  "pkg": "@pipeworx/mcp-shovels",
+  "version": "0.2.2"
  },
  {
-  "server": "io.github.nickjlamb/pubcrawl",
-  "pkg": "@pharmatools/pubcrawl",
-  "version": "2.10.5"
+  "server": "io.github.pdfmonkey/pdfmonkey-mcp",
+  "pkg": "pdfmonkey-mcp-server",
+  "version": "1.0.1"
  },
  {
-  "server": "io.github.mrfentmen/uiua-mcp",
-  "pkg": "@mrfentmen/uiua-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.mrfentmen/resumes-cover-note-draft-sim-mcp",
-  "pkg": "@mrfentmen/resumes-cover-note-draft-sim-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.Christopher-AS/riv-mcp",
-  "pkg": "@riv-io/mcp",
-  "version": "0.4.1"
- },
- {
-  "server": "com.mambabuilt/mcp-multi-platform-social-posts-comments",
-  "pkg": "@mambalabsdev/mcp-multi-platform-social-posts-comments",
-  "version": "1.1.1"
- },
- {
-  "server": "com.squawkflow.mcp/market-structure",
-  "pkg": "squawkflow-mcp",
-  "version": "0.3.0"
- },
- {
-  "server": "io.github.woodpeng/mindmax",
-  "pkg": "@mindmax/mcp",
+  "server": "io.github.Fisher521/bookmarks-lifecycle",
+  "pkg": "bookmarks-lifecycle",
   "version": "0.2.0"
  },
  {
-  "server": "io.github.Shangri-la-0428/psyche-ai",
-  "pkg": "psyche-ai",
-  "version": "9.2.2"
- },
- {
-  "server": "io.github.gridinsoft/inspector",
-  "pkg": "@gridinsoft/mcp-inspector",
-  "version": "1.1.1"
- },
- {
-  "server": "io.github.traviswye/contextatlas",
-  "pkg": "contextatlas",
-  "version": "1.0.1"
- },
- {
-  "server": "io.github.AutomateLab-tech/citation-intelligence",
-  "pkg": "@automatelab/citation-intelligence",
-  "version": "0.13.0"
- },
- {
-  "server": "com.bisibility/mcp",
-  "pkg": "@bisibility/mcp",
-  "version": "0.20.0"
- },
- {
-  "server": "io.github.AgentAnycast/agentanycast",
-  "pkg": "agentanycast",
-  "version": "0.3.2"
- },
- {
-  "server": "io.github.isokron-ai/mcp-check",
-  "pkg": "@isokron/mcp-check",
-  "version": "1.4.0"
- },
- {
-  "server": "com.parkerfawcett/rebuild-dossier",
-  "pkg": "rebuild-dossier",
-  "version": "0.2.15"
- },
- {
-  "server": "io.scorecard/mcp",
-  "pkg": "scorecard-ai-mcp",
-  "version": "2.1.1"
- },
- {
-  "server": "io.github.mrfentmen/webidl-mcp",
-  "pkg": "@mrfentmen/webidl-mcp",
+  "server": "io.github.mrfentmen/tsa-precheck-guide-mcp",
+  "pkg": "@mrfentmen/tsa-precheck-guide-mcp",
   "version": "1.0.0"
  },
  {
-  "server": "io.github.imviky-ctrl/tickerr",
-  "pkg": "tickerr-mcp",
+  "server": "com.pulsemcp/gcs",
+  "pkg": "gcs-google-mcp-server",
+  "version": "0.1.14"
+ },
+ {
+  "server": "io.github.RishabhKodes/prexist",
+  "pkg": "prexist",
+  "version": "1.0.2"
+ },
+ {
+  "server": "io.github.toolstem/toolstem-sec-mcp-server",
+  "pkg": "toolstem-sec-mcp-server",
+  "version": "0.1.9"
+ },
+ {
+  "server": "io.github.kaaustubh/project-memory-mcp",
+  "pkg": "@kaaustubh/project-memory-mcp",
+  "version": "1.6.0"
+ },
+ {
+  "server": "io.github.pipeworx-io/nih-supplements",
+  "pkg": "@pipeworx/mcp-nih-supplements",
+  "version": "0.2.1"
+ },
+ {
+  "server": "io.github.mrfentmen/hip-mcp",
+  "pkg": "@mrfentmen/hip-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "com.maxialchain/maxialchain",
+  "pkg": "maxialchain-mcp",
+  "version": "0.1.5"
+ },
+ {
+  "server": "io.github.josediegorobles/preflight-checks",
+  "pkg": "@joserobles/preflight-mcp",
+  "version": "0.4.0"
+ },
+ {
+  "server": "com.gscmagic/gsc-magic",
+  "pkg": "gsc-magic-mcp",
+  "version": "0.1.0"
+ },
+ {
+  "server": "io.github.SerpstatGlobal/llm-brand-monitor",
+  "pkg": "@serpstat/llm-brand-monitor-mcp",
   "version": "1.0.1"
+ },
+ {
+  "server": "io.github.mac-from-mcs/qrlifetime",
+  "pkg": "qrlifetime-mcp",
+  "version": "1.0.1"
+ },
+ {
+  "server": "io.github.haoyun18881-beep/universal-brute-workpack",
+  "pkg": "universal-brute-workpack",
+  "version": "0.1.4"
+ },
+ {
+  "server": "io.github.mrfentmen/homebrew-beer-guide-mcp",
+  "pkg": "@mrfentmen/homebrew-beer-guide-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.bromoket/x64dbg",
+  "pkg": "x64dbg-mcp-server",
+  "version": "2.3.0"
+ },
+ {
+  "server": "io.github.calasdan-sketch/monomem",
+  "pkg": "monomem",
+  "version": "1.10.0"
+ },
+ {
+  "server": "io.github.mrfentmen/libraries-holds-list-queue-plan-mcp",
+  "pkg": "@mrfentmen/libraries-holds-list-queue-plan-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.pyas/mcp",
+  "pkg": "@pyas/mcp",
+  "version": "1.0.2"
+ },
+ {
+  "server": "com.elopstudio.aiwave/ai-wave",
+  "pkg": "@elopstudio/ai-wave-mcp",
+  "version": "1.1.0"
+ },
+ {
+  "server": "io.github.pipeworx-io/tenor",
+  "pkg": "@pipeworx/mcp-tenor",
+  "version": "0.2.1"
+ },
+ {
+  "server": "io.github.daleweaver1981/dealflow-mcp",
+  "pkg": "dealflow-mcp",
+  "version": "0.3.0"
+ },
+ {
+  "server": "io.github.i-m-arul/cricketstudio-mcp",
+  "pkg": "cricketstudio-mcp",
+  "version": "1.0.2"
+ },
+ {
+  "server": "io.github.CloudCorpRecords/prbody",
+  "pkg": "@reneturcios/prbody",
+  "version": "0.1.0"
+ },
+ {
+  "server": "io.github.openmerit-ai/openmerit",
+  "pkg": "openmerit",
+  "version": "0.6.1"
+ },
+ {
+  "server": "io.github.mrfentmen/resumes-reference-list-ready-cost-mcp",
+  "pkg": "@mrfentmen/resumes-reference-list-ready-cost-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.rockdesk/rockdesk",
+  "pkg": "rockdesk-mcp",
+  "version": "1.0.28"
+ },
+ {
+  "server": "io.github.mrfentmen/apl-mcp",
+  "pkg": "@mrfentmen/apl-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.proompteng/bilig-workpaper",
+  "pkg": "@bilig/workpaper",
+  "version": "1.1.0"
+ },
+ {
+  "server": "io.github.CloudCorpRecords/envdoctor",
+  "pkg": "@reneturcios/envdoctor",
+  "version": "0.1.0"
  },
  {
   "server": "net.spintax/mcp",
@@ -315,688 +325,683 @@
   "version": "0.4.4"
  },
  {
-  "server": "io.github.zachshallbetter/adobe-mcp-premiere",
-  "pkg": "adobe-mcp-premiere",
-  "version": "0.2.0"
+  "server": "io.github.friendlygeorge/jira-mcp-server",
+  "pkg": "@supernova123/jira-mcp-server",
+  "version": "1.0.0"
  },
  {
-  "server": "io.github.agikits/agentkit",
-  "pkg": "@agikits/agentkit",
-  "version": "0.5.2"
+  "server": "io.github.jarekpiot/provenonce",
+  "pkg": "@provenonce/mcp",
+  "version": "1.1.4"
  },
  {
-  "server": "io.github.skill-federation/skillfed-mcp",
-  "pkg": "skillfed-mcp",
-  "version": "0.1.3"
+  "server": "io.github.mrfentmen/lip-balm-recipe-mcp",
+  "pkg": "@mrfentmen/lip-balm-recipe-mcp",
+  "version": "1.0.0"
  },
  {
-  "server": "io.github.CloudCorpRecords/cloudsuite",
-  "pkg": "@reneturcios/cloudsuite",
-  "version": "0.1.0"
+  "server": "io.github.mrfentmen/anthem-claim-tracker-mcp",
+  "pkg": "@mrfentmen/anthem-claim-tracker-mcp",
+  "version": "1.0.0"
  },
  {
-  "server": "io.github.mharnett/gtm-ga4",
-  "pkg": "mcp-gtm-ga4",
-  "version": "1.3.2"
+  "server": "io.github.nonameuserd/paybond",
+  "pkg": "@paybond/kit",
+  "version": "0.12.16"
  },
  {
-  "server": "io.github.mysterekkk/commerceweave-mcp",
-  "pkg": "commerceweave-mcp",
-  "version": "0.3.0"
+  "server": "io.github.mrfentmen/flood-mcp",
+  "pkg": "flood-mcp",
+  "version": "1.0.0"
  },
  {
-  "server": "io.github.aliboIly/tripwire",
-  "pkg": "tripwire-roblox",
-  "version": "0.2.5"
+  "server": "io.github.ObscuritySRL/bun-uia",
+  "pkg": "bun-uia",
+  "version": "1.9.1"
  },
  {
-  "server": "io.github.bezata/kobsidian-mcp",
-  "pkg": "kobsidian-mcp",
-  "version": "0.2.1"
+  "server": "io.github.pipeworx-io/walkscore",
+  "pkg": "@pipeworx/mcp-walkscore",
+  "version": "0.2.2"
  },
  {
-  "server": "io.github.Eronmmer/bloomfilter",
-  "pkg": "@bloomfilter/mcp-server",
+  "server": "io.github.swnotmetal/koma-core-mcp",
+  "pkg": "koma-core-mcp",
   "version": "0.1.1"
  },
  {
-  "server": "io.github.mrfentmen/openaire-mcp",
-  "pkg": "@mrfentmen/openaire-mcp",
-  "version": "1.0.1"
- },
- {
-  "server": "io.synthnet/mcp",
-  "pkg": "@synthnet/mcp",
-  "version": "0.2.3"
- },
- {
-  "server": "io.github.pipeworx-io/valorant",
-  "pkg": "@pipeworx/mcp-valorant",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.jmshinhwa/ingress-nginx-retirement-lint",
-  "pkg": "@readystack/ingress-nginx-retirement-lint",
-  "version": "1.0.4"
- },
- {
-  "server": "io.github.GeiserX/pumperly-mcp",
-  "pkg": "pumperly-mcp",
-  "version": "0.2.3"
- },
- {
-  "server": "io.github.lidless-labs/proxmox-mcp",
-  "pkg": "@solomonneas/proxmox-mcp",
-  "version": "0.13.2"
- },
- {
-  "server": "io.github.mrfentmen/moving-diy-utility-transfer-dates-track-mcp",
-  "pkg": "@mrfentmen/moving-diy-utility-transfer-dates-track-mcp",
+  "server": "io.github.mrfentmen/lawn-mower-blade-mcp",
+  "pkg": "@mrfentmen/lawn-mower-blade-mcp",
   "version": "1.0.0"
  },
  {
-  "server": "io.github.ShivaSingh9927/qampi",
-  "pkg": "@qampi/mcp-server",
-  "version": "0.2.0"
+  "server": "io.github.Sagargupta16/orrery",
+  "pkg": "@sagargupta1610/orrery",
+  "version": "0.12.2"
  },
  {
-  "server": "io.github.mrfentmen/vocal-warmup-audit-mcp",
-  "pkg": "@mrfentmen/vocal-warmup-audit-mcp",
+  "server": "io.github.cvelasquez/mcp-sqlserver",
+  "pkg": "@cevelas/mcp-sqlserver",
+  "version": "3.3.0"
+ },
+ {
+  "server": "io.github.mrfentmen/procfile-mcp",
+  "pkg": "@mrfentmen/procfile-mcp",
   "version": "1.0.0"
  },
  {
-  "server": "io.github.sandovalrr/project-context",
-  "pkg": "@sandovalrr/project-context-mcp",
-  "version": "0.4.0"
+  "server": "io.github.apireno/domshell",
+  "pkg": "@apireno/domshell",
+  "version": "2.0.12"
  },
  {
-  "server": "io.github.mrfentmen/lawn-doctor-schedule-mcp",
-  "pkg": "@mrfentmen/lawn-doctor-schedule-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.RectaBuild/recta",
-  "pkg": "@recta/mcp",
-  "version": "0.1.16"
- },
- {
-  "server": "io.github.mrfentmen/zap-mcp",
-  "pkg": "@mrfentmen/zap-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.hans6883/cert-atlas",
-  "pkg": "cert-atlas-mcp",
-  "version": "1.3.0"
- },
- {
-  "server": "io.github.mrfentmen/chain-lube-schedule-mcp",
-  "pkg": "@mrfentmen/chain-lube-schedule-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.mrfentmen/lab-journal-audit-mcp",
-  "pkg": "@mrfentmen/lab-journal-audit-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.esaio/pplog",
-  "pkg": "@esaio/pplog-mcp-server",
-  "version": "0.5.1"
- },
- {
-  "server": "io.github.pipeworx-io/climatiq",
-  "pkg": "@pipeworx/mcp-climatiq",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.pipeworx-io/gdelt",
-  "pkg": "@pipeworx/mcp-gdelt",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.grkapoor17/semantic-warehouse-mcp",
-  "pkg": "semantic-warehouse-mcp",
-  "version": "0.1.0"
- },
- {
-  "server": "io.github.NexQL-OSS/nexql-mcp",
-  "pkg": "nexql-mcp",
-  "version": "0.2.4"
- },
- {
-  "server": "io.github.dann26parr69/auravms-mcp",
-  "pkg": "auravms-mcp",
-  "version": "0.1.2"
- },
- {
-  "server": "io.github.CloudCorpRecords/dishmatch",
-  "pkg": "@reneturcios/dishmatch",
-  "version": "0.1.0"
- },
- {
-  "server": "io.github.tethlo/mcp-for-deputy",
-  "pkg": "@tethlo/mcp-for-deputy",
-  "version": "0.1.0"
- },
- {
-  "server": "io.github.cyanheads/worms-marine-taxa-mcp-server",
-  "pkg": "@cyanheads/worms-marine-taxa-mcp-server",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.fpavia111-creator/fairshop-settlement-journals",
-  "pkg": "fairshop-settlement-journals",
-  "version": "0.1.0"
- },
- {
-  "server": "io.github.chrischall/crowntowncompost-mcp",
-  "pkg": "crowntowncompost-mcp",
-  "version": "1.2.0"
- },
- {
-  "server": "io.github.ProfessionalWiki/mediawiki-mcp-server",
-  "pkg": "@professional-wiki/mediawiki-mcp-server",
-  "version": "0.25.0"
- },
- {
-  "server": "io.github.mrfentmen/zoo-ticket-guide-mcp",
-  "pkg": "@mrfentmen/zoo-ticket-guide-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.Suawave-Payment-System/suawave-mcp",
-  "pkg": "@suawave/mcp",
-  "version": "1.0.1"
- },
- {
-  "server": "finance.fibrous/fibx",
-  "pkg": "fibx",
-  "version": "0.10.2"
- },
- {
-  "server": "io.github.pipeworx-io/klaviyo",
-  "pkg": "@pipeworx/mcp-klaviyo",
-  "version": "0.2.2"
- },
- {
-  "server": "io.github.sean-sunagaku/promptlint-mcp",
-  "pkg": "promptlint-mcp",
-  "version": "0.1.3"
- },
- {
-  "server": "io.github.x402-video/seedance-video-generation",
-  "pkg": "x402-video-mcp",
-  "version": "0.1.3"
- },
- {
-  "server": "io.github.nevent-dev/mcp-nevent",
-  "pkg": "mcp-nevent",
-  "version": "1.8.0"
- },
- {
-  "server": "io.github.pipeworx-io/fr-decp",
-  "pkg": "@pipeworx/mcp-fr-decp",
-  "version": "0.1.0"
- },
- {
-  "server": "io.github.pipeworx-io/f1",
-  "pkg": "@pipeworx/mcp-f1",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.mrfentmen/awk-mcp",
-  "pkg": "@mrfentmen/awk-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.AishwaryShrivastav/vibe-testing",
-  "pkg": "vibe-testing",
-  "version": "0.6.0"
- },
- {
-  "server": "io.github.labelgrid/labelgrid-mcp",
-  "pkg": "@labelgrid/mcp",
-  "version": "0.10.0"
- },
- {
-  "server": "studio.kynth/kynth-mcp",
-  "pkg": "kynth-mcp",
-  "version": "0.4.0"
- },
- {
-  "server": "io.github.krystonschwarze/coolicons",
-  "pkg": "@coolicons/mcp",
-  "version": "5.5.0"
- },
- {
-  "server": "io.github.pipeworx-io/leadconnector",
-  "pkg": "@pipeworx/mcp-leadconnector",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.Dave-London/pare-bazel",
-  "pkg": "@paretools/bazel",
-  "version": "0.24.2"
- },
- {
-  "server": "es.beel/mcp",
-  "pkg": "@beel_es/mcp",
-  "version": "0.12.0"
- },
- {
-  "server": "io.github.Venut-Technologies/engine-dj-mcp",
-  "pkg": "engine-dj-mcp",
-  "version": "0.18.0"
- },
- {
-  "server": "io.github.mbaracz/mcp-opensearch-dashboards",
-  "pkg": "mcp-opensearch-dashboards",
-  "version": "0.3.0"
- },
- {
-  "server": "io.github.pipeworx-io/data-nj",
-  "pkg": "@pipeworx/mcp-data-nj",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.mrfentmen/zeek-mcp",
-  "pkg": "@mrfentmen/zeek-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.mrfentmen/cpa-exam-prep-mcp",
-  "pkg": "@mrfentmen/cpa-exam-prep-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.mrfentmen/rng-mcp",
-  "pkg": "rng-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.pipeworx-io/cataas",
-  "pkg": "@pipeworx/mcp-cataas",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.ottooniel/banguat-mcp",
-  "pkg": "banguat-mcp",
-  "version": "1.0.2"
- },
- {
-  "server": "io.github.robinafaruqia/stripe-mcp",
-  "pkg": "@devtechtricks/stripe-mcp",
-  "version": "0.1.2"
- },
- {
-  "server": "io.github.wefi-ai/ekyc-suite",
-  "pkg": "@wefi-ai/ekyc-suite-mcp",
-  "version": "1.0.1"
- },
- {
-  "server": "io.github.wunderous/opute-host-agent",
-  "pkg": "@opute/host-agent",
-  "version": "0.8.0"
- },
- {
-  "server": "io.github.samad001z/norn",
-  "pkg": "@samad001z/norn-server",
-  "version": "1.2.3"
- },
- {
-  "server": "io.github.mrfentmen/cable-label-kit-mcp",
-  "pkg": "@mrfentmen/cable-label-kit-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.danieljperry/chia-mcp",
-  "pkg": "chia-mcp",
-  "version": "1.0.1"
- },
- {
-  "server": "io.github.mrfentmen/invoicing-audit-mcp",
-  "pkg": "@mrfentmen/invoicing-audit-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.pipeworx-io/travelpayouts",
-  "pkg": "@pipeworx/mcp-travelpayouts",
-  "version": "0.2.2"
- },
- {
-  "server": "io.github.mguttmann/the-real-bitwarden-mcp",
-  "pkg": "the-real-bitwarden-mcp",
+  "server": "io.github.PERPBRAIN/perpbrain",
+  "pkg": "@perpbrain/sdk",
   "version": "0.3.1"
  },
  {
-  "server": "io.github.mrfentmen/stargazing-meteor-shower-watch-match-mcp",
-  "pkg": "@mrfentmen/stargazing-meteor-shower-watch-match-mcp",
+  "server": "io.github.CloudCorpRecords/sportroles",
+  "pkg": "@reneturcios/sportroles",
+  "version": "0.1.0"
+ },
+ {
+  "server": "io.github.pipeworx-io/police-shootings",
+  "pkg": "@pipeworx/mcp-police-shootings",
+  "version": "0.2.1"
+ },
+ {
+  "server": "com.supabase/mcp",
+  "pkg": "@supabase/mcp-server-supabase",
+  "version": "0.21.0"
+ },
+ {
+  "server": "io.github.pipeworx-io/jira",
+  "pkg": "@pipeworx/mcp-jira",
+  "version": "0.2.1"
+ },
+ {
+  "server": "io.github.spec-family/spec-harness",
+  "pkg": "@spec-family/spec-harness",
+  "version": "0.26.0"
+ },
+ {
+  "server": "io.github.ProofStreamai/proofstream-mcp",
+  "pkg": "proofstream-mcp",
+  "version": "0.1.1"
+ },
+ {
+  "server": "io.github.mrfentmen/cover-crop-picker-mcp",
+  "pkg": "@mrfentmen/cover-crop-picker-mcp",
   "version": "1.0.0"
  },
  {
-  "server": "io.github.jordanburke/reddit-mcp-server",
-  "pkg": "reddit-mcp-server",
-  "version": "2.0.3"
- },
- {
-  "server": "com.schemity/mcp",
-  "pkg": "schemity-mcp",
+  "server": "io.github.mrfentmen/carseats-fit-by-age-stage-index-mcp",
+  "pkg": "@mrfentmen/carseats-fit-by-age-stage-index-mcp",
   "version": "1.0.0"
  },
  {
-  "server": "io.github.SumCodeAI/chatgenius",
-  "pkg": "chatgenius-mcp",
-  "version": "0.3.2"
+  "server": "com.mambabuilt/mcp-app-store-google-play-review-monitor",
+  "pkg": "@mambalabsdev/mcp-app-store-google-play-review-monitor",
+  "version": "1.0.2"
+ },
+ {
+  "server": "io.github.mrfentmen/grocery-list-tracker-mcp",
+  "pkg": "@mrfentmen/grocery-list-tracker-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.attestagents/attest-mcp",
+  "pkg": "attest-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.wuruofan/agent-ex",
+  "pkg": "agent-ex-mcp",
+  "version": "0.7.0"
+ },
+ {
+  "server": "com.ikeytz/maps",
+  "pkg": "@ikeytz/maps-mcp",
+  "version": "1.0.31"
+ },
+ {
+  "server": "io.github.TMHSDigital/screencast-mcp",
+  "pkg": "@tmhs/screencast-mcp",
+  "version": "0.65.2"
+ },
+ {
+  "server": "io.github.starfetch-js/starfetch",
+  "pkg": "@starfetch-js/mcp",
+  "version": "0.6.0"
+ },
+ {
+  "server": "io.github.IgorGanapolsky/mcp-memory-gateway",
+  "pkg": "mcp-memory-gateway",
+  "version": "0.7.4"
+ },
+ {
+  "server": "io.github.alphorn-dev/mcp",
+  "pkg": "@alphorn/mcp",
+  "version": "0.1.1"
+ },
+ {
+  "server": "io.github.mrfentmen/census-geocode-mcp",
+  "pkg": "@mrfentmen/census-geocode-mcp",
+  "version": "1.0.1"
+ },
+ {
+  "server": "io.github.mrfentmen/orientation-compare-mcp",
+  "pkg": "@mrfentmen/orientation-compare-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.pipeworx-io/football-odds-history",
+  "pkg": "@pipeworx/mcp-football-odds-history",
+  "version": "0.2.1"
+ },
+ {
+  "server": "io.github.Jackalope-Dev/3dprinterfits-mcp",
+  "pkg": "3dprinterfits-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.mrfentmen/fluent-mcp",
+  "pkg": "@mrfentmen/fluent-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.ryudi84/api-tester",
+  "pkg": "open-finding-12",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.ryotaro-tanaka/open-finding-11",
+  "pkg": "open-finding-11",
+  "version": "0.1.3"
+ },
+ {
+  "server": "io.github.atheris-ee/atheris-mcp",
+  "pkg": "atheris-mcp",
+  "version": "0.1.1"
+ },
+ {
+  "server": "io.github.ImStocker/tutdub-mcp",
+  "pkg": "tutdub-mcp",
+  "version": "1.0.2"
+ },
+ {
+  "server": "io.github.rcfrias/extraer-datos-ine",
+  "pkg": "extraer-datos-ine-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.kahlilashanti/mantis-mcp",
+  "pkg": "mantis-mcp",
+  "version": "1.1.0"
+ },
+ {
+  "server": "ai.topy/cso",
+  "pkg": "@topy-ai/cso-mcp",
+  "version": "0.1.0"
+ },
+ {
+  "server": "io.github.bvisible/mcp-ssh-manager",
+  "pkg": "mcp-ssh-manager",
+  "version": "4.4.10"
+ },
+ {
+  "server": "io.github.frndchagas/expo-android",
+  "pkg": "@fndchagas/expo-android",
+  "version": "0.5.2"
+ },
+ {
+  "server": "io.github.mrfentmen/moving-truck-size-mcp",
+  "pkg": "@mrfentmen/moving-truck-size-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.mrfentmen/coat-drive-sort-mcp",
+  "pkg": "@mrfentmen/coat-drive-sort-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "com.cloudinary/analysis-mcp",
+  "pkg": "@cloudinary/analysis-mcp",
+  "version": "0.5.3"
+ },
+ {
+  "server": "io.github.kenneives/design-token-bridge-mcp",
+  "pkg": "design-token-bridge-mcp",
+  "version": "1.0.2"
+ },
+ {
+  "server": "io.github.mrfentmen/lawn-care-overseed-fall-plan-cost-mcp",
+  "pkg": "@mrfentmen/lawn-care-overseed-fall-plan-cost-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.mrfentmen/chembl-mcp",
+  "pkg": "chembl-mcp",
+  "version": "1.0.1"
+ },
+ {
+  "server": "io.github.varun369/superlocalmemory",
+  "pkg": "superlocalmemory",
+  "version": "2.7.5"
+ },
+ {
+  "server": "io.github.mrfentmen/fendi-mcp",
+  "pkg": "fendi-mcp",
+  "version": "1.0.1"
+ },
+ {
+  "server": "io.github.open-finding-s4/mcp-unico",
+  "pkg": "open-finding-2",
+  "version": "0.2.0-alpha.4"
+ },
+ {
+  "server": "io.github.runapi-builder/gpt-image-mcp",
+  "pkg": "@runapi.ai/gpt-image-mcp",
+  "version": "0.2.2"
+ },
+ {
+  "server": "io.github.theYahia/robokassa-mcp",
+  "pkg": "@theyahia/robokassa-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.pipeworx-io/ireland-law",
+  "pkg": "@pipeworx/mcp-ireland-law",
+  "version": "0.1.0"
+ },
+ {
+  "server": "io.github.YashviGupta15/npm-advisor-mcp",
+  "pkg": "npm-advisor-mcp",
+  "version": "0.1.3"
+ },
+ {
+  "server": "io.github.pipeworx-io/randomuser",
+  "pkg": "@pipeworx/mcp-randomuser",
+  "version": "1.1.2"
+ },
+ {
+  "server": "io.github.mrfentmen/houston-astros-outing-track-mcp",
+  "pkg": "@mrfentmen/houston-astros-outing-track-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.quitegoodproject/answerrail-mcp",
+  "pkg": "answerrail-mcp",
+  "version": "1.2.7"
+ },
+ {
+  "server": "io.github.ryanbihai/oceanbus-mcp-server",
+  "pkg": "oceanbus-mcp-server",
+  "version": "0.1.6"
+ },
+ {
+  "server": "io.github.Jim-Panse/heic-to-jpg",
+  "pkg": "@jim-panse/heic-to-jpg-mcp",
+  "version": "1.1.2"
+ },
+ {
+  "server": "io.github.enzoemir1/adops-mcp",
+  "pkg": "adops-mcp-server",
+  "version": "1.3.0"
+ },
+ {
+  "server": "io.github.subodhkc/llmverify",
+  "pkg": "llmverify",
+  "version": "1.8.0"
+ },
+ {
+  "server": "com.labelixa/zpl",
+  "pkg": "labelixa-mcp",
+  "version": "0.5.3"
+ },
+ {
+  "server": "io.github.paidwithtab/tab",
+  "pkg": "paidwithtab",
+  "version": "2.3.1"
+ },
+ {
+  "server": "io.github.manikumarkv/trueicon",
+  "pkg": "trueicon",
+  "version": "0.6.0"
+ },
+ {
+  "server": "io.github.mrfentmen/woodworking-shop-safety-setup-plan-mcp",
+  "pkg": "@mrfentmen/woodworking-shop-safety-setup-plan-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.mrfentmen/painting-home-color-sample-boards-match-mcp",
+  "pkg": "@mrfentmen/painting-home-color-sample-boards-match-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.Agonx402/agon-protocol",
+  "pkg": "@agonx402/protocol-mcp",
+  "version": "0.4.2"
+ },
+ {
+  "server": "io.github.scrapingrabbit/scrapingrabbit-mcp",
+  "pkg": "scrapingrabbit-mcp",
+  "version": "0.3.0"
+ },
+ {
+  "server": "io.github.pipeworx-io/mic",
+  "pkg": "@pipeworx/mcp-mic",
+  "version": "0.2.1"
+ },
+ {
+  "server": "io.github.mrfentmen/septic-pump-guide-mcp",
+  "pkg": "@mrfentmen/septic-pump-guide-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.cardoves/basality-99freelas-mcp",
+  "pkg": "basality-99freelas-mcp",
+  "version": "0.1.0"
+ },
+ {
+  "server": "io.github.tacet-ink/tacet-secret",
+  "pkg": "@tacet-ink/journal-mcp",
+  "version": "0.11.6"
+ },
+ {
+  "server": "io.github.Nxtsoft/cgraph",
+  "pkg": "cgraph-mcp",
+  "version": "0.9.7"
+ },
+ {
+  "server": "io.github.Braynexservices/nigeria-un-sdg",
+  "pkg": "@braynexservices/nigeria-mcp-un-sdg",
+  "version": "0.1.1"
+ },
+ {
+  "server": "io.github.pctablet505/porchlamp",
+  "pkg": "porchlamp",
+  "version": "0.3.0"
+ },
+ {
+  "server": "io.github.ideoshi/glyphloop",
+  "pkg": "glyphloop",
+  "version": "0.1.0-beta.0"
+ },
+ {
+  "server": "io.github.frsorrentino/open-finding-s8",
+  "pkg": "open-finding-7",
+  "version": "1.34.1"
+ },
+ {
+  "server": "io.github.UXPLIMA/craftwire",
+  "pkg": "craftwire",
+  "version": "0.10.0"
+ },
+ {
+  "server": "io.github.Apophisss/minion",
+  "pkg": "minion-desktop",
+  "version": "1.1.1"
+ },
+ {
+  "server": "io.github.ertugrulakben/dep-oracle",
+  "pkg": "dep-oracle",
+  "version": "1.3.0"
+ },
+ {
+  "server": "io.github.TeleKashOracle/mcp-server",
+  "pkg": "telekash-mcp-server",
+  "version": "0.6.1"
+ },
+ {
+  "server": "io.github.VitalyTolstik/janosik",
+  "pkg": "@janosik/mcp",
+  "version": "0.6.0"
+ },
+ {
+  "server": "io.github.ogSINGH/contrast-checker-mcp",
+  "pkg": "contrast-checker-mcp",
+  "version": "1.0.1"
+ },
+ {
+  "server": "io.github.pipeworx-io/biosamples",
+  "pkg": "@pipeworx/mcp-biosamples",
+  "version": "0.2.1"
+ },
+ {
+  "server": "io.github.mrfentmen/flood-zone-check-mcp",
+  "pkg": "@mrfentmen/flood-zone-check-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.pipeworx-io/mdn-search",
+  "pkg": "@pipeworx/mcp-mdn-search",
+  "version": "0.2.1"
+ },
+ {
+  "server": "io.github.0xSplits/splits-cli",
+  "pkg": "@splits/splits-cli",
+  "version": "0.6.1"
+ },
+ {
+  "server": "io.github.denis-platonov/qtm4j",
+  "pkg": "@denis-platonov/qtm4j-mcp-server",
+  "version": "1.1.0"
+ },
+ {
+  "server": "io.github.CloudCorpRecords/a11yscan",
+  "pkg": "@reneturcios/a11yscan",
+  "version": "0.1.0"
+ },
+ {
+  "server": "io.layernote/mcp",
+  "pkg": "@layernote/mcp",
+  "version": "0.11.1"
+ },
+ {
+  "server": "io.github.open-finding-s7/open-finding-6",
+  "pkg": "open-finding-6",
+  "version": "1.2.9"
+ },
+ {
+  "server": "io.github.mrfentmen/stargazing-meteor-shower-watch-check-mcp",
+  "pkg": "@mrfentmen/stargazing-meteor-shower-watch-check-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "com.mambabuilt/mcp-partner-member-directory-extractor",
+  "pkg": "@mambalabsdev/mcp-partner-member-directory-extractor",
+  "version": "1.0.2"
+ },
+ {
+  "server": "io.github.mrfentmen/nws-alerts-mcp",
+  "pkg": "@mrfentmen/nws-alerts-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.Coaspe/sap-abap-mcp",
+  "pkg": "@coaspe/sap-abap-mcp",
+  "version": "2.3.0"
+ },
+ {
+  "server": "io.github.mrfentmen/carseats-install-angle-check-track-mcp",
+  "pkg": "@mrfentmen/carseats-install-angle-check-track-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.mrfentmen/dependency-drift-mcp",
+  "pkg": "dependency-drift-mcp",
+  "version": "1.0.1"
+ },
+ {
+  "server": "io.github.mohamedzeina/iett-mcp",
+  "pkg": "iett-mcp",
+  "version": "0.4.1"
+ },
+ {
+  "server": "com.modelsalt/model-salt",
+  "pkg": "@modelsalt/model-salt",
+  "version": "1.1.0"
+ },
+ {
+  "server": "io.github.mrfentmen/electrical-diy-outlet-swap-safe-match-mcp",
+  "pkg": "@mrfentmen/electrical-diy-outlet-swap-safe-match-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.dankezo/anti-rea-mcp",
+  "pkg": "@dannyphan190/anti-rea-mcp",
+  "version": "3.3.6"
+ },
+ {
+  "server": "io.github.Musaraf-M/sentinal-mcp",
+  "pkg": "@md-musaraf/sentinal-mcp",
+  "version": "1.0.5"
+ },
+ {
+  "server": "io.github.Ecocitizenz/ecz-id-mcp-verifier",
+  "pkg": "@ecocitizenz/ecz-id-mcp-verifier",
+  "version": "0.9.0"
+ },
+ {
+  "server": "io.github.mrfentmen/lunchbox-idea-guide-mcp",
+  "pkg": "@mrfentmen/lunchbox-idea-guide-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.mrfentmen/sage-mcp",
+  "pkg": "@mrfentmen/sage-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.mrfentmen/lever-mcp",
+  "pkg": "lever-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.CloudCorpRecords/ecbrates",
+  "pkg": "@reneturcios/ecbrates",
+  "version": "0.1.0"
+ },
+ {
+  "server": "io.github.mrfentmen/carseats-second-hand-screen-plan-mcp",
+  "pkg": "@mrfentmen/carseats-second-hand-screen-plan-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.pipeworx-io/token-risk",
+  "pkg": "@pipeworx/mcp-token-risk",
+  "version": "0.2.1"
+ },
+ {
+  "server": "dev.wraps/email",
+  "pkg": "@wraps.dev/mcp",
+  "version": "0.14.0"
+ },
+ {
+  "server": "io.github.verax-ai/verax",
+  "pkg": "@verax-ai/body",
+  "version": "0.12.0"
+ },
+ {
+  "server": "com.puppetry/mcp-server",
+  "pkg": "@puppetry.com/mcp-server",
+  "version": "0.1.1"
+ },
+ {
+  "server": "io.github.quietnotion/barevalue",
+  "pkg": "barevalue-mcp",
+  "version": "1.5.0"
+ },
+ {
+  "server": "io.github.jkresearch8/domscout",
+  "pkg": "@domscout/mcp",
+  "version": "1.0.11"
+ },
+ {
+  "server": "io.github.siopenany/china-tender-bid-mcp",
+  "pkg": "@openanysi/china-tender-bid-mcp",
+  "version": "0.1.3"
+ },
+ {
+  "server": "io.github.shalevshalit/image-recongnition-mcp",
+  "pkg": "image-recongnition-mcp",
+  "version": "1.0.4"
+ },
+ {
+  "server": "io.github.mrfentmen/directx-3d-file-mcp",
+  "pkg": "@mrfentmen/directx-3d-file-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.PaulieB14/graph-aave-mcp",
+  "pkg": "graph-aave-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.mrfentmen/baby-food-maker-guide-mcp",
+  "pkg": "@mrfentmen/baby-food-maker-guide-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.mrfentmen/parent-comms-audit-mcp",
+  "pkg": "@mrfentmen/parent-comms-audit-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.steley/twittertools-mcp",
+  "pkg": "twittertools-mcp",
+  "version": "1.2.2"
+ },
+ {
+  "server": "io.github.CloudCorpRecords/firmproof",
+  "pkg": "@reneturcios/firmproof",
+  "version": "0.1.0"
+ },
+ {
+  "server": "io.github.mrfentmen/woodworking-finish-oil-coats-compare-mcp",
+  "pkg": "@mrfentmen/woodworking-finish-oil-coats-compare-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.priors-agents/priors",
+  "pkg": "@priors/mcp",
+  "version": "0.21.6"
+ },
+ {
+  "server": "io.github.mrfentmen/stargazing-dark-sky-trip-check-mcp",
+  "pkg": "@mrfentmen/stargazing-dark-sky-trip-check-mcp",
+  "version": "1.0.0"
+ },
+ {
+  "server": "io.github.Evanciel/stellavault",
+  "pkg": "stellavault",
+  "version": "0.9.0"
+ },
+ {
+  "server": "io.github.jyswee/weselltours",
+  "pkg": "weselltours",
+  "version": "1.0.3"
+ },
+ {
+  "server": "io.github.kintsugi-tools/paperscope",
+  "pkg": "paperscope",
+  "version": "0.4.3"
+ },
+ {
+  "server": "com.agentboxd/mcp",
+  "pkg": "@agentboxd/mcp",
+  "version": "0.3.1"
+ },
+ {
+  "server": "io.github.favodev/superkeep-mcp",
+  "pkg": "superkeep-mcp",
+  "version": "0.2.3"
  },
  {
   "server": "io.github.ethbak/open-finding-9",
   "pkg": "open-finding-9",
   "version": "1.1.0"
- },
- {
-  "server": "io.github.blaze-apps/appdrift",
-  "pkg": "appdrift-mcp",
-  "version": "0.4.0"
- },
- {
-  "server": "io.github.mrfentmen/toddler-meal-guide-mcp",
-  "pkg": "@mrfentmen/toddler-meal-guide-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.influxdata/influxdb3-mcp-server",
-  "pkg": "@influxdata/influxdb3-mcp-server",
-  "version": "2.1.0"
- },
- {
-  "server": "io.github.mrfentmen/igloo-block-guide-mcp",
-  "pkg": "@mrfentmen/igloo-block-guide-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.bvenu17/artiwright",
-  "pkg": "artiwright",
-  "version": "0.13.20"
- },
- {
-  "server": "io.github.Kali123411/kx402",
-  "pkg": "kx402",
-  "version": "0.1.1"
- },
- {
-  "server": "com.sendkuy/mcp",
-  "pkg": "@sendkuy/mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.mrfentmen/screen-print-guide-mcp",
-  "pkg": "@mrfentmen/screen-print-guide-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.jeet-dhandha/agent-webbridge",
-  "pkg": "agent-webbridge",
-  "version": "1.3.3"
- },
- {
-  "server": "io.github.mrfentmen/qbittorrent-mcp",
-  "pkg": "qbittorrent-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.mrfentmen/pest-control-wasp-nest-watch-cost-mcp",
-  "pkg": "@mrfentmen/pest-control-wasp-nest-watch-cost-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.peacprotocol/peac",
-  "pkg": "@peac/mcp-server",
-  "version": "0.15.0"
- },
- {
-  "server": "io.github.pipeworx-io/yelp",
-  "pkg": "@pipeworx/mcp-yelp",
-  "version": "0.2.2"
- },
- {
-  "server": "io.github.shin2344234/godot-mcp",
-  "pkg": "@shin2344234/godot-mcp",
-  "version": "0.1.2"
- },
- {
-  "server": "to.hopwire/hopwire",
-  "pkg": "hopwire",
-  "version": "0.11.1"
- },
- {
-  "server": "ai.kawacode/mcp",
-  "pkg": "@kawacode/mcp",
-  "version": "10.6.0"
- },
- {
-  "server": "io.github.mrfentmen/caregiver-shift-rota-mcp",
-  "pkg": "@mrfentmen/caregiver-shift-rota-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.allchemylabs/aether-wcag-scanner",
-  "pkg": "@allchemylabs/aether-wcag-scanner",
-  "version": "1.0.9"
- },
- {
-  "server": "io.github.mrfentmen/python-console-mcp",
-  "pkg": "@mrfentmen/python-console-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.mrfentmen/seattle-ferry-commute-track-mcp",
-  "pkg": "@mrfentmen/seattle-ferry-commute-track-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.pipeworx-io/cn-nhsa-exposures",
-  "pkg": "@pipeworx/mcp-cn-nhsa-exposures",
-  "version": "0.1.0"
- },
- {
-  "server": "io.github.pipeworx-io/prnewswire",
-  "pkg": "@pipeworx/mcp-prnewswire",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.mrfentmen/tutoring-test-prep-countdown-plan-mcp",
-  "pkg": "@mrfentmen/tutoring-test-prep-countdown-plan-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.sparedotemail/spare-email-mcp",
-  "pkg": "spare-email-mcp",
-  "version": "0.1.2"
- },
- {
-  "server": "io.github.pipeworx-io/hunter",
-  "pkg": "@pipeworx/mcp-hunter",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.mrfentmen/urweb-mcp",
-  "pkg": "@mrfentmen/urweb-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.MukundaKatta/ragdrift-mcp",
-  "pkg": "@mukundakatta/ragdrift-mcp",
-  "version": "0.1.1"
- },
- {
-  "server": "io.github.CloudCorpRecords/handoffgen",
-  "pkg": "@reneturcios/handoffgen",
-  "version": "0.1.0"
- },
- {
-  "server": "io.github.pipeworx-io/licenses",
-  "pkg": "@pipeworx/mcp-licenses",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.temet-ai/ask-kit",
-  "pkg": "@temet-ai/ask-kit",
-  "version": "0.9.14"
- },
- {
-  "server": "io.github.priyankark/hci-quality-mcp",
-  "pkg": "hci-quality-mcp",
-  "version": "0.1.0"
- },
- {
-  "server": "io.github.Zw-awa/ssh-session-mcp",
-  "pkg": "ssh-session-mcp",
-  "version": "2.7.1"
- },
- {
-  "server": "com.yanlinglabs/video-extract-mcp",
-  "pkg": "@yanlinglabs/video-extract-mcp",
-  "version": "0.16.2"
- },
- {
-  "server": "io.github.pipeworx-io/ebsa",
-  "pkg": "@pipeworx/mcp-ebsa",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.pooriaarab/agentic-account",
-  "pkg": "agentic-account",
-  "version": "0.1.0"
- },
- {
-  "server": "io.github.cyanheads/openalex-mcp-server",
-  "pkg": "@cyanheads/openalex-mcp-server",
-  "version": "0.11.3"
- },
- {
-  "server": "io.github.pipeworx-io/spain-tenders",
-  "pkg": "@pipeworx/mcp-spain-tenders",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.mrfentmen/blizzard-mcp",
-  "pkg": "blizzard-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.andreilungeanu/cursor-delegate-mcp",
-  "pkg": "cursor-delegate-mcp",
-  "version": "3.5.0"
- },
- {
-  "server": "io.linkjolt/linkjolt",
-  "pkg": "@linkjolt/mcp-server",
-  "version": "0.3.1"
- },
- {
-  "server": "io.github.jagilber-org/index-server",
-  "pkg": "@jagilber-org/index-server",
-  "version": "1.42.4"
- },
- {
-  "server": "io.github.mrfentmen/paleo-meal-plan-mcp",
-  "pkg": "@mrfentmen/paleo-meal-plan-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.anpekesen/namegender",
-  "pkg": "namegender-mcp",
-  "version": "0.3.0"
- },
- {
-  "server": "io.github.upstash/redis-mcp",
-  "pkg": "@upstash/redis-mcp",
-  "version": "0.1.2"
- },
- {
-  "server": "io.github.subodhkc/mcp-tenant-isolation",
-  "pkg": "mcp-tenant-isolation",
-  "version": "2.0.0"
- },
- {
-  "server": "io.github.clockblocker/prinfer",
-  "pkg": "prinfer",
-  "version": "3.4.0"
- },
- {
-  "server": "io.github.mrfentmen/tutoring-progress-notes-share-sim-mcp",
-  "pkg": "@mrfentmen/tutoring-progress-notes-share-sim-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "com.ibitlabs.www/ibitlabs-mcp",
-  "pkg": "ibitlabs-mcp",
-  "version": "0.2.2"
- },
- {
-  "server": "io.github.lixiaolin94/skia-studio",
-  "pkg": "skia-studio-mcp",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.livetennisapi/livetennisapi-mcp",
-  "pkg": "livetennisapi-mcp",
-  "version": "1.7.0"
- },
- {
-  "server": "io.github.pipeworx-io/data-cookcounty",
-  "pkg": "@pipeworx/mcp-data-cookcounty",
-  "version": "0.2.2"
- },
- {
-  "server": "io.github.prembobby39-gif/uimax-mcp",
-  "pkg": "uimax-mcp",
-  "version": "0.7.0"
- },
- {
-  "server": "io.github.mrfentmen/hospital-bag-pack-guide-mcp",
-  "pkg": "@mrfentmen/hospital-bag-pack-guide-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.mrfentmen/picsum-mcp",
-  "pkg": "picsum-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.mrfentmen/hocon-mcp",
-  "pkg": "@mrfentmen/hocon-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.HippoDev03/sevnly",
-  "pkg": "@sevnly/mcp",
-  "version": "0.1.1"
- },
- {
-  "server": "io.github.mrfentmen/glyph-mcp",
-  "pkg": "@mrfentmen/glyph-mcp",
-  "version": "1.0.0"
- },
- {
-  "server": "io.github.oktawianwybieralski/coagent8",
-  "pkg": "coagent8",
-  "version": "0.8.2"
- },
- {
-  "server": "io.github.w31r4/codex-mcp-go",
-  "pkg": "@zenfun510/codex-mcp-go",
-  "version": "0.2.1"
- },
- {
-  "server": "io.github.mrfentmen/email-validator-mcp",
-  "pkg": "email-validator-mcp",
-  "version": "1.0.2"
- },
- {
-  "server": "io.github.mrfentmen/game-film-guide-mcp",
-  "pkg": "@mrfentmen/game-film-guide-mcp",
-  "version": "1.0.0"
  }
 ]

@@ -1,6 +1,6 @@
 # Design — tool-argument taint verdicts
 
-Intent: [`intent.md`](./intent.md). **Status:** approved.
+Intent: [`intent.md`](./intent.md). **Status:** shipped.
 
 ## Requirements
 - R1: A finding needs a source → sink path. The source is a parameter of a tool handler registered
@@ -16,15 +16,17 @@ Intent: [`intent.md`](./intent.md). **Status:** approved.
   or is in `node_modules`, or when it is a chunk over 200 KB with more than 1 module wrapper. When a
   source map exists (42/200 ship one), map findings back to the original source.
 - R5: Each finding outputs `{rule, cwe, file, line, toolName, argName, sink}`.
-- R6: The intra-file taint lives in `eslint-plugin-mcp-sdk-security` as a new rule,
-  `no-tool-arg-to-sink`, with valid and invalid tests per sink, so it is open (VALUES 4). The
-  scanner config runs only this rule plus the existing MCP rules. The generic node and
-  secure-coding rules leave the oracle.
+- R6: The taint lives in `eslint-plugin-mcp-sdk-security`'s existing `*-in-tool` rules, which
+  already follow tool arguments within a file; they now also follow them into a handler that a
+  sibling module registers (bundled `dist/chunk-*.js`, `./handlers.ts`). Open (VALUES 4), tested
+  per rule. (Changed during Build 2026-12-09 from a new `no-tool-arg-to-sink` rule: the existing
+  rules missed open-finding-s10 only because its sinks sit in a module with no SDK import.) The
+  scanner config runs only the MCP rules. The generic node and secure-coding rules leave the
+  oracle.
 
 ## Design
-1. eslint repo: add the rule on branch `sdlc/taint-verdicts`. It tracks local aliases, destructuring
-   (`({ path }) =>`) and template-literal concatenation. It is intra-procedural, with one hop into
-   same-file functions. `ponytail:` no cross-module flow; add that once the precision data says recall is the problem.
+1. eslint repo, branch `sdlc/taint-verdicts`: the `*-in-tool` rules seed handler roots from sibling
+   and parent-dir modules that import the SDK and register this file's exports.
 2. foundation: change `sample.mjs` to take `--seed`, and drop the bundled-file filter into `scan.mjs`.
    Rescan a fresh seed-7 sample with the new config.
 3. Hand-verify 20+ findings (a subagent with no stake, untrusted files read-only) into
@@ -46,3 +48,21 @@ Intent: [`intent.md`](./intent.md). **Status:** approved.
 
 ## Out of scope
 Python servers (PyPI), cross-module taint, and remote (HTTP) servers whose code we do not have.
+
+## Result (2026-12-09)
+`node check-precision.mjs data/verdicts-seed7.json --min-strict 0.5 --min-n 20 --must-find open-finding-9`
+→ PASS: strict precision **0.56** (14 tp / 25, independent read-only reviewer), open-finding-9 found
+(13 findings, 3 sampled, all tp). Seed 7: 200 scanned, 0 errors, 19 with findings.
+
+| rule | tp | fp |
+|---|---|---|
+| no-path-traversal-in-tool | 7 | 6 |
+| no-ssrf-in-tool | 3 | 4 |
+| require-http-transport-hardening | 3 | 1 |
+| no-command-injection-in-tool | 1 | 0 |
+
+The margin is thin (0.56 vs 0.5). Next intent, by FP volume:
+1. SSRF fires when a tool arg fills only the path/query of a fixed host (4/4 ssrf fp). Taint the host, not the URL.
+2. A central guard wrapping every `registerTool` (allowed-dirs check) is not seen as a sanitizer.
+
+Eslint PR: https://github.com/ofri-peretz/eslint/pull/2065 (the human merge is the Deploy gate).
