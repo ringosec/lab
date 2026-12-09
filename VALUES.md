@@ -5,6 +5,27 @@ These guide every decision in ringosec, in this order when they conflict. They i
 Rule 1 there ("packages, never services") has exactly one sanctioned exception, and ringosec is it.
 Every other rule still binds.
 
+## How we win (business)
+
+A. **Velocity is our most important asset.** We pick whatever ships this week over what scales next
+   year, and we keep the build cheap. A change that slows the loop needs a measured reason.
+B. **PLG.** Free, no-signup first use in under a minute, and paid when a team needs freshness,
+   history or volume. No sales motion is required to start.
+C. **We sell data.** The product is the verdict and drift record, not a dashboard. Everything else
+   is a channel to it.
+D. **Meet customers wherever they work.** We ship through every state-of-the-art DevEx channel:
+   - SDKs in each main org language: npm, Python, Rust, Go.
+   - GitHub Actions and the major CI/CD systems built in.
+   - MCP for agents, a CLI, an API, and a static snapshot.
+   All of them come from one data contract, so adding a channel costs a day, not a quarter.
+
+E. **We dogfood Interlace OSS.** The verdict engine is our open ESLint security plugins. The UI is
+   Interlace UI, and the way we work is the Interlace AI-SDLC. When ringosec needs something Interlace
+   lacks, we fix it upstream in Interlace first. Every gap we close helps both: Interlace gets a real
+   paying user, and ringosec inherits the fix for free.
+
+## How we earn trust (product)
+
 1. **A verdict is evidence, not a score.** Every finding names the rule, the file:line, the tool
    argument that reaches the sink, and the CWE. If we cannot show why, we do not say it. Opaque
    0–100 scores are what we compete against.
