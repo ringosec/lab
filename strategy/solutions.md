@@ -45,3 +45,14 @@ The disclosure deadline (for example 90 days) is still Ofri's call (QUEUE.md).
 
 The core difference: they are paid for findings and seats; Ringo could be paid for issues closed.
 We do not compete on breadth (cloud runtime, containers, IaC): one slice, end to end.
+
+## Which ecosystems, in what order (2026-12-13)
+Order: npm first, then PyPI, then Go and Rust. Decided by data, not taste: the same advisory-lag
+measurement runs per ecosystem, and the order changes if the gap says so.
+| Ecosystem | Why this position | Free tool we must beat |
+|---|---|---|
+| npm | Largest registry and most malicious-package reports; our parsers start here | npm audit, Socket free tier |
+| PyPI | The AI/agent ecosystem lives here; second most malicious packages | pip-audit |
+| Go | Curated vuln DB, and govulncheck already checks reachability for free | govulncheck (strong) |
+| Rust (crates) | Small, careful ecosystem; RustSec is good | cargo-audit |
+The engine is built in Rust/Go either way (values); which ecosystems it scans is a separate choice.
