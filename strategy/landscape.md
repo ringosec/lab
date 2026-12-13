@@ -27,10 +27,16 @@ servers, then offer one registry the feed for free and count whether it gets use
 
 ## Price point (Ofri, 2026-12-13)
 
-We price below the incumbents because our cost structure is lower, not as a discount. Starting
-anchors to beat, per buyer: developer seats under Socket/Snyk's $25/dev/month (or free, since the
-open plugin is the seat product); the verdict feed priced per server or per query, well under a
-platform's cost to build it; enterprise evidence packs well under Endor Labs' ~$34.7k median.
+**Target: 30–40% below the competitor's price for the same job, at ≥80% gross margin.** That caps
+what we may spend to deliver it at 12–14% of the competitor's price (0.6–0.7 × price × 0.2).
+
+| Job | Competitor price | Our price (−30–40%) | Our cost ceiling |
+| --- | --- | --- | --- |
+| Paid developer seat (if we sell one) | $25/dev/month (Socket, Snyk) | $15–17.50 | ≤ $3–3.50/dev/month |
+| Enterprise evidence / feed contract | ~$34.7k/yr (Endor median) | $21–24k/yr | ≤ $4.2–4.9k/yr per customer |
+| Platform feed licence | their cost to build and run it | 30–40% below that estimate | ≤ 20% of our price |
+
+The basic scan stays free (the open plugin).
 Prices are set from measured cost per verdict, and the margin is on the scoreboard.
 
 ## Belief: incumbents cannot out-bleed our price (Ofri, 2026-12-13)

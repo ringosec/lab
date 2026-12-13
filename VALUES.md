@@ -65,8 +65,8 @@ E. **We dogfood Interlace OSS.** The verdict engine is our open ESLint security 
    a copier gets today's code, not where we are going next, how fast we get there, or the record
    of measured, honestly published precision that makes people believe us.
    **A low budget is a mental model, and our prices follow it.** We run on static files, crons
-   and a small token budget, so we meet customers below the incumbents' price points and keep the
-   margin honest by measuring what each verdict costs us to make.
+   and a small token budget, so we price 30–40% below the competitor for the same job and still keep a
+   gross margin of at least 80%, measured from what each verdict costs us to make.
 9. **A milestone is done when it is public.** A number in a private file does not count.
 
 ## How we know (every value is measured)
