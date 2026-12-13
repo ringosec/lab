@@ -100,7 +100,7 @@ we owe: zero-to-verdict under a second, and the same precision table on Python a
 
 ## Against lint rules and the LLMs orgs already run (2026-12-13)
 - **Lint rules** run on your own repo, at commit time. They never see the 90% of the app that is
-  dependencies and tools pulled in later. (Our own rules are lint rules: the engine is not the edge.)
+  dependencies and tools pulled in later. (Today's prototype runs ofri-peretz/eslint rules, a separate project and not Ringo: the engine is not the edge.)
 - **Claude Code and other LLMs** can find these bugs, and will get better. But each run is paid per
   token, gives a different answer each time, publishes no precision, and nobody runs it on every
   version of every dependency before install. A verdict computed once and shared is ~free to reuse.
@@ -113,6 +113,8 @@ we owe: zero-to-verdict under a second, and the same precision table on Python a
   value shrinks to the shared cache and history.
 
 ## What the LLM baseline changes (seed 11, 2026-12-13)
+"Ringo" in these benchmarks is the prototype verdict pipeline, which today runs ofri-peretz/eslint
+rules (a separate project, not Ringo).
 One plain LLM review of 20 packages (data/bench/llm-review-seed11.json): 19 of our 25 true positives,
 none of our 6 false positives, 7 findings we missed (5 re-checked real). About $0.04 per package.
 So "better results than an LLM" is **not** our edge on a single package; the LLM matched our precision
@@ -120,7 +122,7 @@ and found things we did not. What still holds, and is now the claim to test:
 - **Cost and repeatability at registry scale:** our verdict is deterministic and near $0; an LLM pass
   is ~$0.04 per package per version and differs run to run. Re-checking every version of every package
   is where that gap compounds.
-- **The pair beats either alone:** our rules find candidates cheaply, a model confirms and extends.
+- **The pair beats either alone:** deterministic rules find candidates cheaply, a model confirms and extends.
   Next check: rules + model on the same 20, against each alone.
 - **History:** a model reviews today's code; it does not know what changed since the last version.
 - Ship the 7 missed patterns back as rules (the scanner learns from the model, the Rust/rules-as-data path).
@@ -140,8 +142,8 @@ The confirm pass kept 24 of 25 TPs and rejected all 6 FPs (30 of 31 agree with l
 The pair is a little better than either alone on recall, but the LLM keeps the best precision and the gain is one or two findings; the extend pass cannot reach packages Ringo does not flag. Indicative only: one run, 20 packages, non-random sample, and the reviewer read the LLM baseline before the extend pass.
 
 ## What we charge for (Ofri, 2026-12-13)
-The lint rules are free and stay free, so they are never what we sell. They are our cheapest way to
-produce findings, nothing more. We charge for three things no one else outside the org does better:
+Lint rules are free (ofri-peretz/eslint among them, a separate open-source project that is not Ringo),
+so rules alone are never what we sell. Rules are only the cheapest way to produce findings. We charge for three things no one else outside the org does better:
 
 | Paid value | What it means | How we measure it |
 |---|---|---|

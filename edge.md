@@ -20,13 +20,13 @@ FP causes, by frequency:
 3. SSRF/file rules not tracking that paths are constants, regex-confined, or have a fixed base URL.
 
 ## Read
-As shipped, our rules are **not** an edge on third-party MCP packages. A trust oracle that is
+As shipped, the ofri-peretz/eslint rules are **not** an edge on third-party MCP packages. A trust oracle that is
 55% wrong is worse than the opaque scores we wanted to beat. What would make it an edge:
 - Scan source, not dist. Skip vendored and bundled chunks (sourcemap or `node_modules`-in-bundle detection).
 - Taint from the MCP tool input schema (tool args, then the sink). That is the only path that produced the real TP.
 - Measure again. Target strict precision of 50% or more on 20 or more before claiming anything.
 
-The rule fixes above are improvements to our open plugins regardless (a fidelity win). They are not a reason for a hosted company.
+The rule fixes above are improvements to ofri-peretz/eslint (a separate project) regardless (a fidelity win). They are not a reason for a hosted company.
 
 ## Still open
 - 2b: tools/list snapshots plus sha256 drift baseline.

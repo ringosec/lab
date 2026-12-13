@@ -12,7 +12,7 @@ measured precision, no humans in the delivery loop.
 | 4 | **Time between knowing and fixing** (drift, exposure window, alerting, auto-fix PRs) | Dependabot, Renovate, Wiz | No | **High**: our drift history and fast rules shrink this window | **Core** |
 | 5 | Pen-testing and compliance (SOC 2, ISO, EU AI Act) | Pentest firms, Vanta, Drata | Pen-tests yes; evidence no | Evidence: medium. Pen-test services: low | **Later**: auto-generated evidence packs only |
 | 6 | Identity and user management (IAM, SSO, access reviews) | Okta, Microsoft, WorkOS | No, but platform-sized | Low | Out |
-| 7 | Niche or scale-securely tools (secure-by-default building blocks) | Many small vendors | No | Medium: our open plugins are this, as the free channel | **Channel** |
+| 7 | Niche or scale-securely tools (secure-by-default building blocks) | Many small vendors | No | Medium: ofri-peretz/eslint is this, but it is a separate project, as the free channel | **Channel** |
 | 8 | Supply chain and third-party risk (packages, vendors, now agents' tools) | Socket, Snyk, SecurityScorecard | No | **High**: an MCP server is a third-party supplier your agent trusts | **Core** (framing of 1 + 4) |
 | 9 | Runtime protection (gateways, WAF, agent firewalls) | Cloudflare, Lakera, Prompt Security, Sun-type players | No, but infra-heavy | Low: always-on servers break our cost model | Out |
 | 10 | Cloud and posture management (CSPM, CNAPP) | Wiz, Palo Alto, Orca | No | Low: platform war | Out |

@@ -77,7 +77,7 @@ D. **Meet customers wherever they work.** We ship through every state-of-the-art
    - MCP for agents, a CLI, an API, and a static snapshot.
    All of them come from one data contract, so adding a channel costs a day, not a quarter.
 
-E. **We dogfood Interlace OSS.** The verdict engine is our open ESLint security plugins. The UI is
+E. **We dogfood Interlace OSS.** Today's prototype verdict engine borrows ofri-peretz/eslint, Ofri's separate open-source project, used like any third-party OSS: it is not Ringo's product, and Ringo's engine will be its own. The UI is
    Interlace UI, and the way we work is the Interlace AI-SDLC. When ringosec needs something Interlace
    lacks, we fix it upstream in Interlace first. Every gap we close helps both: Interlace gets a real
    paying user, and ringosec inherits the fix for free.
@@ -170,7 +170,7 @@ Kill criteria (from the plan; rechecked every loop tick):
 - Strict precision of 50% or more cannot be reached on 20+ hand-verified findings.
 - Drift across the tracked servers is fewer than 5 meaningful events per month.
 
-If both hold, ringosec is a feature of our open plugins, not a company.
+If both hold, ringosec is a feature, not a company.
 
 ## The bet under all of it (Ofri, 2026-12-13)
 

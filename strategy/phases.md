@@ -7,7 +7,7 @@ scoreboard.mjs` prints the ones we can count today and appends them to `data/sco
 | Phase | What we sell | Number that shows it improving | Today |
 |---|---|---|---|
 | 1. Choosing what to install (lead) | Verdict per MCP server or skill: CLI, SDKs, MCP tool | strict precision per release; servers × versions with a verdict | 0.56 (seed 7, n=25); 200 servers |
-| 2. Build and CI (free channel) | Open eslint plugin + GitHub Action for MCP server authors | weekly npm downloads; Action installs | 1,498/week; Action not yet |
+| 2. Build and CI (free channel) | Ringo's own free CLI + GitHub Action | weekly installs; Action installs | not yet (the 1,498/week was ofri-peretz/eslint, not Ringo) |
 | 3. Watching for changes | Public registry-wide drift history | meaningful drift events per month across tracked servers | not yet (drift-history intent) |
 | 4. Evidence for audits (paid, later) | Evidence packs built from 1–3 | paying teams, MRR | not yet |
 
