@@ -97,3 +97,17 @@ Reasons, strongest first: (1) a verdict you can act on without triage; (2) befor
 setup, in one call an agent can afford; (3) history: what changed in this version; (4) price.
 Honest gap: no user has chosen us yet; precision is measured on one bug class in JS only. Proof
 we owe: zero-to-verdict under a second, and the same precision table on Python and CLIs.
+
+## Against lint rules and the LLMs orgs already run (2026-12-13)
+- **Lint rules** run on your own repo, at commit time. They never see the 90% of the app that is
+  dependencies and tools pulled in later. (Our own rules are lint rules: the engine is not the edge.)
+- **Claude Code and other LLMs** can find these bugs, and will get better. But each run is paid per
+  token, gives a different answer each time, publishes no precision, and nobody runs it on every
+  version of every dependency before install. A verdict computed once and shared is ~free to reuse.
+- **So we are not their rival; we are their tool.** The LLM asks Ringo first (cached, deterministic,
+  cheap) and spends its own tokens only on what Ringo marks for review. That is the bet: models shine
+  on top of ground truth.
+- **Honest edge case:** for a team's own code, an LLM review may be enough. That is not our market.
+- **Proof owed:** run Claude Code's security review on the same seed packages; compare precision,
+  $ per package and time against Ringo. If the LLM wins on precision at under $0.05 a package, our
+  value shrinks to the shared cache and history.
