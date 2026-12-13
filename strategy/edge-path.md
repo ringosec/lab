@@ -173,6 +173,33 @@ Why it is hard to copy, and what each part needs:
 The number to watch: **median hours from publish (or advisory) to verdict.** Not measured yet.
 Next: record it on the daily history run, then tighten the cron until it falls.
 
+## Low budget: programs plus small open models, the data is the sauce (Ofri, 2026-12-13)
+Every result above (verdicts, fix plans, the three mitigation lanes) must come without frontier
+models. Frontier models are fine for building Ringo, not for running it.
+
+| Layer | Does | Runs on |
+|---|---|---|
+| **Programs we build (open source)** | Parse, trace taint, match rules, diff releases, group fixes, run tests: everything that can be deterministic | CPU, cron, static files |
+| **Small open-weight models in Docker** | Only the judgment calls: confirm a finding, classify a release as a quiet fix, pick the cheapest viable fix path | One container image, CPU or a cheap GPU, pinned model and prompt |
+| **Frontier models** | Writing the programs and rules; labelling the ground truth; never per-verdict | Our dev time only |
+
+**Why the data is the secret sauce:** the programs and the model image are public, so anyone can run
+them. They cannot run them on history they don't have:
+- **Per-version verdicts kept over time.** A copy started today has no past.
+- **Labelled ground truth:** every tp, fp and weak call with its reason. This trains and grades the
+  small model, and is what makes our precision checkable.
+- **Fix outcomes:** which grouped PRs merged, which split, which got reverted. This tells us which
+  lane a fix belongs in.
+- **Speed:** a verdict minutes after publish needs the pipeline already running on all of it.
+
+The loop: programs find → small model confirms → labels feed back → the small model gets better on
+the data only we have.
+
+**First test, cheap:** rerun the confirm pass (above) with a small open-weight model in Docker,
+using the seed-7 and seed-11 labels as ground truth. The bar: confirm-pass precision within a few
+points of the frontier run, at near-zero cost per verdict. If it holds, the low-budget plan holds.
+Not run yet.
+
 ## Against Wiz, Snyk and SonarQube: what Ringo can do better (2026-12-13)
 They have years, teams and distribution. We do not fight them on what they already do well:
 - **Wiz:** cloud posture and runtime, agentless, sold top-down to security teams.
