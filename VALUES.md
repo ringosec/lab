@@ -134,7 +134,7 @@ strategy/open-core-lessons.md.
 information only: primary sources (CVE/NVD, OSV, GitHub advisories, vendor and maintainer statements,
 peer-reviewed or reproducible research, our own measured data), and practitioners and first-party
 engineering writing with a track record (for example Matt Pocock, claude.dev, the Anthropic
-engineering blog, WorkOS). Every claim we publish links its
+engineering blog, WorkOS, Clerk, Vercel, shadcn). Every claim we publish links its
 source; a claim we cannot source is not published. Rumor, unsourced posts and vendor marketing can
 start a question, never settle one.
 
