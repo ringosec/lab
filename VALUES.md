@@ -130,16 +130,6 @@ or agents use us three years from now. Revenue never depends on someone visiting
 paid thing must still earn when its only caller is an agent. Lessons behind it:
 strategy/open-core-lessons.md.
 
-**Maor Shlomo's mental model (Base44), adopted (Ofri, 2026-12-13).** Solo, bootstrapped,
-profitable from the first paying user ("default alive"); no outside money in the business. Growth
-comes from the product being shared, not from paid marketing: first the founder's friends, then
-strangers who share it. Marketing starts only once strangers stick; before that it is a revolving
-door. Build in public with honest numbers (the good, the bad and the ugly), written for builders who
-are our users. Reward users for sharing what they built (Base44 gave credits; we can give free verdict
-quota). A sale is an option once profitable, never a need; take it only to win the category.
-Where it does not fit, and Maor says so himself: enterprise B2B needs sales. So our paid tier starts
-with self-serve developers and platforms, and enterprises come in only when they find us.
-
 11. **We bet on proven problems.** We build only for problems that have survived every turn of the
    software industry (untrusted input, code you did not write, noise, slow fixes). A new problem
    tied to one technology can vanish when the industry turns, taking the product with it. Test for
