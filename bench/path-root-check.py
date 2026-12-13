@@ -1,5 +1,7 @@
 # Program step before the model: for a path-traversal finding, is there a root containment check
 # in the +-40 lines around the sink? Text only; untrusted code is never executed.
+# CAUTION: the patterns were tuned on the seed-7/11 labels this script scores against, so its
+# 35/39 real kept and 16/17 false dropped need a held-out seed before anyone quotes them.
 # ponytail: regex over a window, an AST dataflow check is the upgrade once this proves useful.
 import json, os, re, sys
 GUARD = re.compile(r"\.startsWith\(\s*\w*(root|base|dir|allowed)\w*|path\.relative\([^)]*\)[\s\S]{0,80}['\"]\.\.['\"]|isPathInside|isWithin|containsPath", re.I)
