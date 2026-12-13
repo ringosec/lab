@@ -88,3 +88,12 @@ Ringo. We never pitch; the bet comes from what they can already see in public:
 Likely bettors are the companies already buying agent security (Snyk, Socket, Cisco, F5, Palo Alto,
 SentinelOne) or people who use the product. Both judge us by the same public numbers, so the work
 that wins customers is the same work that attracts the bet; nothing extra is built for it.
+
+## Why anyone would use us over free scanners (2026-12-13)
+Measured on the same packages (strategy/competitors.md, seed 7 / seed 11 strict precision):
+Ringo 0.56 / 0.81; Cisco skill-scanner 0.04 / 0.04; mcpscan-cli 0.03 / 0; eslint-plugin-mcp-security
+~0.01 / 0.05. Free scanners are free to run and expensive to read: 20-30 false alarms per real bug.
+Reasons, strongest first: (1) a verdict you can act on without triage; (2) before install, with no
+setup, in one call an agent can afford; (3) history: what changed in this version; (4) price.
+Honest gap: no user has chosen us yet; precision is measured on one bug class in JS only. Proof
+we owe: zero-to-verdict under a second, and the same precision table on Python and CLIs.
