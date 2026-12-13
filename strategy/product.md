@@ -3,6 +3,11 @@
 Ringo lets any organization scale intelligence and cut the time it spends on maintenance and
 security, with one loop: **keep the code you didn't write safe and current.**
 
+**Why it matters (Ofri, 2026-12-13):** every hour and token an org spends maintaining code it didn't
+write is taken from its roadmap. Ringo takes that maintenance off them, so their people and their
+frontier-model budget go to the roadmap instead. That is how Ringo helps an org scale intelligence
+(value 12). The pitch: hours and tokens moved from upkeep to roadmap, per repo per month.
+
 | Step | What it does | Who pays the compute | Tier |
 |---|---|---|---|
 | 1. Find | Rust engine reads the lockfile; one verdict per dependency (malicious, vulnerable, behind, fine) with evidence | Customer's CI or laptop; public verdicts are static JSON on a CDN | Free |
