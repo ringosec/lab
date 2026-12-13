@@ -125,3 +125,16 @@ and found things we did not. What still holds, and is now the claim to test:
 - **History:** a model reviews today's code; it does not know what changed since the last version.
 - Ship the 7 missed patterns back as rules (the scanner learns from the model, the Rust/rules-as-data path).
 Indicative only: one run, 20 packages, non-random sample.
+
+## Rules plus model (seed 11)
+Same 20 packages, ground truth 30 items (25 Ringo TPs + 5 re-checked-real LLM-only). Raw data: data/bench/pair-review-seed11.json.
+
+| Setup | Reported | Precision (strict) | Recall | Est. cost |
+|---|---|---|---|---|
+| Ringo alone | 31 | 0.81 (25/31) | 0.83 (25/30) | $0 |
+| LLM alone | 20 | 0.90 (18/20) | 0.80 (24/30) | ~$0.75 (20 pkgs) |
+| Ringo + model | 31 | 0.84 (26/31), 1.00 if 5 unchecked extras are dropped | 0.87 (26/30) | ~$0.67 (model on 8 pkgs) |
+
+The confirm pass kept 24 of 25 TPs and rejected all 6 FPs (30 of 31 agree with labels; it lost open-finding-s2 server.mjs:244, a judgment call). The extend pass added 2 ground-truth finds and 5 unchecked ones, all in one package. Rates: $3.75/M input, $15/M output, $0.30/M cached; token counts are estimates, no counter.
+
+The pair is a little better than either alone on recall, but the LLM keeps the best precision and the gain is one or two findings; the extend pass cannot reach packages Ringo does not flag. Indicative only: one run, 20 packages, non-random sample, and the reviewer read the LLM baseline before the extend pass.
