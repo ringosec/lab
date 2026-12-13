@@ -30,3 +30,18 @@ win there on distribution and contracts, and their margins can absorb a price wa
 - Compete on one measurable axis at a time: precision on a named bug class, published.
 - Kill line: if an incumbent publishes per-rule precision on third-party code within 12 months, our
   wedge narrows to price and speed; re-score where-we-shine.
+
+## Can Wiz or Snyk out-run us by copying? (2026-12-13)
+No guarantee is possible: they can copy any single feature. What we can do is pick moves that cost
+them more to copy than they cost us.
+| Move | Why it is hard for them | Honest limit |
+|---|---|---|
+| Price per issue closed | Cuts into revenue per seat and per workload; their sales plans pay on seats | They can run it as a side offer |
+| Published accuracy per check | They would have to publish it for every product, and every weak number becomes public | They can publish selectively |
+| 30–40% cheaper at ≥80% margin | Their cost includes sales teams and large organisations | Bundling can make our slice free for them |
+| Customers they do not serve | Small teams and self-serve fall below their minimum deal size | That segment pays less |
+| A dated record of being first | Verdicts stamped when they happened cannot be redone later | Registry history itself can partly be rebuilt |
+| Speed of decision | A one-person team ships in hours; they have release trains and approvals | They also use AI; the gap shrinks |
+
+**Signal to watch:** if either ships outcome pricing plus published accuracy, our edge narrows to
+price and speed. Check on each landscape pass.
