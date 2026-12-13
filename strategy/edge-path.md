@@ -1,0 +1,54 @@
+# A viable, fast path in a crowded market
+
+**Written:** 2026-12-13, from a read of five company sites (sources linked per row). Decisions here
+are reversible; the measured numbers in `scoreboard.mjs` decide whether we keep them.
+
+## What the five do
+
+| Company | Sells | Motion | Touches MCP / agent tools | Publishes measured accuracy |
+|---|---|---|---|---|
+| [Sun](https://sun.security) | Runtime control of agent tool calls | Sales-led, demo | Yes: names unvetted tools, skills and MCPs as supply-chain risk | No |
+| [Orion](https://orionsec.io) | Intent-based DLP across endpoints, SaaS, AI tools | Sales-led | AI tools only, no MCP | Claims "5% FP", no method |
+| [Lava](https://lava.security) | Security graph for neocloud / AI datacenter infra | Sales-led, interactive self-check | No | No |
+| [Wiz](https://wiz.io) | Cloud security graph + AI agents that fix | Sales-led | Inventory of agents and MCP servers | No |
+| [Snyk](https://snyk.io) | Developer-first AI security platform | Free entry + sales | Governs agents, packages, MCP servers | No |
+
+## The gap our values fit
+
+1. **Nobody publishes measured accuracy.** Orion's claim has no method; the others make none. Ours
+   is a committed, reproducible number per release (VALUES 1–3). That is the one claim a
+   competitor cannot make without doing the work we already do.
+2. **Everyone sells the platform; nobody sells the MCP verdict as data.** Sun, Wiz and Snyk all
+   need "is this MCP server or tool safe?" as an input to their runtime, graph or inventory. Each
+   would build it themselves, slowly, as a side feature.
+3. **Four of five are sales-led.** A free, no-signup verdict in a minute (VALUES B) is a channel
+   they do not compete on.
+
+## The path: be the verdict supplier, not another platform
+
+Fast, because it needs no platform, no runtime agent and no sales team to start:
+
+1. **Developers, free (now):** the open plugin + a GitHub Action + `npx ringo check <server>`.
+   Number: npm downloads and Action installs.
+2. **The verdict feed (next):** versioned JSON per MCP server and version, with rule, file:line,
+   argument, sink, CWE, and the release's published precision. Free for public use; paid for
+   freshness, history and volume (VALUES C). Number: weekly verdict requests, paying teams.
+3. **Platforms as customers (then):** Sun-, Wiz-, Snyk-shaped companies consume the feed for their
+   MCP coverage instead of building it. Each integration is revenue and makes us the reference
+   source, which is also the acquisition case (VALUES A): they buy the team that ships verdicts
+   faster than they can.
+
+**Not doing:** runtime gateways, DLP, cloud graphs, demos-first sales. Each is a platform war against
+funded incumbents and slows the loop.
+
+## What to copy
+- Lava's interactive self-check as the front door: paste an MCP server name, get its verdict.
+- Snyk's meeting developers in their coding assistant: ship the verdict as an MCP tool too.
+- Wiz's PR-opening fixer, later: a verdict that comes with the patch.
+
+## How we know it is working
+| Step | Number (scoreboard) | Kill or rethink when |
+|---|---|---|
+| 1 | npm weekly downloads; Action installs | flat for 8 weeks after the Action ships |
+| 2 | verdict requests/week; strict precision per release | precision < 0.7 on a fresh seed |
+| 3 | platform integrations; MRR | no platform pilots 6 months after the feed is public |
