@@ -46,3 +46,8 @@ repo would get a month. If that last number is near zero, the head-start feature
 A monthly bill survives only if every month shows value. Each customer gets a monthly report: alerts
 received before the advisory, issues closed, hours saved, false alarms. If a month shows nothing, they cancel,
 so the number of useful alerts per repo per month is the one to measure first.
+
+## Status of the head-start feature (2026-12-13, measured)
+The rules-only quiet-fix flag scored 45% precision and 38% recall on held-out npm data (n=140 releases,
+data/bench/quiet-fix-backtest.json), with a median 19.5-day lead when it hits. Not good enough to charge for.
+Next: a model confirm pass on flagged releases only (cheap, see compute.md), re-scored on the same split.
