@@ -21,7 +21,8 @@ Every org has the same pain, so why has nobody filled these gaps? Market data fr
    loses enterprise deals; an opaque grade does not. Only a company that sells on measured trust
    gains from publishing it.
 3. **Registry-wide history is a calendar cost, not an engineering cost.** It needs months of daily
-   snapshots before it is worth anything, and no investor deck rewards "wait 6 months".
+   snapshots before it is worth anything, and no investor deck rewards "wait 6 months". We are bootstrapped:
+   waiting costs us nothing, so this is the moat we start growing first.
 4. **The data is free and per-server revenue is tiny.** Scanning 10k open servers for small
    per-query prices only works with near-zero cost per verdict; a team with sales salaries cannot.
 5. **No advisory process means no feed to resell.** Socket/Snyk resell CVE-style data; MCP has none,

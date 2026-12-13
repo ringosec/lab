@@ -5,6 +5,12 @@ future frontier models shine, in the open, with great velocity and vision, as an
 productivity multiplier: each model release and each outside contributor makes the same small team
 produce more verified verdicts, not need more people.
 
+**Bootstrapped, so time is not the constraint (Ofri, 2026-12-13):** we take no outside money and
+answer to no investor clock. A path qualifies if it scales, builds an unfair advantage and a clear
+moat, and is valuable to organizations; how long it takes does not disqualify it. Slow-compounding
+assets (registry-wide history, a maintained test set, published precision over time) are preferred
+exactly because funded competitors cannot wait for them.
+
 **Go-to-market (Ofri, 2026-12-13):** product-led growth and agentic sales only. No sales department,
 no outbound, no manual selling. A human joins only when a serious customer comes to us. Every buyer
 path (verdict lookup, CI Action, pricing, checkout, evidence pack) must work self-serve, end to end.
