@@ -61,6 +61,9 @@ E. **We dogfood Interlace OSS.** The verdict engine is our open ESLint security 
    **Open-security risks, handled on purpose:** a finding in someone else's server is disclosed
    to its maintainer before it is public; detection rules are open, the per-server verdict feed
    and history follow their own license; we assume attackers read our rules and ship faster.
+   **Being copied is expected. Our greatest assets are velocity, vision and trustworthiness**:
+   a copier gets today's code, not where we are going next, how fast we get there, or the record
+   of measured, honestly published precision that makes people believe us.
 9. **A milestone is done when it is public.** A number in a private file does not count.
 
 ## How we know (every value is measured)
