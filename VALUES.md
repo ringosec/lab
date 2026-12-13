@@ -16,6 +16,10 @@ The pains every security team has had for twenty years and still has:
 4. **Time from knowing to fixing.** Our answer: a verdict precise enough to act on without triage.
 AI agents and MCP are amplifiers of these pains, not the pain. We lead with the pain.
 
+**Ringo Security (@ringosec) lives anywhere engineers and agents live (Ofri, 2026-12-13).**
+CLI, API, docs, webhooks, SDKs, CI, editors, package managers, agent tools: we go to them, they
+never come to us. Each surface is a thin adapter over one verdict format (strategy/devex.md).
+
 **Budget (Ofri, 2026-12-13):** Ringo runs on $500-600 a month in total, patiently. Every design
 choice must fit it: static files over servers, free CI on public repos, model tokens only where a
 deterministic check cannot go. We are not afraid of competitors; our assets are different.
