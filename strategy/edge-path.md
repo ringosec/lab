@@ -192,6 +192,15 @@ them. They cannot run them on history they don't have:
   lane a fix belongs in.
 - **Speed:** a verdict minutes after publish needs the pipeline already running on all of it.
 
+**What is open and what is ours (Ofri, 2026-12-13):**
+- **Open:** the programs and the protocols they speak. We prefer standard, open protocols (OSV, SARIF,
+  CycloneDX/SPDX, MCP), so anyone can read and plug into what we build.
+- **Ours:** the data, kept in our own cheap, effective store and served through those protocols.
+
+**What the customer gets:** a clear view of where they are vulnerable, detection, and fixes that land
+with the least friction to their own goals. The org spends less of its time maintaining the open
+source it depends on, and more on its own roadmap.
+
 The loop: programs find → small model confirms → labels feed back → the small model gets better on
 the data only we have.
 

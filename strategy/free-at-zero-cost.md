@@ -27,3 +27,13 @@ value from the free tier, so free users never feel cheated.
 ## Check
 Track fixed monthly cost and free users each month. If cost per 1,000 free users ever rises above ~$1,
 something per-user has leaked into the free tier; find it and move it to the user's side or to paid.
+
+## Enterprise tier and knowing our users (Ofri, 2026-12-13)
+- **Enterprise tier:** SSO and every other feature that costs us more to run (audit logs, long history,
+  private deployments, support terms) lives there and is priced above its cost. Nothing that costs us
+  per user is ever free.
+- **Who our users are:** signup (only needed for paid features and higher limits) asks a short series of
+  questions: role, team size, ecosystems, what they want to protect, whether agents write their code.
+  The free CLI never asks and never phones home; the questions come at the point someone wants more.
+- **Cost guard:** hard limits per free account and per IP on anything served from our side, so a spike
+  in free use can't produce a bill. The static verdict files have no per-request cost to guard.
