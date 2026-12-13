@@ -46,6 +46,34 @@ The disclosure deadline (for example 90 days) is still Ofri's call (QUEUE.md).
 The core difference: they are paid for findings and seats; Ringo could be paid for issues closed.
 We do not compete on breadth (cloud runtime, containers, IaC): one slice, end to end.
 
+## Mitigate fast, told to agents (Ofri, 2026-12-13): an idea, not proven
+**Why orgs care:** with agentic SDLCs, orgs push more changes faster. Every fix PR costs a pipeline
+run and some of the team's time. Ringo's promise is **the same fixes in fewer pipelines, merged
+earlier, with less of the team's time**, and the evidence the merge gate needs to say yes quickly.
+
+**Who reads it:** the org's coding agent, not an engineer. So the story is data an agent acts on,
+not a report. Each alert comes with a fix plan: its lane, the exact changes, the tests that prove
+it, and why it is safe to merge. It is served from a feed or our MCP server.
+
+**Three lanes:**
+| Lane | When | What Ringo tells the agent |
+|---|---|---|
+| **Safe, grouped** | The fix keeps behaviour: a patch or minor bump whose diff we have read, or a local guard | Put every such fix into one PR per repo, with the evidence for each. If one fails CI, split it out and merge the rest |
+| **Critical, alone** | Exploitable and reached from the org's code | Open its own PR now; don't wait for the batch |
+| **Breaking** | The only fixed version breaks the API | The cheapest viable path, ranked: a patched release in the same major; a guard at the call site (input check, path root, host allowlist) with no upgrade; turning the feature off in config; the upgrade with a migration plan. Each path comes with its cost and the risk left over |
+
+**Where it fits:** the human gate stays, as at Deploy in the AI SDLC. Ringo makes it quick: one
+reviewed PR instead of N, and a merge-confidence statement backed by evidence.
+
+**Measured by:**
+- CI pipelines run per issue fixed
+- hours from alert to merge
+- share of fix PRs merged without a human edit
+- share reverted after merge, the check that our confidence is honest
+
+**Unproven:** grouping rules, and whether orgs let an agent merge on our evidence. Needs one
+design partner's revert and merge-time data.
+
 ## Which ecosystems, in what order (2026-12-13)
 Order: npm first, then PyPI, then Go and Rust. Decided by data, not taste: the same advisory-lag
 measurement runs per ecosystem, and the order changes if the gap says so.
