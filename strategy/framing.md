@@ -36,6 +36,8 @@ The line makes three claims. Each needs a mechanism and a number we publish, hit
 | **Closes** | Grouped safe PRs; a failing fix splits out; confirm after merge | Median hours from alert to merged and confirmed | Merging for them; the team still merges |
 | **Code you didn't write** | Dependency graph per customer; per-org reach score | Share of alerts that were really reached | Their own code (reported, not the product) |
 
+**Quiet-fix backtest (2026-12-13).** A cheap publish-time flag (release-note keywords, diff touching validation, escaping, regex, path, URL and prototype handling, small patch bump) was scored on 83 GHSA fix releases and 208 same-package, same-year releases with no advisory (75 npm packages; threshold picked on one half by package, reported on the other). Held-out half (40 fixes, 100 non-fixes): precision 45% (base rate 29%), recall 38%. The 15 fixes it caught were flagged a median 467 hours (about 19 days) before the advisory, at least 67 hours ahead. Verdict: a miss as a stand-alone flag. It finds fewer than half of the fixes and more than half of its flags are noise; the lead time is real but only for the cases it catches. Small sample, one package set, GitHub notes missing for a third of the fixes. Data: `data/bench/quiet-fix-backtest.json`.
+
 Until the numbers exist the public line is the measurable version: "Ringo tells you about
 vulnerabilities in your dependencies a median of N days before the advisory, and closes them in
 M hours." N and M are filled from data, never estimated.
