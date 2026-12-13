@@ -72,3 +72,16 @@ HTTP handler, skill script). The engine's core is already protocol-neutral (tain
 agent-controlled input to a dangerous sink); each protocol is just a source adapter. Next adapters,
 in order of what survives a post-MCP world: CLI argv, then HTTP handlers, then Python. The edge
 findings (writes to an agent-chosen path, services bound to every interface) are not MCP-specific.
+
+## What Ringo builds (2026-12-13)
+**Main product: a verdict on code you did not write, before it runs.** `ringosec check <target>`
+for any package, CLI, repo or tool an engineer or agent is about to install or execute: does
+untrusted input reach a file write, shell, URL fetch or secret? Rule, file:line, CWE, the rule's
+published precision. MCP is one input among npm, PyPI, crates, GitHub repos and CLIs.
+1. **Now:** CLI + static verdict files for JS/TS packages (engine exists, precision 0.81 measured).
+2. **Next:** CLI-argv and HTTP-handler adapters; Python. GitHub Action and SARIF into existing dashboards.
+3. **Compounding:** registry-wide, per-version verdict history (the cron already collecting) and
+   change alerts by webhook: "the package you use just started writing outside its folder".
+4. **Paid:** registries and platforms buying verdicts in bulk; companies buying evidence packs.
+5. **Later:** Rust engine (cost per verdict), Go and Rust targets, agent-written rules.
+Not ours: runtime agent protection, cloud posture, malware feeds (Socket), whole-repo SAST.
