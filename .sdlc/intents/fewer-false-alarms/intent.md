@@ -1,6 +1,6 @@
 # Intent: fewer false alarms in tool-argument verdicts
 
-**Status:** proposed · **Opened:** 2026-12-13 · **Owner:** `@ofri-peretz`
+**Status:** accepted (2026-12-13) · **Opened:** 2026-12-13 · **Owner:** `@ofri-peretz`
 
 ## What is wanted
 The `*-in-tool` rules stop flagging the patterns that made up 10 of the 11 false positives in the

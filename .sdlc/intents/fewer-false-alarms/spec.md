@@ -1,6 +1,6 @@
 # Design: fewer false alarms in tool-argument verdicts
 
-Intent: [`intent.md`](./intent.md). **Status:** proposed.
+Intent: [`intent.md`](./intent.md). **Status:** accepted (2026-12-13).
 
 ## Requirements
 - R1 (SSRF, fixed host): `no-ssrf-in-tool` reports only when a tool argument can change the
