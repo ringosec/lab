@@ -5,6 +5,12 @@ future frontier models shine, in the open, with great velocity and vision, as an
 productivity multiplier: each model release and each outside contributor makes the same small team
 produce more verified verdicts, not need more people.
 
+**Not built on a protocol (Ofri, 2026-12-13):** Ringo does not bet on MCP or any other trend. Agents
+may move from MCP to plain API and CLI calls; the risk stays the same: input an agent controls
+reaching a dangerous action (file write, shell, network, secret) in code the agent runs for you.
+Ringo checks that path in any code an agent invokes (MCP tool, CLI, API handler, skill script).
+MCP is one entry point among several, never the product.
+
 **Bootstrapped, so time is not the constraint (Ofri, 2026-12-13):** we take no outside money and
 answer to no investor clock. A path qualifies if it scales, builds an unfair advantage and a clear
 moat, and is valuable to organizations; how long it takes does not disqualify it. Slow-compounding

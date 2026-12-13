@@ -64,3 +64,11 @@ weekly installs of the free tool; first paying registry or platform. Re-scored e
 
 **Revised focus: unchanged in order (1 → 2 → 3), with 4 reframed** as a maintained vulnerability
 corpus that the malice benchmarks lack, and scored against MCPZoo and MalSkillBench, not alone.
+
+## Protocol-neutral reframe (Ofri, 2026-12-13)
+MCP is not the foundation: agents may switch to plain API and CLI calls. Areas 1 and 2 merge into
+one: **code an AI agent runs on your behalf**, whatever the entry point (MCP tool handler, CLI argv,
+HTTP handler, skill script). The engine's core is already protocol-neutral (taint from
+agent-controlled input to a dangerous sink); each protocol is just a source adapter. Next adapters,
+in order of what survives a post-MCP world: CLI argv, then HTTP handlers, then Python. The edge
+findings (writes to an agent-chosen path, services bound to every interface) are not MCP-specific.
