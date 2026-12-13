@@ -5,6 +5,10 @@ future frontier models shine, in the open, with great velocity and vision, as an
 productivity multiplier: each model release and each outside contributor makes the same small team
 produce more verified verdicts, not need more people.
 
+**Go-to-market (Ofri, 2026-12-13):** product-led growth and agentic sales only. No sales department,
+no outbound, no manual selling. A human joins only when a serious customer comes to us. Every buyer
+path (verdict lookup, CI Action, pricing, checkout, evidence pack) must work self-serve, end to end.
+
 These guide every decision in ringosec, in this order when they conflict. They inherit from
 [ofriperetz.dev PRINCIPLES.md](https://github.com/ofri-peretz/interlace/blob/main/PRINCIPLES.md).
 Rule 1 there ("packages, never services") has exactly one sanctioned exception, and ringosec is it.
