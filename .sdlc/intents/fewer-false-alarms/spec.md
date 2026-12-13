@@ -1,6 +1,6 @@
 # Design: fewer false alarms in tool-argument verdicts
 
-Intent: [`intent.md`](./intent.md). **Status:** accepted (2026-12-13).
+Intent: [`intent.md`](./intent.md). **Status:** built, Check passing (2026-12-13); ships on merge.
 
 ## Requirements
 - R1 (SSRF, fixed host): `no-ssrf-in-tool` reports only when a tool argument can change the
@@ -57,3 +57,24 @@ is itself safe.
 - **Measured on seed 7 with the built plugin:** 14/14 true positives kept, 9/11 false positives
   dropped (open-finding-s3 x2, darkradar, domshell, screencast x5). Kept: census-geocode (skipped as ambiguous
   in R1) and open-finding-s8:2654 (above).
+- **Screencast needed three more shapes** (eslint commit 28e0c88): an aliased `relative` import, a
+  guard inside `try` whose `catch` returns an error, and a wrap applied in a setup function that
+  takes the server, with tools registered by other setup functions called after it on the same
+  binding. Without them fpDropped was 4.
+
+## Test (2026-12-13)
+
+Check → **PASS**, exit 0. Seed 11, rescanned with the built plugin, labelled by an independent
+read-only reviewer: strict precision **0.806** (25 tp / 31).
+
+| rule | tp | fp |
+| --- | --- | --- |
+| no-path-traversal-in-tool | 24 | 0 |
+| no-ssrf-in-tool | 0 | 3 |
+| require-http-transport-hardening | 1 | 3 |
+
+Seed 7 against the new baseline: 14/14 tp kept, 9 fp dropped. `data/findings.json` is now the
+seed-7 scan with this build. The remaining false positives on seed 11 are three fixed-host SSRF
+helpers reached through a `path.startsWith("http")` branch (the census shape) and three transport
+findings behind route-level auth or an Origin check in another file. Those are the next intent's
+targets. Ships when the eslint PR on `sdlc/fewer-false-alarms` merges.
