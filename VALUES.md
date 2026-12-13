@@ -41,6 +41,9 @@ E. **We dogfood Interlace OSS.** The verdict engine is our open ESLint security 
 4. **Build in the open.** Repos are public by default. The open layer is the rules, the CLI, and
    the data format. The hosted layer is the history and the freshness, and that is what we sell.
    Private only by a recorded decision (`foundation` is private because it holds strategy).
+   **The license varies per component** and is a recorded decision for each: open development does
+   not mean one license for everything (permissive for the rules and CLI; the data and history may
+   carry a different one).
 5. **We never become the thing we flag.** No telemetry on users and no selling who installs what
    (Product 2 is dropped). The CLI works offline against a static snapshot.
 6. **Every caller is first-class.** Agents via MCP, CI via exit codes and SARIF, humans via a page.
