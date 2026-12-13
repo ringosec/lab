@@ -16,7 +16,7 @@ The pains every security team has had for twenty years and still has:
 4. **Time from knowing to fixing.** Our answer: a verdict precise enough to act on without triage.
 AI agents and MCP are amplifiers of these pains, not the pain. We lead with the pain.
 
-**Old problems, solved much better and cheaper (Ofri, 2026-12-13).** We pick problems that have
+**We bet on proven problems. Old problems, solved much better and cheaper (Ofri, 2026-12-13).** We pick problems that have
 survived every era of the software industry (mainframe, web, cloud, mobile, now agents) and solve
 them far better at a far lower price. A problem that only exists in one era may vanish with it;
 we do not build for it. Test for any new area: was this a problem ten years ago, and will it be in ten?
