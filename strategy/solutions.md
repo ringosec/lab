@@ -9,6 +9,7 @@ code), into the agentic era. Not new, unproven problems.
 | **Scan deeper** | Follow untrusted input through code and dependencies, model confirms | precision and recall on fixed ground truth |
 | **Find more in OSS** | Our own research finds vulnerabilities nobody has reported | new, maintainer-confirmed findings per month |
 | **Customers first** | Customers know and are protected before the public advisory | hours ahead of GHSA/NVD |
+| **Assess advisories** | Read every advisory (GHSA, OSV, NVD) and score how likely it is to really hurt *this* org: is the vulnerable code reached from their code, is it exploited (CISA KEV, EPSS), is a fix available. Also score how likely an unannounced release is a quiet security fix. | share of alerts the org acts on; precision of the "quiet fix" score against advisories that later appear |
 | **Mitigate fast** | Few grouped, safe-to-merge PRs; a failing fix splits out | hours from alert to merge |
 
 ## "Customers first" without breaking trust
@@ -21,3 +22,12 @@ Selling an unfixed vulnerability before the maintainer knows would break our tru
 - **Vulnerabilities others fix:** we read every release, so we catch silent fixes and alert
   customers before the advisory exists.
 The disclosure deadline (for example 90 days) is still Ofri's call (QUEUE.md).
+
+## Assessing advisories: what exists, and our angle
+- **Exists:** EPSS (FIRST) predicts exploitation per CVE, for everyone at once. CISA KEV lists
+  exploited CVEs. Snyk, Endor and Socket sell reachability.
+- **Proven problem:** most advisories never touch the code that uses them, and alert fatigue makes
+  teams ignore the ones that do.
+- **Our possible angle:** the score is per org, not per CVE (EPSS plus whether *their* code reaches
+  it), its accuracy is published, and the "quiet fix" score points at the gap before an advisory
+  exists. Unmeasured.
