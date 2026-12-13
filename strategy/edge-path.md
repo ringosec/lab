@@ -172,3 +172,28 @@ Why it is hard to copy, and what each part needs:
 
 The number to watch: **median hours from publish (or advisory) to verdict.** Not measured yet.
 Next: record it on the daily history run, then tighten the cron until it falls.
+
+## Against Wiz, Snyk and SonarQube: what Ringo can do better (2026-12-13)
+They have years, teams and distribution. We do not fight them on what they already do well:
+- **Wiz:** cloud posture and runtime, agentless, sold top-down to security teams.
+- **Snyk:** known-vulnerability matching across dependencies, a large advisory database, a free tier
+  that leads into enterprise sales.
+- **SonarQube:** quality and security of *your own* code, self-hosted; deeper security analysis sits
+  in paid editions.
+
+Where each is structurally slow, and Ringo can be better:
+| Where | Incumbents today | Ringo |
+|---|---|---|
+| **Time to first value** (adoption) | Wiz: cloud connect plus a sales cycle. Snyk: account and token. SonarQube: a server to run. | One command, no account: `npx @ringosec/cli check <pkg>`. First verdict in seconds. |
+| **The window before an advisory** | Matching known CVEs waits for an advisory to exist | A verdict on every new version as it lands, before anyone files an advisory |
+| **Code you did not write** | Sonar reads your repo; Wiz sees your cloud | Third-party packages, tools and skills, checked before install |
+| **Fix, not alert** | Findings queues and dashboards | Exact line, safe version or patch, a ready PR; measured time to fix |
+| **Published numbers** | No public per-rule precision or advisory latency | Precision, publish-to-verdict hours, time to fix: public and dated |
+| **Price** | Per-seat, sales-led | 30–40% lower, self-serve, agents can buy |
+
+The honest risk: all three can add any one row. What they cannot easily do is all of them at once
+without breaking a sales-led model priced per seat. That is the bet.
+
+The first number to prove: **how long the window before an advisory really is.** If new malicious or
+vulnerable versions usually get a public advisory within hours, that row is weak. If it takes days,
+it is our opening. Measured next (data/bench/advisory-lag.json).
