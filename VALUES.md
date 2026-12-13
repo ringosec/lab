@@ -1,5 +1,10 @@
 # ringosec values
 
+**Mission (Ofri, 2026-12-13):** disrupt security by building the pipelines and infrastructure that let
+future frontier models shine, in the open, with great velocity and vision, as an exponential
+productivity multiplier: each model release and each outside contributor makes the same small team
+produce more verified verdicts, not need more people.
+
 These guide every decision in ringosec, in this order when they conflict. They inherit from
 [ofriperetz.dev PRINCIPLES.md](https://github.com/ofri-peretz/interlace/blob/main/PRINCIPLES.md).
 Rule 1 there ("packages, never services") has exactly one sanctioned exception, and ringosec is it.
