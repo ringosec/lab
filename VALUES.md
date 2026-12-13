@@ -53,6 +53,10 @@ E. **We dogfood Interlace OSS.** The verdict engine is our open ESLint security 
    **The license varies per component** and is a recorded decision for each: open development does
    not mean one license for everything (permissive for the rules and CLI; the data and history may
    carry a different one).
+   **Why open is core, not a tactic:** We have fewer people, less money and a smaller AI budget than anyone we compete with. Building
+   in the open is how we get more of all three: contributors and agents write rules, users re-run
+   our checks, and everyone can watch how fast we ship. The scarce resource we manage is tokens,
+   so we measure how well we spend them (cost per shipped intent, per verified verdict).
 5. **We never become the thing we flag.** No telemetry on users and no selling who installs what
    (Product 2 is dropped). The CLI works offline against a static snapshot.
 6. **Every caller is first-class.** Agents via MCP, CI via exit codes and SARIF, humans via a page.
@@ -63,20 +67,18 @@ E. **We dogfood Interlace OSS.** The verdict engine is our open ESLint security 
    expect it to be copied. The registry-wide, per-version history of tool definitions, findings
    and drift grows with every tick, but it is a product of shipping fast, not a wall to hide
    behind. Nothing is justified by "no one else can do this".
-   We have fewer people, less money and a smaller AI budget than anyone we compete with. Building
-   in the open is how we get more of all three: contributors and agents write rules, users re-run
-   our checks, and everyone can watch how fast we ship. The scarce resource we manage is tokens,
-   so we measure how well we spend them (cost per shipped intent, per verified verdict).
    **Open-security risks, handled on purpose:** a finding in someone else's server is disclosed
    to its maintainer before it is public; detection rules are open, the per-server verdict feed
    and history follow their own license; we assume attackers read our rules and ship faster.
    **Being copied is expected. Our greatest assets are velocity, vision and trustworthiness**:
    a copier gets today's code, not where we are going next, how fast we get there, or the record
    of measured, honestly published precision that makes people believe us.
-   **A low budget is a mental model, and our prices follow it.** We run on static files, crons
-   and a small token budget, so we price 30–40% below the competitor for the same job and still keep a
-   gross margin of at least 80%, measured from what each verdict costs us to make.
 9. **A milestone is done when it is public.** A number in a private file does not count.
+10. **Lower price, always, from lower cost.** A low budget is a mental model, and our prices follow
+   it. We run on static files, crons and a small token budget, so we price 30–40% below the
+   competitor for the same job and still keep a gross margin of at least 80%, measured from what
+   each verdict costs us to make. Cost per verdict must fall every quarter; the price follows it
+   down. A price we can only hold by losing money breaks this value.
 
 ## How we know (every value is measured)
 
