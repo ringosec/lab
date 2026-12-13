@@ -96,3 +96,12 @@ Kill criteria (from the plan; rechecked every loop tick):
 - Drift across the tracked servers is fewer than 5 meaningful events per month.
 
 If both hold, ringosec is a feature of our open plugins, not a company.
+
+## The bet under all of it (Ofri, 2026-12-13)
+
+Frontier models keep getting smarter. We build the infrastructure that lets them shine, not
+work they will make obsolete: ground-truth verdicts, the precision harness (`check-precision.mjs`),
+the drift history and deterministic checks. **Models propose; deterministic checks verify and
+measure.** Every model upgrade then lowers our cost per verdict and raises precision without
+hiring, which is how "cheap to build" compounds into velocity, vision, PLG and trust.
+Don't hand-tune what the next model will do better; build what lets any model be measured.

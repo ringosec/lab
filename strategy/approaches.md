@@ -31,3 +31,7 @@ or a platform war, and none fits a 30–40% lower price at 80% margin.
 
 **First evidence for 1 (a81146a):** on the same 12 packages our strict precision is 0.56; the free
 static scanners score 0.01–0.07, and none found a real defect we missed.
+
+**Revisit as models improve:** approaches marked Out for needing people (2 incident response,
+5 pen-testing, 12 disclosure) may become people-free once agents can do the work, with our
+deterministic checks verifying it. Re-score them each landscape tick.
