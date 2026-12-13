@@ -132,7 +132,9 @@ strategy/open-core-lessons.md.
 
 **Trustworthy sources only (Ofri, 2026-12-13).** Ringo is inspired by, and acts on, trustworthy
 information only: primary sources (CVE/NVD, OSV, GitHub advisories, vendor and maintainer statements,
-peer-reviewed or reproducible research, our own measured data). Every claim we publish links its
+peer-reviewed or reproducible research, our own measured data), and practitioners and first-party
+engineering writing with a track record (for example Matt Pocock, claude.dev, the Anthropic
+engineering blog). Every claim we publish links its
 source; a claim we cannot source is not published. Rumor, unsourced posts and vendor marketing can
 start a question, never settle one.
 
