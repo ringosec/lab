@@ -25,6 +25,32 @@ the loop; a row that changes our gap goes into `edge-path.md`.
 a free scanner. Cheapest test: publish seed-7/seed-11 precision next to the free scanners' on the same
 servers, then offer one registry the feed for free and count whether it gets used.
 
+### First half of that test: seed 7 against the free static scanners (2026-12-13)
+
+These are the 12 packages Ringo judged in seed 7 (seed 11 has no verdicts yet). Every scanner used the same
+strict rubric: a finding counts only if it is exploitable at that file:line. Weak findings count against
+precision. Findings that already had a Ringo verdict kept it. Independent reviewers with fresh context judged
+the rest. Per-finding verdicts are in [data/scanner-compare.json](../data/scanner-compare.json).
+
+| Scanner | Findings | Strict precision | Ringo's 14 real findings it missed | Its real findings Ringo missed |
+|---|---|---|---|---|
+| **Ringo (seed 7)** | 25 | **0.56** (14 tp) | n/a | n/a |
+| Cisco skill-scanner 2.3.3 | 158 | 0.04 (6 tp) | 9 | 0 (its 1 extra tp is the import line for Ringo's onramp :73 finding) |
+| mcpscan-cli 0.23.0 | 31 | 0.03 (1 tp) | 13 | 0 |
+| eslint-plugin-mcp-security 0.2.5 | 288 | 0.07 on 41 judged; about 0.01 extrapolated | 10 | 0 |
+| eslint-plugin-security-mcp 3.0.10 | 0 | n/a | 14 | 0 |
+
+The ESLint plugin's large rule groups were sampled at 12 findings per rule, with the seed fixed at 7. Its three
+tp all fall on open-finding-s8 lines where Ringo already has a verdict.
+
+Some scanners did not run. Cisco mcp-scanner behavioral needs a paid LLM key, which is Ofri's call. Cisco
+mcp-scanner static, remote and stdio modes, and owasp-mcp-scan, need a running server, and we do not launch
+untrusted servers. Snyk agent-scan needs an account. NVIDIA SkillSpector is not published on PyPI or npm.
+Mondoo needs cnspec and an account.
+
+**Result:** on these servers Ringo's precision is 8–17× higher than these scanners' (about 40× against the ESLint extrapolation). No free scanner found a
+real defect that Ringo missed. The second half of the test, whether a registry uses the feed, is still open.
+
 ## Price point (Ofri, 2026-12-13)
 
 **Target: 30–40% below the competitor's price for the same job, at ≥80% gross margin.** That caps
