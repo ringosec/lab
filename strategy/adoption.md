@@ -1,6 +1,6 @@
 # How we build adoption and community: Maor Shlomo's playbook (Base44)
 
-Ofri, 2026-12-13: our way to grow adoption and community, not a company value. Base44 ran on different values than ours; what we share with it is velocity.
+Ofri, 2026-12-13: our way to grow adoption and community, not a company value. Base44 ran on different values than ours; what we share with it is velocity: a small team (currently one person) moving exponentially fast.
 
 Solo, bootstrapped,
 profitable from the first paying user ("default alive"); no outside money in the business. Growth

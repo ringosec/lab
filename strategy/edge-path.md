@@ -111,3 +111,17 @@ we owe: zero-to-verdict under a second, and the same precision table on Python a
 - **Proof owed:** run Claude Code's security review on the same seed packages; compare precision,
   $ per package and time against Ringo. If the LLM wins on precision at under $0.05 a package, our
   value shrinks to the shared cache and history.
+
+## What the LLM baseline changes (seed 11, 2026-12-13)
+One plain LLM review of 20 packages (data/bench/llm-review-seed11.json): 19 of our 25 true positives,
+none of our 6 false positives, 7 findings we missed (5 re-checked real). About $0.04 per package.
+So "better results than an LLM" is **not** our edge on a single package; the LLM matched our precision
+and found things we did not. What still holds, and is now the claim to test:
+- **Cost and repeatability at registry scale:** our verdict is deterministic and near $0; an LLM pass
+  is ~$0.04 per package per version and differs run to run. Re-checking every version of every package
+  is where that gap compounds.
+- **The pair beats either alone:** our rules find candidates cheaply, a model confirms and extends.
+  Next check: rules + model on the same 20, against each alone.
+- **History:** a model reviews today's code; it does not know what changed since the last version.
+- Ship the 7 missed patterns back as rules (the scanner learns from the model, the Rust/rules-as-data path).
+Indicative only: one run, 20 packages, non-random sample.
