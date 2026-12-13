@@ -64,6 +64,9 @@ E. **We dogfood Interlace OSS.** The verdict engine is our open ESLint security 
    **Being copied is expected. Our greatest assets are velocity, vision and trustworthiness**:
    a copier gets today's code, not where we are going next, how fast we get there, or the record
    of measured, honestly published precision that makes people believe us.
+   **A low budget is a mental model, and our prices follow it.** We run on static files, crons
+   and a small token budget, so we meet customers below the incumbents' price points and keep the
+   margin honest by measuring what each verdict costs us to make.
 9. **A milestone is done when it is public.** A number in a private file does not count.
 
 ## How we know (every value is measured)
@@ -77,6 +80,7 @@ anyway (request counts, installs, issued keys), never from who the user is (rule
 | --- | --- | --- |
 | Free-tier adoption | weekly verdict requests; weekly distinct API keys; npm + Action installs | CDN/API counts, npm, GitHub. Not yet |
 | Revenue | MRR, paying teams, free→paid conversion | Stripe. Not yet |
+| Low price | our price vs the incumbent's for the same job; cost to produce one verdict; gross margin per verdict | pricing page, usage logs. Not yet |
 | A Velocity | intent→shipped lead time; PRs merged per week; median PR open→merge | git + `gh`. Not yet scripted |
 | A Token allocation | AI spend per shipped intent; AI spend per verified verdict; precision gained per $ | usage logs + `check-precision.mjs`. Not yet |
 | A Open leverage | outside contributors and agent-written rules merged per month; forks; re-runs of our checks by others | `gh`, npm. Not yet |

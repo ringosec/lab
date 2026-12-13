@@ -24,3 +24,11 @@ the loop; a row that changes our gap goes into `edge-path.md`.
 **Riskiest assumption:** a registry or platform will pay for precision it can verify instead of using
 a free scanner. Cheapest test: publish seed-7/seed-11 precision next to the free scanners' on the same
 servers, then offer one registry the feed for free and count whether it gets used.
+
+## Price point (Ofri, 2026-12-13)
+
+We price below the incumbents because our cost structure is lower, not as a discount. Starting
+anchors to beat, per buyer: developer seats under Socket/Snyk's $25/dev/month (or free, since the
+open plugin is the seat product); the verdict feed priced per server or per query, well under a
+platform's cost to build it; enterprise evidence packs well under Endor Labs' ~$34.7k median.
+Prices are set from measured cost per verdict, and the margin is on the scoreboard.
