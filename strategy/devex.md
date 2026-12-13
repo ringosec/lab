@@ -37,3 +37,13 @@ and the same call as an agent tool. Same input, same verdict, same bytes: agents
 ## Measure it
 Time from `npx` to first verdict; tokens per agent verdict; share of findings fixed without triage;
 agent-proposed rules accepted per month. Each goes on the scoreboard.
+
+## Velocity that compounds with each model (Ofri, 2026-12-13)
+Stronger frontier models will arrive; we build so each one multiplies our output on the same budget.
+- **Model-agnostic harness.** Models propose findings, rules and patches; deterministic checks
+  verify them. Swapping the model changes nothing else.
+- **Re-score each new model within a day of release** on the seeded sample (precision, tokens per
+  verdict, cost per verdict). Switch only when it wins on the numbers.
+- **A standing queue of intents with Checks.** A stronger model clears more of it per day, so velocity
+  rises without hiring; measured as intents shipped per week on the scoreboard.
+- **Never rely on one model's quirks** (prompts tuned to one vendor), so the upgrade is a config line.
