@@ -16,6 +16,10 @@ The pains every security team has had for twenty years and still has:
 4. **Time from knowing to fixing.** Our answer: a verdict precise enough to act on without triage.
 AI agents and MCP are amplifiers of these pains, not the pain. We lead with the pain.
 
+**Budget (Ofri, 2026-12-13):** Ringo runs on $500-600 a month in total, patiently. Every design
+choice must fit it: static files over servers, free CI on public repos, model tokens only where a
+deterministic check cannot go. We are not afraid of competitors; our assets are different.
+
 **Fast engine, low-level language (Ofri, 2026-12-13):** the tooling world is moving engines to Go and
 Rust for speed (oxc, Biome, Ruff, uv, esbuild, Turbopack). Ringo's engine follows: the hot path
 (parse, taint, verdict) moves to Rust, starting from oxc's parser, while rules stay as data. Speed is
