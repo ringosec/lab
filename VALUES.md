@@ -10,9 +10,9 @@ answer to no investor clock. A path qualifies if it scales, builds an unfair adv
 moat, and is valuable to organizations; how long it takes does not disqualify it. Slow-compounding
 assets (registry-wide history, a maintained test set, published precision over time) are preferred
 exactly because funded competitors cannot wait for them.
-The only outside money we accept is money paid to the founder for a percentage, with the operation
-unchanged: no board control, no growth targets, no change to values, pricing, openness or pace. Money
-that comes with conditions on how Ringo runs is declined.
+The only outside money we accept is a life-changing sum (on the order of a couple million dollars)
+paid to the founder for a percentage, with the operation unchanged: no board control, no growth targets, no change to values, pricing, openness or pace. Money
+that comes with conditions on how Ringo runs is declined. No VC or angel rounds, at least for now.
 
 **Go-to-market (Ofri, 2026-12-13):** product-led growth and agentic sales only. No sales department,
 no outbound, no manual selling. A human joins only when a serious customer comes to us. Every buyer
