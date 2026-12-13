@@ -1,0 +1,2150 @@
+{
+ "measured_on": "2026-12-13",
+ "window": "advisories published 2026-09-14..2026-12-13 (90 days)",
+ "method": [
+  "Same measurement as data/bench/advisory-lag.json (GHSA fixed_version_publish_to_advisory_hours), per ecosystem. Public metadata only: no package installed, no tarball downloaded, no code executed.",
+  "Advisories: GitHub reviewed advisories (GHSA REST API via `gh api /advisories?ecosystem=<pip|go|rust>&type=reviewed&published=2026-09-14..2026-12-13`), the same GHSA set OSV mirrors. The npm run read them from the OSV dump; here the REST API is used, so the pool can differ slightly from an OSV read. Fixed version = first_patched_version of the first vulnerability entry in that ecosystem that has one; advisories with none are skipped.",
+  "Up to 100 sampled evenly over advisory publish time: index i*N/n over the candidates sorted by published_at, no randomness (same as npm). lag = advisory published_at minus fix-release publish time, in hours (negative = advisory preceded the fixed release).",
+  "Fix-release time: PyPI JSON API /pypi/<pkg>/<ver>/json (earliest upload_time_iso_8601 across the release files); proxy.golang.org/<escaped module>/@v/v<ver>.info Time; crates.io /api/v1/crates/<name>/<ver> version.created_at.",
+  "Quantiles use linear interpolation. Advisory time is GitHub's publish time for the GHSA, not OSV's."
+ ],
+ "sources": [
+  {
+   "name": "GitHub advisory REST API",
+   "url": "https://api.github.com/advisories"
+  },
+  {
+   "name": "PyPI JSON API",
+   "url": "https://pypi.org/pypi/<pkg>/<ver>/json"
+  },
+  {
+   "name": "Go module proxy",
+   "url": "https://proxy.golang.org/<module>/@v/<ver>.info"
+  },
+  {
+   "name": "crates.io API",
+   "url": "https://crates.io/api/v1/crates/<name>/<ver>"
+  }
+ ],
+ "summary": {
+  "PyPI": {
+   "n": 96,
+   "min": -92.38,
+   "p25": 248.4,
+   "median": 708.3,
+   "p75": 2178.6,
+   "p90": 3187.0,
+   "max": 29902.74,
+   "share_within_24h": 0.042,
+   "share_negative": 0.01,
+   "pool_total": 732,
+   "pool_with_patched_version": 692,
+   "sampled": 100,
+   "skips": {
+    "no_patched_version": 40,
+    "pypi_http404": 4
+   }
+  },
+  "Go": {
+   "n": 87,
+   "min": 28.29,
+   "p25": 1089.8,
+   "median": 1761.4,
+   "p75": 2768.3,
+   "p90": 3478.4,
+   "max": 5887.76,
+   "share_within_24h": 0.0,
+   "share_negative": 0.0,
+   "pool_total": 447,
+   "pool_with_patched_version": 428,
+   "sampled": 100,
+   "skips": {
+    "no_patched_version": 19,
+    "goproxy_http404": 13
+   }
+  },
+  "crates.io": {
+   "n": 74,
+   "min": 30.89,
+   "p25": 350.1,
+   "median": 1236.5,
+   "p75": 2741.3,
+   "p90": 3382.9,
+   "max": 4094.67,
+   "share_within_24h": 0.0,
+   "share_negative": 0.0,
+   "pool_total": 82,
+   "pool_with_patched_version": 78,
+   "sampled": 78,
+   "skips": {
+    "no_patched_version": 4,
+    "crates_http400": 3,
+    "crates_http404": 1
+   }
+  }
+ },
+ "rows": {
+  "PyPI": [
+   {
+    "id": "GHSA-rrxg-g2pf-6hh4",
+    "package": "esphome-device-builder",
+    "advisory_published": "2026-09-14T18:08:57Z",
+    "fixed_version": "1.0.12",
+    "fixed_published": "2026-06-20T17:08:26.488386Z",
+    "fix_to_advisory_hours": 2065.01
+   },
+   {
+    "id": "GHSA-4mf4-73j6-mvrw",
+    "package": "djust",
+    "advisory_published": "2026-09-16T21:50:53Z",
+    "fixed_version": "1.0.7",
+    "fixed_published": "2026-06-22T16:25:37.605771Z",
+    "fix_to_advisory_hours": 2069.42
+   },
+   {
+    "id": "GHSA-7prp-2623-8g45",
+    "package": "djust",
+    "advisory_published": "2026-09-16T22:09:38Z",
+    "fixed_version": "1.0.7",
+    "fixed_published": "2026-06-22T16:25:37.605771Z",
+    "fix_to_advisory_hours": 2069.73
+   },
+   {
+    "id": "GHSA-8pw2-6jv3-mj5j",
+    "package": "vllm",
+    "advisory_published": "2026-09-17T17:17:39Z",
+    "fixed_version": "0.28.0",
+    "fixed_published": "2026-08-26T10:07:25.091628Z",
+    "fix_to_advisory_hours": 535.17
+   },
+   {
+    "id": "GHSA-3hmm-rh5q-gwwr",
+    "package": "lmdeploy",
+    "advisory_published": "2026-09-18T17:04:01Z",
+    "fixed_version": "0.12.3",
+    "fixed_published": "2026-04-22T05:36:40.067669Z",
+    "fix_to_advisory_hours": 3587.46
+   },
+   {
+    "id": "GHSA-8q6g-vjhf-jp8m",
+    "package": "psd-tools",
+    "advisory_published": "2026-09-22T19:45:51Z",
+    "fixed_version": "1.17.4",
+    "fixed_published": "2026-06-24T12:28:38.035780Z",
+    "fix_to_advisory_hours": 2167.29
+   },
+   {
+    "id": "GHSA-w66g-j6c4-hcfc",
+    "package": "mcp-atlassian",
+    "advisory_published": "2026-09-22T20:34:47Z",
+    "fixed_version": "0.22.0",
+    "fixed_published": "2026-07-10T13:40:13.653963Z",
+    "fix_to_advisory_hours": 1782.91
+   },
+   {
+    "id": "GHSA-mfv2-4wvm-9pgp",
+    "package": "mcp-atlassian",
+    "advisory_published": "2026-09-22T20:35:06Z",
+    "fixed_version": "0.22.0",
+    "fixed_published": "2026-07-10T13:40:13.653963Z",
+    "fix_to_advisory_hours": 1782.91
+   },
+   {
+    "id": "GHSA-g2r2-3j32-j27x",
+    "package": "mcp-atlassian",
+    "advisory_published": "2026-09-22T20:35:25Z",
+    "fixed_version": "0.22.0",
+    "fixed_published": "2026-07-10T13:40:13.653963Z",
+    "fix_to_advisory_hours": 1782.92
+   },
+   {
+    "id": "GHSA-g5xv-mhgm-v5f6",
+    "package": "mcp-atlassian",
+    "advisory_published": "2026-09-22T20:36:34Z",
+    "fixed_version": "0.22.0",
+    "fixed_published": "2026-07-10T13:40:13.653963Z",
+    "fix_to_advisory_hours": 1782.94
+   },
+   {
+    "id": "GHSA-frch-4w6v-q5xx",
+    "package": "lightrag-hku",
+    "advisory_published": "2026-09-22T20:40:22Z",
+    "fixed_version": "1.5.5",
+    "fixed_published": "2026-07-31T12:08:28.786083Z",
+    "fix_to_advisory_hours": 1280.53
+   },
+   {
+    "id": "GHSA-5vjj-2r48-q622",
+    "package": "zapros",
+    "advisory_published": "2026-09-23T13:58:35Z",
+    "fixed_version": "0.14.0",
+    "fixed_published": "2026-06-23T09:18:18.611368Z",
+    "fix_to_advisory_hours": 2212.67
+   },
+   {
+    "id": "GHSA-8v8h-hg4w-mvq2",
+    "package": "hpack",
+    "advisory_published": "2026-09-24T19:43:26Z",
+    "fixed_version": "4.2.0",
+    "fixed_published": "2026-06-23T18:34:45.472685Z",
+    "fix_to_advisory_hours": 2233.14
+   },
+   {
+    "id": "GHSA-3c93-f73f-qc9h",
+    "package": "social-auth-core",
+    "advisory_published": "2026-09-24T19:57:22Z",
+    "fixed_version": "5.0.0",
+    "fixed_published": "2026-06-23T14:18:35.346663Z",
+    "fix_to_advisory_hours": 2237.65
+   },
+   {
+    "id": "GHSA-2gx3-rcp4-g85q",
+    "package": "pyjwt",
+    "advisory_published": "2026-09-29T23:11:51Z",
+    "fixed_version": "2.14.0",
+    "fixed_published": "2026-09-11T13:11:53.409243Z",
+    "fix_to_advisory_hours": 442.0
+   },
+   {
+    "id": "GHSA-8wjv-2p76-3863",
+    "package": "pyJWT",
+    "advisory_published": "2026-09-29T23:43:06Z",
+    "fixed_version": "2.14.0",
+    "fixed_published": "2026-09-11T13:11:53.409243Z",
+    "fix_to_advisory_hours": 442.52
+   },
+   {
+    "id": "GHSA-3cv6-jpf6-8222",
+    "package": "litellm",
+    "advisory_published": "2026-09-30T21:11:25Z",
+    "fixed_version": "1.88.6",
+    "fixed_published": "2026-08-09T00:06:30.607924Z",
+    "fix_to_advisory_hours": 1269.08
+   },
+   {
+    "id": "GHSA-3hv7-mjh2-fv65",
+    "package": "tornado",
+    "advisory_published": "2026-09-30T23:49:25Z",
+    "fixed_version": "6.5.9",
+    "fixed_published": "2026-09-14T18:08:20.909635Z",
+    "fix_to_advisory_hours": 389.68
+   },
+   {
+    "id": "GHSA-jw7q-gvrg-4vj3",
+    "package": "pypdf",
+    "advisory_published": "2026-10-01T15:06:33Z",
+    "fixed_version": "6.18.1",
+    "fixed_published": "2026-09-11T10:10:06.103628Z",
+    "fix_to_advisory_hours": 484.94
+   },
+   {
+    "id": "GHSA-3325-v43h-43rv",
+    "package": "jupyterlab",
+    "advisory_published": "2026-10-01T15:21:17Z",
+    "fixed_version": "4.6.4",
+    "fixed_published": "2026-09-21T15:25:14.123643Z",
+    "fix_to_advisory_hours": 239.93
+   },
+   {
+    "id": "GHSA-mhvh-fq92-pfmr",
+    "package": "geopy",
+    "advisory_published": "2026-10-02T22:38:14Z",
+    "fixed_version": "2.5.0",
+    "fixed_published": "2026-07-12T19:50:04.839078Z",
+    "fix_to_advisory_hours": 1970.8
+   },
+   {
+    "id": "GHSA-cf6m-vc3m-7cgm",
+    "package": "langflow",
+    "advisory_published": "2026-10-05T22:31:22Z",
+    "fixed_version": "1.9.1",
+    "fixed_published": "2026-04-24T00:34:19.524985Z",
+    "fix_to_advisory_hours": 3957.95
+   },
+   {
+    "id": "GHSA-8fvv-fgr5-f8ch",
+    "package": "pymongo",
+    "advisory_published": "2026-10-05T23:27:13Z",
+    "fixed_version": "4.18.1",
+    "fixed_published": "2026-09-10T14:55:12.548194Z",
+    "fix_to_advisory_hours": 608.53
+   },
+   {
+    "id": "GHSA-ph72-cqr5-qpp7",
+    "package": "vllm",
+    "advisory_published": "2026-10-05T23:42:50Z",
+    "fixed_version": "0.30.0",
+    "fixed_published": "2026-09-22T05:22:21.647189Z",
+    "fix_to_advisory_hours": 330.34
+   },
+   {
+    "id": "GHSA-g6x2-hccm-hh4m",
+    "package": "Werkzeug",
+    "advisory_published": "2026-10-05T23:48:39Z",
+    "fixed_version": "3.1.9",
+    "fixed_published": "2026-09-27T18:33:39.685530Z",
+    "fix_to_advisory_hours": 197.25
+   },
+   {
+    "id": "GHSA-3cr3-8m4c-fpxw",
+    "package": "docling",
+    "advisory_published": "2026-10-06T13:41:16Z",
+    "fixed_version": "2.131.0",
+    "fixed_published": "2026-09-29T08:00:37.760943Z",
+    "fix_to_advisory_hours": 173.68
+   },
+   {
+    "id": "GHSA-6g59-gm2v-qhvq",
+    "package": "praisonaiagents",
+    "advisory_published": "2026-10-07T20:22:17Z",
+    "fixed_version": "1.6.78",
+    "fixed_published": "2026-06-25T08:19:45.282186Z",
+    "fix_to_advisory_hours": 2508.04
+   },
+   {
+    "id": "GHSA-cgc7-9qp3-86m3",
+    "package": "docling",
+    "advisory_published": "2026-10-07T20:41:02Z",
+    "fixed_version": "2.131.0",
+    "fixed_published": "2026-09-29T08:00:37.760943Z",
+    "fix_to_advisory_hours": 204.67
+   },
+   {
+    "id": "GHSA-qg25-6gc4-48mg",
+    "package": "praisonaiagents",
+    "advisory_published": "2026-10-08T16:36:50Z",
+    "fixed_version": "1.6.78",
+    "fixed_published": "2026-06-25T08:19:45.282186Z",
+    "fix_to_advisory_hours": 2528.28
+   },
+   {
+    "id": "GHSA-4xxv-6wmf-xf45",
+    "package": "praisonaiagents",
+    "advisory_published": "2026-10-08T16:48:52Z",
+    "fixed_version": "1.6.78",
+    "fixed_published": "2026-06-25T08:19:45.282186Z",
+    "fix_to_advisory_hours": 2528.49
+   },
+   {
+    "id": "GHSA-hmq2-7hp6-7crh",
+    "package": "banks",
+    "advisory_published": "2026-10-08T22:10:01Z",
+    "fixed_version": "2.5.0",
+    "fixed_published": "2026-08-08T15:54:15.505881Z",
+    "fix_to_advisory_hours": 1470.26
+   },
+   {
+    "id": "GHSA-3hj7-6vmj-h8v4",
+    "package": "pacioli-guard",
+    "advisory_published": "2026-10-09T20:42:51Z",
+    "fixed_version": "0.10.0",
+    "fixed_published": "2026-07-28T15:52:58.054627Z",
+    "fix_to_advisory_hours": 1756.83
+   },
+   {
+    "id": "GHSA-v5mq-3xhg-98m9",
+    "package": "unstructured",
+    "advisory_published": "2026-10-15T20:16:18Z",
+    "fixed_version": "0.24.1",
+    "fixed_published": "2026-07-11T23:53:33.634509Z",
+    "fix_to_advisory_hours": 2300.38
+   },
+   {
+    "id": "GHSA-w5f2-9q9c-ff4h",
+    "package": "lmcache",
+    "advisory_published": "2026-10-16T20:08:44Z",
+    "fixed_version": "0.5.6",
+    "fixed_published": "2026-10-15T03:39:41.750674Z",
+    "fix_to_advisory_hours": 40.48
+   },
+   {
+    "id": "GHSA-2g87-pp6c-29x5",
+    "package": "aiohttp",
+    "advisory_published": "2026-10-19T17:07:23Z",
+    "fixed_version": "3.14.4",
+    "fixed_published": "2026-10-05T17:37:45.079081Z",
+    "fix_to_advisory_hours": 335.49
+   },
+   {
+    "id": "GHSA-pqxq-w44r-73xw",
+    "package": "aiohttp",
+    "advisory_published": "2026-10-20T19:52:21Z",
+    "fixed_version": "3.14.4",
+    "fixed_published": "2026-10-05T17:37:45.079081Z",
+    "fix_to_advisory_hours": 362.24
+   },
+   {
+    "id": "GHSA-p4wg-p73j-c528",
+    "package": "pillow",
+    "advisory_published": "2026-10-20T20:50:49Z",
+    "fixed_version": "13.0.0",
+    "fixed_published": "2026-10-16T22:15:24.672561Z",
+    "fix_to_advisory_hours": 94.59
+   },
+   {
+    "id": "GHSA-3589-pxp7-3gj8",
+    "package": "pydantic-ai-harness",
+    "advisory_published": "2026-10-21T15:42:26Z",
+    "fixed_version": "0.59.0",
+    "fixed_published": "2026-10-21T05:00:20.110861Z",
+    "fix_to_advisory_hours": 10.7
+   },
+   {
+    "id": "GHSA-9mx8-4j7g-633p",
+    "package": "pypdf",
+    "advisory_published": "2026-10-21T16:55:10Z",
+    "fixed_version": "6.20.1",
+    "fixed_published": "2026-10-12T16:14:22.556068Z",
+    "fix_to_advisory_hours": 216.68
+   },
+   {
+    "id": "GHSA-j4m9-6w36-pw47",
+    "package": "pillow",
+    "advisory_published": "2026-10-21T20:06:34Z",
+    "fixed_version": "13.0.0",
+    "fixed_published": "2026-10-16T22:15:24.672561Z",
+    "fix_to_advisory_hours": 117.85
+   },
+   {
+    "id": "GHSA-xgh8-jp6q-p5x8",
+    "package": "Pillow",
+    "advisory_published": "2026-10-21T20:45:06Z",
+    "fixed_version": "13.0.0",
+    "fixed_published": "2026-10-16T22:15:24.672561Z",
+    "fix_to_advisory_hours": 118.49
+   },
+   {
+    "id": "GHSA-332p-7hrc-92wf",
+    "package": "Pillow",
+    "advisory_published": "2026-10-21T21:28:09Z",
+    "fixed_version": "13.0.0",
+    "fixed_published": "2026-10-16T22:15:24.672561Z",
+    "fix_to_advisory_hours": 119.21
+   },
+   {
+    "id": "GHSA-354v-3q48-cv69",
+    "package": "jupyter-server",
+    "advisory_published": "2026-10-22T15:46:31Z",
+    "fixed_version": "2.6.0",
+    "fixed_published": "2023-05-25T17:01:53.035456Z",
+    "fix_to_advisory_hours": 29902.74
+   },
+   {
+    "id": "GHSA-4rm8-3hmm-39fg",
+    "package": "pillow",
+    "advisory_published": "2026-10-22T16:01:14Z",
+    "fixed_version": "13.0.0",
+    "fixed_published": "2026-10-16T22:15:24.672561Z",
+    "fix_to_advisory_hours": 137.76
+   },
+   {
+    "id": "GHSA-xw6w-gcfp-cf8m",
+    "package": "djangorestframework",
+    "advisory_published": "2026-10-22T16:18:05Z",
+    "fixed_version": "3.18.2",
+    "fixed_published": "2026-10-06T20:42:13.411517Z",
+    "fix_to_advisory_hours": 379.6
+   },
+   {
+    "id": "GHSA-cgf9-327m-v77c",
+    "package": "pypdf",
+    "advisory_published": "2026-10-22T16:49:22Z",
+    "fixed_version": "6.21.0",
+    "fixed_published": "2026-10-16T10:23:16.380921Z",
+    "fix_to_advisory_hours": 150.43
+   },
+   {
+    "id": "GHSA-3476-c5c2-fr73",
+    "package": "Twisted",
+    "advisory_published": "2026-10-23T20:45:04Z",
+    "fixed_version": "26.10.0rc1",
+    "fixed_published": "2026-10-22T17:26:04.797055Z",
+    "fix_to_advisory_hours": 27.32
+   },
+   {
+    "id": "GHSA-4v6f-7vjh-6x4m",
+    "package": "strands-agents",
+    "advisory_published": "2026-10-23T20:48:29Z",
+    "fixed_version": "1.43.0",
+    "fixed_published": "2026-06-12T14:27:55.550566Z",
+    "fix_to_advisory_hours": 3198.34
+   },
+   {
+    "id": "GHSA-xmj3-9gf7-h52w",
+    "package": "setuptools",
+    "advisory_published": "2026-10-23T21:44:11Z",
+    "fixed_version": "84.1.0",
+    "fixed_published": "2026-10-19T20:11:41.684844Z",
+    "fix_to_advisory_hours": 97.54
+   },
+   {
+    "id": "GHSA-2wqp-q3c6-ccj5",
+    "package": "mlflow",
+    "advisory_published": "2026-10-23T22:07:26Z",
+    "fixed_version": "3.17.0",
+    "fixed_published": "2026-10-07T06:07:39.737861Z",
+    "fix_to_advisory_hours": 400.0
+   },
+   {
+    "id": "GHSA-cx28-75q4-x26q",
+    "package": "virtualenv",
+    "advisory_published": "2026-10-23T22:26:04Z",
+    "fixed_version": "21.14.9",
+    "fixed_published": "2026-10-17T16:09:40.584722Z",
+    "fix_to_advisory_hours": 150.27
+   },
+   {
+    "id": "GHSA-3jp2-3mrg-2vxc",
+    "package": "oauthlib",
+    "advisory_published": "2026-10-27T13:30:17Z",
+    "fixed_version": "4.0.1",
+    "fixed_published": "2026-10-31T09:52:56.206343Z",
+    "fix_to_advisory_hours": -92.38
+   },
+   {
+    "id": "GHSA-22qq-2fwx-7p67",
+    "package": "pylint",
+    "advisory_published": "2026-10-27T14:46:51Z",
+    "fixed_version": "4.0.9",
+    "fixed_published": "2026-09-23T15:26:41.626477Z",
+    "fix_to_advisory_hours": 815.34
+   },
+   {
+    "id": "GHSA-w8jc-g24h-crhw",
+    "package": "GitPython",
+    "advisory_published": "2026-10-27T15:26:43Z",
+    "fixed_version": "3.2.0",
+    "fixed_published": "2026-09-30T09:10:31.159735Z",
+    "fix_to_advisory_hours": 654.27
+   },
+   {
+    "id": "GHSA-763v-5pjm-fx36",
+    "package": "strands-agents",
+    "advisory_published": "2026-10-27T15:34:28Z",
+    "fixed_version": "1.48.0",
+    "fixed_published": "2026-07-17T14:03:43.060082Z",
+    "fix_to_advisory_hours": 2449.51
+   },
+   {
+    "id": "GHSA-jj7h-c3hg-m23x",
+    "package": "authlib",
+    "advisory_published": "2026-10-27T15:37:48Z",
+    "fixed_version": "1.8.0",
+    "fixed_published": "2026-08-30T12:12:33.162089Z",
+    "fix_to_advisory_hours": 1395.42
+   },
+   {
+    "id": "GHSA-wf6j-7hvr-gr93",
+    "package": "hydra-core",
+    "advisory_published": "2026-10-27T17:08:41Z",
+    "fixed_version": "1.3.8",
+    "fixed_published": "2026-10-25T13:42:20.959940Z",
+    "fix_to_advisory_hours": 51.44
+   },
+   {
+    "id": "GHSA-m65p-9j7q-6w33",
+    "package": "mlflow",
+    "advisory_published": "2026-10-27T21:26:56Z",
+    "fixed_version": "3.17.0",
+    "fixed_published": "2026-10-07T06:07:39.737861Z",
+    "fix_to_advisory_hours": 495.32
+   },
+   {
+    "id": "GHSA-69hj-f68j-2879",
+    "package": "filelock",
+    "advisory_published": "2026-10-28T21:08:35Z",
+    "fixed_version": "4.2.1",
+    "fixed_published": "2026-10-17T16:48:12.937020Z",
+    "fix_to_advisory_hours": 268.34
+   },
+   {
+    "id": "GHSA-6627-m3xw-93mp",
+    "package": "filelock",
+    "advisory_published": "2026-10-28T21:09:04Z",
+    "fixed_version": "4.2.1",
+    "fixed_published": "2026-10-17T16:48:12.937020Z",
+    "fix_to_advisory_hours": 268.35
+   },
+   {
+    "id": "GHSA-q97c-p368-75c4",
+    "package": "vllm",
+    "advisory_published": "2026-10-28T21:15:08Z",
+    "fixed_version": "0.32.0",
+    "fixed_published": "2026-10-18T10:03:29.256186Z",
+    "fix_to_advisory_hours": 251.19
+   },
+   {
+    "id": "GHSA-m4pr-6v3c-6fgr",
+    "package": "onnx",
+    "advisory_published": "2026-10-28T21:16:30Z",
+    "fixed_version": "1.22.0",
+    "fixed_published": "2026-06-15T12:48:59.152685Z",
+    "fix_to_advisory_hours": 3248.46
+   },
+   {
+    "id": "GHSA-pw9p-v7r6-gx4p",
+    "package": "tornado",
+    "advisory_published": "2026-10-28T22:43:45Z",
+    "fixed_version": "6.6",
+    "fixed_published": "2026-10-21T15:30:05.528285Z",
+    "fix_to_advisory_hours": 175.23
+   },
+   {
+    "id": "GHSA-7984-qgvg-3j9c",
+    "package": "oauthlib",
+    "advisory_published": "2026-10-30T22:58:16Z",
+    "fixed_version": "4.0.0",
+    "fixed_published": "2026-09-28T06:01:17.008169Z",
+    "fix_to_advisory_hours": 784.95
+   },
+   {
+    "id": "GHSA-62m5-6wh8-28x7",
+    "package": "pypdf",
+    "advisory_published": "2026-10-30T23:08:24Z",
+    "fixed_version": "6.21.3",
+    "fixed_published": "2026-10-27T12:16:50.585561Z",
+    "fix_to_advisory_hours": 82.86
+   },
+   {
+    "id": "GHSA-cc89-hg86-h2hx",
+    "package": "Django",
+    "advisory_published": "2026-11-03T18:31:00Z",
+    "fixed_version": "5.2.19",
+    "fixed_published": "2026-11-03T15:22:03.670907Z",
+    "fix_to_advisory_hours": 3.15
+   },
+   {
+    "id": "GHSA-w7qv-268h-9h3f",
+    "package": "loggingredactor",
+    "advisory_published": "2026-11-09T18:15:18Z",
+    "fixed_version": "0.0.7",
+    "fixed_published": "2026-06-30T21:55:14.625365Z",
+    "fix_to_advisory_hours": 3164.33
+   },
+   {
+    "id": "GHSA-cp25-j9x5-p5xm",
+    "package": "urwid",
+    "advisory_published": "2026-11-09T22:05:06Z",
+    "fixed_version": "4.0.7",
+    "fixed_published": "2026-07-24T10:41:27.988098Z",
+    "fix_to_advisory_hours": 2603.39
+   },
+   {
+    "id": "GHSA-88f4-frh5-gmcr",
+    "package": "compose-lint",
+    "advisory_published": "2026-11-10T15:57:07Z",
+    "fixed_version": "0.32.0",
+    "fixed_published": "2026-09-28T16:08:17.530684Z",
+    "fix_to_advisory_hours": 1031.81
+   },
+   {
+    "id": "GHSA-r7j4-crjv-h467",
+    "package": "compose-lint",
+    "advisory_published": "2026-11-10T18:28:35Z",
+    "fixed_version": "0.32.0",
+    "fixed_published": "2026-09-28T16:08:17.530684Z",
+    "fix_to_advisory_hours": 1034.34
+   },
+   {
+    "id": "GHSA-x585-4vv8-2mh2",
+    "package": "rucio",
+    "advisory_published": "2026-11-13T01:09:54Z",
+    "fixed_version": "35.9.1",
+    "fixed_published": "2026-07-30T12:11:13.773704Z",
+    "fix_to_advisory_hours": 2532.98
+   },
+   {
+    "id": "GHSA-qg35-44qx-7vrr",
+    "package": "nltk",
+    "advisory_published": "2026-11-13T20:55:16Z",
+    "fixed_version": "3.10.4",
+    "fixed_published": "2026-10-21T11:34:27.975737Z",
+    "fix_to_advisory_hours": 561.35
+   },
+   {
+    "id": "GHSA-r53h-rw34-8h97",
+    "package": "nltk",
+    "advisory_published": "2026-11-14T00:07:59Z",
+    "fixed_version": "3.10.4",
+    "fixed_published": "2026-10-21T11:34:27.975737Z",
+    "fix_to_advisory_hours": 564.56
+   },
+   {
+    "id": "GHSA-pw86-h8fm-j323",
+    "package": "aiohttp",
+    "advisory_published": "2026-11-16T14:52:05Z",
+    "fixed_version": "3.14.4",
+    "fixed_published": "2026-10-05T17:37:45.079081Z",
+    "fix_to_advisory_hours": 1005.24
+   },
+   {
+    "id": "GHSA-259w-wmqg-fp76",
+    "package": "termux-sync",
+    "advisory_published": "2026-11-16T22:09:24Z",
+    "fixed_version": "1.2.4",
+    "fixed_published": "2026-07-28T10:29:40.995078Z",
+    "fix_to_advisory_hours": 2675.66
+   },
+   {
+    "id": "GHSA-gfv3-m769-5xm3",
+    "package": "arize-phoenix",
+    "advisory_published": "2026-11-17T20:02:29Z",
+    "fixed_version": "15.7.0",
+    "fixed_published": "2026-05-13T01:18:54.301569Z",
+    "fix_to_advisory_hours": 4530.73
+   },
+   {
+    "id": "GHSA-xfq4-8hf9-5h43",
+    "package": "mareforma",
+    "advisory_published": "2026-11-19T16:05:07Z",
+    "fixed_version": "0.3.8",
+    "fixed_published": "2026-07-07T09:39:06.081391Z",
+    "fix_to_advisory_hours": 3246.43
+   },
+   {
+    "id": "GHSA-m4g8-47f9-h588",
+    "package": "eml-parser",
+    "advisory_published": "2026-11-19T22:47:08Z",
+    "fixed_version": "3.0.4",
+    "fixed_published": "2026-09-07T12:37:05.605732Z",
+    "fix_to_advisory_hours": 1762.17
+   },
+   {
+    "id": "GHSA-q4c8-9gwf-255x",
+    "package": "nltk",
+    "advisory_published": "2026-11-19T23:48:39Z",
+    "fixed_version": "3.10.4",
+    "fixed_published": "2026-10-21T11:34:27.975737Z",
+    "fix_to_advisory_hours": 708.24
+   },
+   {
+    "id": "GHSA-3h95-x772-4765",
+    "package": "nltk",
+    "advisory_published": "2026-11-19T23:52:54Z",
+    "fixed_version": "3.10.4",
+    "fixed_published": "2026-10-21T11:34:27.975737Z",
+    "fix_to_advisory_hours": 708.31
+   },
+   {
+    "id": "GHSA-g58v-j9g9-5gfg",
+    "package": "nltk",
+    "advisory_published": "2026-11-19T23:56:30Z",
+    "fixed_version": "3.10.4",
+    "fixed_published": "2026-10-21T11:34:27.975737Z",
+    "fix_to_advisory_hours": 708.37
+   },
+   {
+    "id": "GHSA-6pm8-6f34-9v3g",
+    "package": "flyto-core",
+    "advisory_published": "2026-11-20T00:11:24Z",
+    "fixed_version": "2.26.8",
+    "fixed_published": "2026-07-11T03:49:44.221457Z",
+    "fix_to_advisory_hours": 3164.36
+   },
+   {
+    "id": "GHSA-43hx-xm7w-3mhj",
+    "package": "memtomem-stm",
+    "advisory_published": "2026-11-20T23:37:39Z",
+    "fixed_version": "0.1.34",
+    "fixed_published": "2026-07-11T15:58:38.704036Z",
+    "fix_to_advisory_hours": 3175.65
+   },
+   {
+    "id": "GHSA-vpgh-g3jg-ggx9",
+    "package": "codebase-memory-mcp",
+    "advisory_published": "2026-12-01T00:37:12Z",
+    "fixed_version": "0.9.0",
+    "fixed_published": "2026-07-08T11:15:57.717617Z",
+    "fix_to_advisory_hours": 3493.35
+   },
+   {
+    "id": "GHSA-3qgw-g8j9-rcg4",
+    "package": "semver",
+    "advisory_published": "2026-12-01T19:08:01Z",
+    "fixed_version": "3.1.3",
+    "fixed_published": "2026-11-26T09:59:24.707287Z",
+    "fix_to_advisory_hours": 129.14
+   },
+   {
+    "id": "GHSA-6v66-qxmf-99r3",
+    "package": "Django",
+    "advisory_published": "2026-12-02T15:32:19Z",
+    "fixed_version": "5.2.20",
+    "fixed_published": "2026-12-02T12:55:05.219701Z",
+    "fix_to_advisory_hours": 2.62
+   },
+   {
+    "id": "GHSA-vfhw-gfwp-vxfj",
+    "package": "lxml-html-clean",
+    "advisory_published": "2026-12-03T02:40:18Z",
+    "fixed_version": "0.4.7",
+    "fixed_published": "2026-11-26T10:31:44.342140Z",
+    "fix_to_advisory_hours": 160.14
+   },
+   {
+    "id": "GHSA-c7vg-7rqj-fjhq",
+    "package": "filelock",
+    "advisory_published": "2026-12-04T21:39:17Z",
+    "fixed_version": "4.3.0",
+    "fixed_published": "2026-11-22T02:15:01.667618Z",
+    "fix_to_advisory_hours": 307.4
+   },
+   {
+    "id": "GHSA-386w-3w6q-9c53",
+    "package": "filelock",
+    "advisory_published": "2026-12-04T22:16:18Z",
+    "fixed_version": "4.2.12",
+    "fixed_published": "2026-11-18T01:20:02.439621Z",
+    "fix_to_advisory_hours": 404.94
+   },
+   {
+    "id": "GHSA-q5j8-xrw5-8mhf",
+    "package": "filelock",
+    "advisory_published": "2026-12-04T22:21:35Z",
+    "fixed_version": "4.3.0",
+    "fixed_published": "2026-11-22T02:15:01.667618Z",
+    "fix_to_advisory_hours": 308.11
+   },
+   {
+    "id": "GHSA-vggp-mrgc-7g8j",
+    "package": "filelock",
+    "advisory_published": "2026-12-04T22:41:08Z",
+    "fixed_version": "4.3.0",
+    "fixed_published": "2026-11-22T02:15:01.667618Z",
+    "fix_to_advisory_hours": 308.44
+   },
+   {
+    "id": "GHSA-x9cq-qqfm-8972",
+    "package": "filelock",
+    "advisory_published": "2026-12-04T22:51:01Z",
+    "fixed_version": "4.3.0",
+    "fixed_published": "2026-11-22T02:15:01.667618Z",
+    "fix_to_advisory_hours": 308.6
+   },
+   {
+    "id": "GHSA-c57w-9q2x-54pc",
+    "package": "morgan",
+    "advisory_published": "2026-12-07T22:55:38Z",
+    "fixed_version": "0.15.0",
+    "fixed_published": "2026-07-16T09:06:01.466444Z",
+    "fix_to_advisory_hours": 3469.83
+   },
+   {
+    "id": "GHSA-79vf-xh44-8cpm",
+    "package": "django-cms",
+    "advisory_published": "2026-12-09T00:34:22Z",
+    "fixed_version": "5.0.12",
+    "fixed_published": "2026-09-23T16:25:36.408597Z",
+    "fix_to_advisory_hours": 1832.15
+   },
+   {
+    "id": "GHSA-mgv8-5r6j-2gjq",
+    "package": "django-cms",
+    "advisory_published": "2026-12-09T22:00:02Z",
+    "fixed_version": "5.0.13",
+    "fixed_published": "2026-09-24T14:37:20.940885Z",
+    "fix_to_advisory_hours": 1831.38
+   },
+   {
+    "id": "GHSA-fcw5-h6vw-hqqh",
+    "package": "holocron-sync",
+    "advisory_published": "2026-12-11T00:31:16Z",
+    "fixed_version": "1.4.1",
+    "fixed_published": "2026-07-15T19:25:31.980166Z",
+    "fix_to_advisory_hours": 3557.1
+   }
+  ],
+  "Go": [
+   {
+    "id": "GHSA-g3pg-frfm-pr2m",
+    "package": "github.com/openfga/openfga",
+    "advisory_published": "2026-09-16T22:15:09Z",
+    "fixed_version": "1.18.1",
+    "fixed_published": "2026-06-29T18:39:00Z",
+    "fix_to_advisory_hours": 1899.6
+   },
+   {
+    "id": "GHSA-33mj-cw25-m34h",
+    "package": "github.com/rabbitmq/amqp091-go",
+    "advisory_published": "2026-09-17T17:04:01Z",
+    "fixed_version": "1.13.0",
+    "fixed_published": "2026-07-21T06:16:44Z",
+    "fix_to_advisory_hours": 1402.79
+   },
+   {
+    "id": "GHSA-r9c8-gcjp-xfwh",
+    "package": "github.com/rabbitmq/amqp091-go",
+    "advisory_published": "2026-09-17T17:04:20Z",
+    "fixed_version": "1.13.0",
+    "fixed_published": "2026-07-21T06:16:44Z",
+    "fix_to_advisory_hours": 1402.79
+   },
+   {
+    "id": "GHSA-h7vf-4x9w-h99v",
+    "package": "oras.land/oras-go/v2",
+    "advisory_published": "2026-09-17T17:16:02Z",
+    "fixed_version": "2.6.2",
+    "fixed_published": "2026-07-10T14:50:25Z",
+    "fix_to_advisory_hours": 1658.43
+   },
+   {
+    "id": "GHSA-9gm5-9rfh-m6vx",
+    "package": "github.com/coredns/coredns",
+    "advisory_published": "2026-09-17T20:33:05Z",
+    "fixed_version": "1.14.7",
+    "fixed_published": "2026-08-19T00:39:13Z",
+    "fix_to_advisory_hours": 715.9
+   },
+   {
+    "id": "GHSA-f94q-w3w8-cj67",
+    "package": "github.com/projectcapsule/capsule",
+    "advisory_published": "2026-09-18T17:14:43Z",
+    "fixed_version": "0.13.7",
+    "fixed_published": "2026-06-24T09:33:34Z",
+    "fix_to_advisory_hours": 2071.69
+   },
+   {
+    "id": "GHSA-5p54-whvp-x327",
+    "package": "github.com/anycable/anycable",
+    "advisory_published": "2026-09-18T17:16:25Z",
+    "fixed_version": "1.6.15",
+    "fixed_published": "2026-06-29T18:15:05Z",
+    "fix_to_advisory_hours": 1943.02
+   },
+   {
+    "id": "GHSA-4227-9989-jrhx",
+    "package": "github.com/perses/perses",
+    "advisory_published": "2026-09-18T17:39:48Z",
+    "fixed_version": "0.54.0-rc.0",
+    "fixed_published": "2026-07-16T16:30:12Z",
+    "fix_to_advisory_hours": 1537.16
+   },
+   {
+    "id": "GHSA-jgh3-fggc-mcpm",
+    "package": "github.com/obot-platform/obot",
+    "advisory_published": "2026-09-18T17:59:46Z",
+    "fixed_version": "0.23.0",
+    "fixed_published": "2026-06-17T21:12:33Z",
+    "fix_to_advisory_hours": 2228.79
+   },
+   {
+    "id": "GHSA-jr34-h97m-9hpx",
+    "package": "github.com/lucasdillmann/nginx-ignition",
+    "advisory_published": "2026-09-21T21:49:03Z",
+    "fixed_version": "0.0.0-20260526022344-0c988fc1277c",
+    "fixed_published": "2026-05-26T02:23:44Z",
+    "fix_to_advisory_hours": 2851.42
+   },
+   {
+    "id": "GHSA-fjwv-jf2v-j499",
+    "package": "github.com/hatchet-dev/hatchet",
+    "advisory_published": "2026-09-22T20:34:12Z",
+    "fixed_version": "0.91.1",
+    "fixed_published": "2026-06-30T14:50:02Z",
+    "fix_to_advisory_hours": 2021.74
+   },
+   {
+    "id": "GHSA-m3c6-2p7h-cfr3",
+    "package": "github.com/kubeedge/kubeedge",
+    "advisory_published": "2026-09-22T20:36:44Z",
+    "fixed_version": "1.21.2",
+    "fixed_published": "2026-07-15T13:43:20Z",
+    "fix_to_advisory_hours": 1662.89
+   },
+   {
+    "id": "GHSA-xp3c-3jw3-4vcr",
+    "package": "github.com/openbao/openbao",
+    "advisory_published": "2026-09-22T20:36:56Z",
+    "fixed_version": "0.0.0-20260713133043-f58d848c139e",
+    "fixed_published": "2026-07-13T13:30:43Z",
+    "fix_to_advisory_hours": 1711.1
+   },
+   {
+    "id": "GHSA-456h-ww26-f758",
+    "package": "github.com/tinyauthapp/tinyauth",
+    "advisory_published": "2026-09-22T20:37:06Z",
+    "fixed_version": "1.0.1-0.20260714134959-c22925c2fba9",
+    "fixed_published": "2026-07-14T13:49:59Z",
+    "fix_to_advisory_hours": 1686.79
+   },
+   {
+    "id": "GHSA-xhmx-w2j4-rw3q",
+    "package": "github.com/projectdiscovery/nuclei/v3",
+    "advisory_published": "2026-09-22T20:37:19Z",
+    "fixed_version": "3.10.0",
+    "fixed_published": "2026-06-30T11:12:28Z",
+    "fix_to_advisory_hours": 2025.41
+   },
+   {
+    "id": "GHSA-w89x-c962-c44g",
+    "package": "github.com/cloudreve/Cloudreve/v4",
+    "advisory_published": "2026-09-22T20:40:35Z",
+    "fixed_version": "4.0.0-20260715070110-bce08f88e9d8",
+    "fixed_published": "2026-07-15T07:01:10Z",
+    "fix_to_advisory_hours": 1669.66
+   },
+   {
+    "id": "GHSA-992g-9cr3-vm5x",
+    "package": "github.com/hatchet-dev/hatchet",
+    "advisory_published": "2026-09-22T20:40:46Z",
+    "fixed_version": "0.106.1",
+    "fixed_published": "2026-09-04T18:24:00Z",
+    "fix_to_advisory_hours": 434.28
+   },
+   {
+    "id": "GHSA-26r5-4mm2-px5c",
+    "package": "github.com/klever-io/klever-go",
+    "advisory_published": "2026-09-23T21:24:03Z",
+    "fixed_version": "1.7.20",
+    "fixed_published": "2026-07-16T18:26:42Z",
+    "fix_to_advisory_hours": 1658.96
+   },
+   {
+    "id": "GHSA-xcw9-qmmf-vqxj",
+    "package": "github.com/amir20/dozzle",
+    "advisory_published": "2026-09-24T18:15:10Z",
+    "fixed_version": "1.29.1-0.20260622172006-19c01e0fb491",
+    "fixed_published": "2026-06-22T17:20:06Z",
+    "fix_to_advisory_hours": 2256.92
+   },
+   {
+    "id": "GHSA-w7c2-w76w-5hmj",
+    "package": "github.com/cilium/cilium",
+    "advisory_published": "2026-09-24T19:38:39Z",
+    "fixed_version": "1.17.17",
+    "fixed_published": "2026-06-16T11:26:09Z",
+    "fix_to_advisory_hours": 2408.21
+   },
+   {
+    "id": "GHSA-hjf4-fphr-2h65",
+    "package": "go.opentelemetry.io/otel/sdk/log",
+    "advisory_published": "2026-09-29T17:59:53Z",
+    "fixed_version": "0.21.0",
+    "fixed_published": "2026-08-03T19:26:24Z",
+    "fix_to_advisory_hours": 1366.56
+   },
+   {
+    "id": "GHSA-j4ph-9xwf-wcj4",
+    "package": "github.com/siyuan-note/siyuan/kernel",
+    "advisory_published": "2026-10-01T16:23:37Z",
+    "fixed_version": "0.0.0-20260812083335-251596fc0de2",
+    "fixed_published": "2026-08-12T08:33:35Z",
+    "fix_to_advisory_hours": 1207.83
+   },
+   {
+    "id": "GHSA-5wf9-h793-w73c",
+    "package": "github.com/xtls/xray-core",
+    "advisory_published": "2026-10-02T22:35:51Z",
+    "fixed_version": "1.260327.1-0.20260710210335-64fada32b5b9",
+    "fixed_published": "2026-07-10T21:03:35Z",
+    "fix_to_advisory_hours": 2017.54
+   },
+   {
+    "id": "GHSA-x8gv-g2g3-65fj",
+    "package": "github.com/siyuan-note/siyuan/kernel",
+    "advisory_published": "2026-10-02T23:17:16Z",
+    "fixed_version": "0.0.0-20260813142806-dd2778b70d02",
+    "fixed_published": "2026-08-13T14:28:06Z",
+    "fix_to_advisory_hours": 1208.82
+   },
+   {
+    "id": "GHSA-q7hv-xx6h-q2x8",
+    "package": "github.com/external-secrets/external-secrets",
+    "advisory_published": "2026-10-06T15:29:25Z",
+    "fixed_version": "1.3.2",
+    "fixed_published": "2026-02-03T07:43:32Z",
+    "fix_to_advisory_hours": 5887.76
+   },
+   {
+    "id": "GHSA-fw94-4wwp-w8pw",
+    "package": "github.com/xuri/excelize/v2",
+    "advisory_published": "2026-10-07T20:22:45Z",
+    "fixed_version": "2.11.1-0.20260805032953-db93f8d89de7",
+    "fixed_published": "2026-08-05T03:29:53Z",
+    "fix_to_advisory_hours": 1528.88
+   },
+   {
+    "id": "GHSA-g27h-8qhm-6pff",
+    "package": "github.com/xuri/excelize/v2",
+    "advisory_published": "2026-10-07T20:23:17Z",
+    "fixed_version": "2.11.1-0.20260820023833-99903a3240e5",
+    "fixed_published": "2026-08-20T02:38:33Z",
+    "fix_to_advisory_hours": 1169.75
+   },
+   {
+    "id": "GHSA-wp2g-vpjj-g53r",
+    "package": "github.com/xuri/excelize/v2",
+    "advisory_published": "2026-10-08T16:31:21Z",
+    "fixed_version": "2.11.1-0.20260911060113-ea12859e43c6",
+    "fixed_published": "2026-09-11T06:01:13Z",
+    "fix_to_advisory_hours": 658.5
+   },
+   {
+    "id": "GHSA-jw42-f3rr-4cc3",
+    "package": "github.com/xuri/excelize/v2",
+    "advisory_published": "2026-10-08T16:50:13Z",
+    "fixed_version": "2.11.1-0.20260930021559-01a9ff32fb3c",
+    "fixed_published": "2026-09-30T02:15:59Z",
+    "fix_to_advisory_hours": 206.57
+   },
+   {
+    "id": "GHSA-x26q-wvhg-fh4m",
+    "package": "github.com/corazawaf/coraza/v3",
+    "advisory_published": "2026-10-08T17:46:00Z",
+    "fixed_version": "3.8.0",
+    "fixed_published": "2026-09-30T00:26:56Z",
+    "fix_to_advisory_hours": 209.32
+   },
+   {
+    "id": "GHSA-w253-m66g-rx24",
+    "package": "github.com/corazawaf/coraza/v3",
+    "advisory_published": "2026-10-08T17:51:53Z",
+    "fixed_version": "3.8.1",
+    "fixed_published": "2026-10-02T13:33:47Z",
+    "fix_to_advisory_hours": 148.3
+   },
+   {
+    "id": "GHSA-p8v3-89rh-jxc7",
+    "package": "github.com/0xJacky/Nginx-UI",
+    "advisory_published": "2026-10-09T17:07:05Z",
+    "fixed_version": "1.9.10-0.20260728074146-a467ed652591",
+    "fixed_published": "2026-07-28T07:41:46Z",
+    "fix_to_advisory_hours": 1761.42
+   },
+   {
+    "id": "GHSA-33rr-wq23-g6gg",
+    "package": "github.com/0xJacky/Nginx-UI",
+    "advisory_published": "2026-10-09T17:08:10Z",
+    "fixed_version": "1.9.10-0.20260728074433-a3999bd78a3b",
+    "fixed_published": "2026-07-28T07:44:33Z",
+    "fix_to_advisory_hours": 1761.39
+   },
+   {
+    "id": "GHSA-p393-cf76-4jmr",
+    "package": "github.com/0xJacky/Nginx-UI",
+    "advisory_published": "2026-10-09T20:45:02Z",
+    "fixed_version": "1.9.10-0.20260728074146-a467ed652591",
+    "fixed_published": "2026-07-28T07:41:46Z",
+    "fix_to_advisory_hours": 1765.05
+   },
+   {
+    "id": "GHSA-j3hg-9rp3-5hw9",
+    "package": "github.com/0xJacky/Nginx-UI",
+    "advisory_published": "2026-10-09T20:57:08Z",
+    "fixed_version": "1.9.10-0.20260901043436-8c9b9a1aff21",
+    "fixed_published": "2026-09-01T04:34:36Z",
+    "fix_to_advisory_hours": 928.38
+   },
+   {
+    "id": "GHSA-663m-7x7m-g4fw",
+    "package": "github.com/BishopFox/sliver",
+    "advisory_published": "2026-10-15T20:09:33Z",
+    "fixed_version": "1.7.6",
+    "fixed_published": "2026-08-28T17:10:58Z",
+    "fix_to_advisory_hours": 1154.98
+   },
+   {
+    "id": "GHSA-9jww-cxg5-rj9m",
+    "package": "github.com/0xJacky/Nginx-UI",
+    "advisory_published": "2026-10-15T20:11:18Z",
+    "fixed_version": "1.9.10-0.20260703131214-23d1934099b0",
+    "fixed_published": "2026-07-03T13:12:14Z",
+    "fix_to_advisory_hours": 2502.98
+   },
+   {
+    "id": "GHSA-44xr-mrhh-qm78",
+    "package": "github.com/0xJacky/Nginx-UI",
+    "advisory_published": "2026-10-15T20:12:52Z",
+    "fixed_version": "1.9.10-0.20260703131214-23d1934099b0",
+    "fixed_published": "2026-07-03T13:12:14Z",
+    "fix_to_advisory_hours": 2503.01
+   },
+   {
+    "id": "GHSA-q7pc-356p-hggc",
+    "package": "github.com/drakkan/sftpgo/v2",
+    "advisory_published": "2026-10-15T20:14:20Z",
+    "fixed_version": "2.7.5",
+    "fixed_published": "2026-07-17T16:25:27Z",
+    "fix_to_advisory_hours": 2163.81
+   },
+   {
+    "id": "GHSA-fh4f-47mf-f2gj",
+    "package": "github.com/getkin/kin-openapi",
+    "advisory_published": "2026-10-15T20:15:48Z",
+    "fixed_version": "0.145.0",
+    "fixed_published": "2026-07-25T12:43:34Z",
+    "fix_to_advisory_hours": 1975.54
+   },
+   {
+    "id": "GHSA-h4r5-mxv5-8mjc",
+    "package": "github.com/getkin/kin-openapi",
+    "advisory_published": "2026-10-15T20:18:15Z",
+    "fixed_version": "0.146.0",
+    "fixed_published": "2026-08-03T11:01:42Z",
+    "fix_to_advisory_hours": 1761.28
+   },
+   {
+    "id": "GHSA-7cxh-94cf-mfp6",
+    "package": "github.com/siderolabs/talos",
+    "advisory_published": "2026-10-15T20:20:16Z",
+    "fixed_version": "1.14.0-alpha.0.0.20260513110206-76080416beee",
+    "fixed_published": "2026-05-13T11:02:06Z",
+    "fix_to_advisory_hours": 3729.3
+   },
+   {
+    "id": "GHSA-685w-q87j-wqw3",
+    "package": "github.com/distribution/distribution/v3",
+    "advisory_published": "2026-10-15T20:22:02Z",
+    "fixed_version": "3.1.2",
+    "fixed_published": "2026-09-24T11:43:29Z",
+    "fix_to_advisory_hours": 512.64
+   },
+   {
+    "id": "GHSA-cv23-7vc5-jfh7",
+    "package": "github.com/gomarkdown/markdown",
+    "advisory_published": "2026-10-16T15:41:39Z",
+    "fixed_version": "0.0.0-20260724235538-61af6e1e6971",
+    "fixed_published": "2026-07-24T23:55:38Z",
+    "fix_to_advisory_hours": 2007.77
+   },
+   {
+    "id": "GHSA-pw5q-rjx4-7f7p",
+    "package": "github.com/getarcaneapp/arcane/backend/v2",
+    "advisory_published": "2026-10-16T21:15:03Z",
+    "fixed_version": "2.6.0",
+    "fixed_published": "2026-07-29T18:00:03Z",
+    "fix_to_advisory_hours": 1899.25
+   },
+   {
+    "id": "GHSA-46r4-q7wv-32fc",
+    "package": "github.com/openchoreo/openchoreo",
+    "advisory_published": "2026-10-21T16:29:53Z",
+    "fixed_version": "1.0.6",
+    "fixed_published": "2026-09-08T09:32:57Z",
+    "fix_to_advisory_hours": 1038.95
+   },
+   {
+    "id": "GHSA-rpx2-p6hp-x5gj",
+    "package": "github.com/siyuan-note/siyuan/kernel",
+    "advisory_published": "2026-10-23T18:38:25Z",
+    "fixed_version": "0.0.0-20260808010544-26ccb40d390e",
+    "fixed_published": "2026-08-08T01:05:44Z",
+    "fix_to_advisory_hours": 1841.54
+   },
+   {
+    "id": "GHSA-h7wr-284f-5qvc",
+    "package": "github.com/labstack/echo/v4",
+    "advisory_published": "2026-10-23T20:49:49Z",
+    "fixed_version": "4.16.1",
+    "fixed_published": "2026-10-22T16:32:16Z",
+    "fix_to_advisory_hours": 28.29
+   },
+   {
+    "id": "GHSA-47hv-j4px-h3c9",
+    "package": "github.com/wailsapp/wails/v2",
+    "advisory_published": "2026-10-27T13:29:47Z",
+    "fixed_version": "2.13.0",
+    "fixed_published": "2026-07-06T10:44:56Z",
+    "fix_to_advisory_hours": 2714.75
+   },
+   {
+    "id": "GHSA-mgcc-cww5-fp2q",
+    "package": "github.com/go-jose/go-jose/v4",
+    "advisory_published": "2026-10-27T19:01:30Z",
+    "fixed_version": "4.1.6",
+    "fixed_published": "2026-10-14T22:46:21Z",
+    "fix_to_advisory_hours": 308.25
+   },
+   {
+    "id": "GHSA-99jh-6h7p-pp36",
+    "package": "github.com/labstack/echo/v5",
+    "advisory_published": "2026-10-28T19:53:24Z",
+    "fixed_version": "5.4.0",
+    "fixed_published": "2026-09-27T22:25:02Z",
+    "fix_to_advisory_hours": 741.47
+   },
+   {
+    "id": "GHSA-375p-5qhx-8wq4",
+    "package": "github.com/labstack/echo/v5",
+    "advisory_published": "2026-10-28T19:54:20Z",
+    "fixed_version": "5.4.0",
+    "fixed_published": "2026-09-27T22:25:02Z",
+    "fix_to_advisory_hours": 741.49
+   },
+   {
+    "id": "GHSA-3pmx-cf9f-34xr",
+    "package": "github.com/labstack/echo/v5",
+    "advisory_published": "2026-10-28T21:04:46Z",
+    "fixed_version": "5.4.0",
+    "fixed_published": "2026-09-27T22:25:02Z",
+    "fix_to_advisory_hours": 742.66
+   },
+   {
+    "id": "GHSA-8rvj-mm4h-c258",
+    "package": "github.com/cert-manager/cert-manager",
+    "advisory_published": "2026-10-29T16:39:41Z",
+    "fixed_version": "1.19.6",
+    "fixed_published": "2026-06-25T14:09:16Z",
+    "fix_to_advisory_hours": 3026.51
+   },
+   {
+    "id": "GHSA-wg5q-x4j9-qm54",
+    "package": "github.com/kubeflow/pipelines",
+    "advisory_published": "2026-10-30T23:13:29Z",
+    "fixed_version": "0.0.0-20260904182349-be4723e33727",
+    "fixed_published": "2026-09-04T18:23:49Z",
+    "fix_to_advisory_hours": 1348.83
+   },
+   {
+    "id": "GHSA-48v2-6jcm-fc99",
+    "package": "github.com/mtzanidakis/praktor",
+    "advisory_published": "2026-11-03T17:27:25Z",
+    "fixed_version": "0.9.1",
+    "fixed_published": "2026-06-26T07:57:55Z",
+    "fix_to_advisory_hours": 3129.49
+   },
+   {
+    "id": "GHSA-xgjr-7j9q-2h4r",
+    "package": "github.com/knadh/listmonk",
+    "advisory_published": "2026-11-06T18:15:17Z",
+    "fixed_version": "1.1.1-0.20260619102436-c0a6525009a6",
+    "fixed_published": "2026-06-19T10:24:36Z",
+    "fix_to_advisory_hours": 3367.84
+   },
+   {
+    "id": "GHSA-vghh-5rfx-xhq8",
+    "package": "github.com/canonical/lxd",
+    "advisory_published": "2026-11-06T19:36:07Z",
+    "fixed_version": "0.0.0-20260630083100-c5184be310b1",
+    "fixed_published": "2026-06-30T08:31:00Z",
+    "fix_to_advisory_hours": 3107.09
+   },
+   {
+    "id": "GHSA-qx75-2p3r-pwm5",
+    "package": "github.com/canonical/lxd",
+    "advisory_published": "2026-11-06T19:51:00Z",
+    "fixed_version": "0.0.0-20260630083100-c5184be310b1",
+    "fixed_published": "2026-06-30T08:31:00Z",
+    "fix_to_advisory_hours": 3107.33
+   },
+   {
+    "id": "GHSA-q4xm-p75h-h9p3",
+    "package": "github.com/pocket-id/pocket-id/backend",
+    "advisory_published": "2026-11-09T21:17:04Z",
+    "fixed_version": "0.0.0-20260622164202-8158452b3730",
+    "fixed_published": "2026-06-22T16:42:02Z",
+    "fix_to_advisory_hours": 3364.58
+   },
+   {
+    "id": "GHSA-9qq5-422f-33c2",
+    "package": "www.velocidex.com/golang/velociraptor",
+    "advisory_published": "2026-11-09T22:25:14Z",
+    "fixed_version": "0.77.2",
+    "fixed_published": "2026-08-10T00:48:46Z",
+    "fix_to_advisory_hours": 2205.61
+   },
+   {
+    "id": "GHSA-f7vj-6669-qvv4",
+    "package": "github.com/kubeflow/pipelines",
+    "advisory_published": "2026-11-09T22:44:17Z",
+    "fixed_version": "0.0.0-20260517162502-504d7797c1e0",
+    "fixed_published": "2026-05-17T16:25:02Z",
+    "fix_to_advisory_hours": 4230.32
+   },
+   {
+    "id": "GHSA-68g8-gh8f-7rhg",
+    "package": "github.com/pgEdge/pgedge-rag-server",
+    "advisory_published": "2026-11-12T20:29:32Z",
+    "fixed_version": "1.0.1-0.20260729022402-72e0785a6d7c",
+    "fixed_published": "2026-07-29T02:24:02Z",
+    "fix_to_advisory_hours": 2562.09
+   },
+   {
+    "id": "GHSA-xhv5-8fpq-g7hf",
+    "package": "go.qbee.io/agent",
+    "advisory_published": "2026-11-17T20:48:02Z",
+    "fixed_version": "0.0.0-20260615134032-0fdf8e411de5",
+    "fixed_published": "2026-06-15T13:40:32Z",
+    "fix_to_advisory_hours": 3727.12
+   },
+   {
+    "id": "GHSA-8fh7-7q4q-cq52",
+    "package": "miren.dev/runtime",
+    "advisory_published": "2026-11-19T00:45:46Z",
+    "fixed_version": "0.11.1",
+    "fixed_published": "2026-07-08T17:50:14Z",
+    "fix_to_advisory_hours": 3198.93
+   },
+   {
+    "id": "GHSA-w42c-h7hr-f67p",
+    "package": "github.com/zzet/gortex",
+    "advisory_published": "2026-11-19T20:36:31Z",
+    "fixed_version": "0.55.0",
+    "fixed_published": "2026-06-27T23:58:18Z",
+    "fix_to_advisory_hours": 3476.64
+   },
+   {
+    "id": "GHSA-7rj6-7pqx-v7rm",
+    "package": "github.com/junegunn/fzf",
+    "advisory_published": "2026-11-19T22:43:12Z",
+    "fixed_version": "0.74.5",
+    "fixed_published": "2026-10-11T02:29:16Z",
+    "fix_to_advisory_hours": 956.23
+   },
+   {
+    "id": "GHSA-p957-7v2w-g93g",
+    "package": "github.com/nats-io/nats-server/v2",
+    "advisory_published": "2026-11-20T00:05:17Z",
+    "fixed_version": "2.12.12",
+    "fixed_published": "2026-06-29T14:36:24Z",
+    "fix_to_advisory_hours": 3441.48
+   },
+   {
+    "id": "GHSA-7hvw-3c2q-45qg",
+    "package": "github.com/bep/imagemeta",
+    "advisory_published": "2026-11-20T00:20:52Z",
+    "fixed_version": "0.17.3",
+    "fixed_published": "2026-07-25T10:27:42Z",
+    "fix_to_advisory_hours": 2821.89
+   },
+   {
+    "id": "GHSA-w3f2-pr6x-wwjc",
+    "package": "github.com/git-lfs/git-lfs/v3",
+    "advisory_published": "2026-11-20T14:47:01Z",
+    "fixed_version": "3.8.1",
+    "fixed_published": "2026-10-21T23:42:14Z",
+    "fix_to_advisory_hours": 711.08
+   },
+   {
+    "id": "GHSA-x72p-hmqp-46hw",
+    "package": "github.com/git-lfs/git-lfs/v3",
+    "advisory_published": "2026-11-20T14:59:40Z",
+    "fixed_version": "3.8.1",
+    "fixed_published": "2026-10-21T23:42:14Z",
+    "fix_to_advisory_hours": 711.29
+   },
+   {
+    "id": "GHSA-8cg3-r6g9-fpg2",
+    "package": "github.com/cli/cli/v2",
+    "advisory_published": "2026-11-24T22:26:25Z",
+    "fixed_version": "2.96.0",
+    "fixed_published": "2026-07-02T21:10:08Z",
+    "fix_to_advisory_hours": 3481.27
+   },
+   {
+    "id": "GHSA-hrpp-p4fc-wwf8",
+    "package": "github.com/traefik/traefik/v2",
+    "advisory_published": "2026-11-30T23:26:38Z",
+    "fixed_version": "2.11.60",
+    "fixed_published": "2026-10-20T08:04:06Z",
+    "fix_to_advisory_hours": 999.38
+   },
+   {
+    "id": "GHSA-4whp-jx7j-xvrm",
+    "package": "github.com/gohugoio/hugo",
+    "advisory_published": "2026-12-01T02:24:46Z",
+    "fixed_version": "0.170.0",
+    "fixed_published": "2026-11-13T14:17:19Z",
+    "fix_to_advisory_hours": 420.12
+   },
+   {
+    "id": "GHSA-jm57-r6vj-mwg9",
+    "package": "github.com/pion/dtls/v3",
+    "advisory_published": "2026-12-02T21:41:08Z",
+    "fixed_version": "3.1.13",
+    "fixed_published": "2026-10-16T09:04:32Z",
+    "fix_to_advisory_hours": 1140.61
+   },
+   {
+    "id": "GHSA-6m9p-4h64-m6vh",
+    "package": "github.com/moby/moby/v2",
+    "advisory_published": "2026-12-03T01:24:21Z",
+    "fixed_version": "2.0.0-beta.25",
+    "fixed_published": "2026-10-01T20:29:45Z",
+    "fix_to_advisory_hours": 1492.91
+   },
+   {
+    "id": "GHSA-2mwr-p8j5-rm33",
+    "package": "github.com/clidey/whodb/core",
+    "advisory_published": "2026-12-03T17:52:26Z",
+    "fixed_version": "0.0.0-20260929145727-cf6828f1a57f",
+    "fixed_published": "2026-09-29T14:57:27Z",
+    "fix_to_advisory_hours": 1562.92
+   },
+   {
+    "id": "GHSA-qm8v-g4f9-qhjx",
+    "package": "istio.io/istio",
+    "advisory_published": "2026-12-04T21:16:11Z",
+    "fixed_version": "0.0.0-20260916131226-4b210ceabf41",
+    "fixed_published": "2026-09-16T13:12:26Z",
+    "fix_to_advisory_hours": 1904.06
+   },
+   {
+    "id": "GHSA-rr2c-p22p-6r9r",
+    "package": "istio.io/istio",
+    "advisory_published": "2026-12-04T22:07:09Z",
+    "fixed_version": "0.0.0-20261106211527-30de921835cb",
+    "fixed_published": "2026-11-06T21:15:27Z",
+    "fix_to_advisory_hours": 672.86
+   },
+   {
+    "id": "GHSA-9gqj-583v-mpqp",
+    "package": "istio.io/istio",
+    "advisory_published": "2026-12-04T22:11:59Z",
+    "fixed_version": "0.0.0-20261104183325-d9fa8b0cb2f6",
+    "fixed_published": "2026-11-04T18:33:25Z",
+    "fix_to_advisory_hours": 723.64
+   },
+   {
+    "id": "GHSA-r567-vfff-9c27",
+    "package": "istio.io/istio",
+    "advisory_published": "2026-12-04T22:57:53Z",
+    "fixed_version": "0.0.0-20261203004201-f36614deb086",
+    "fixed_published": "2026-12-03T00:42:01Z",
+    "fix_to_advisory_hours": 46.26
+   },
+   {
+    "id": "GHSA-4j3m-92w4-89g3",
+    "package": "github.com/versity/versitygw",
+    "advisory_published": "2026-12-07T22:42:44Z",
+    "fixed_version": "1.7.0",
+    "fixed_published": "2026-07-15T02:21:20Z",
+    "fix_to_advisory_hours": 3500.36
+   },
+   {
+    "id": "GHSA-hcvx-6gpv-2x44",
+    "package": "github.com/gruntwork-io/terragrunt",
+    "advisory_published": "2026-12-08T17:15:57Z",
+    "fixed_version": "1.1.2",
+    "fixed_published": "2026-07-29T15:53:49Z",
+    "fix_to_advisory_hours": 3169.37
+   },
+   {
+    "id": "GHSA-738m-7888-jfv8",
+    "package": "github.com/zitadel/zitadel",
+    "advisory_published": "2026-12-09T19:50:36Z",
+    "fixed_version": "1.80.0-v2.20.0.20260729035040-a17af0fe934f",
+    "fixed_published": "2026-07-29T03:50:40Z",
+    "fix_to_advisory_hours": 3208.0
+   },
+   {
+    "id": "GHSA-55x7-cxhh-m8j3",
+    "package": "github.com/l3montree-dev/devguard",
+    "advisory_published": "2026-12-11T00:20:38Z",
+    "fixed_version": "1.8.0",
+    "fixed_published": "2026-07-01T12:49:14Z",
+    "fix_to_advisory_hours": 3899.52
+   },
+   {
+    "id": "GHSA-r7g8-78wq-m666",
+    "package": "github.com/kubeflow/hub",
+    "advisory_published": "2026-12-11T00:34:16Z",
+    "fixed_version": "0.3.11",
+    "fixed_published": "2026-07-10T14:52:57Z",
+    "fix_to_advisory_hours": 3681.69
+   },
+   {
+    "id": "GHSA-hwp8-w8pv-xq8f",
+    "package": "github.com/go-openapi/swag/yamlutils",
+    "advisory_published": "2026-12-11T22:14:20Z",
+    "fixed_version": "0.27.1",
+    "fixed_published": "2026-07-19T21:15:48Z",
+    "fix_to_advisory_hours": 3480.98
+   }
+  ],
+  "crates.io": [
+   {
+    "id": "GHSA-5hq8-qhww-jm7q",
+    "package": "libp2p-quic",
+    "advisory_published": "2026-09-15T20:01:17Z",
+    "fixed_version": "0.13.1",
+    "fixed_published": "2026-06-22T08:23:35.280116Z",
+    "fix_to_advisory_hours": 2051.63
+   },
+   {
+    "id": "GHSA-33f5-2c5q-wgwj",
+    "package": "rmcp",
+    "advisory_published": "2026-09-16T22:13:26Z",
+    "fixed_version": "2.0.0",
+    "fixed_published": "2026-06-29T12:32:23.215849Z",
+    "fix_to_advisory_hours": 1905.68
+   },
+   {
+    "id": "GHSA-9pj6-vhgr-3mwh",
+    "package": "rmcp",
+    "advisory_published": "2026-09-16T22:13:34Z",
+    "fixed_version": "2.0.0",
+    "fixed_published": "2026-06-29T12:32:23.215849Z",
+    "fix_to_advisory_hours": 1905.69
+   },
+   {
+    "id": "GHSA-9g45-5xwm-f3wc",
+    "package": "rmcp",
+    "advisory_published": "2026-09-17T14:48:12Z",
+    "fixed_version": "2.1.0",
+    "fixed_published": "2026-07-02T13:44:03.512548Z",
+    "fix_to_advisory_hours": 1849.07
+   },
+   {
+    "id": "GHSA-j5cx-ph8g-95v3",
+    "package": "fulgur",
+    "advisory_published": "2026-09-17T18:48:55Z",
+    "fixed_version": "0.19.0",
+    "fixed_published": "2026-06-26T11:24:36.225729Z",
+    "fix_to_advisory_hours": 1999.41
+   },
+   {
+    "id": "GHSA-4rf6-qx84-q9fv",
+    "package": "fulgur",
+    "advisory_published": "2026-09-17T18:49:15Z",
+    "fixed_version": "0.26.0",
+    "fixed_published": "2026-07-04T16:56:56.603771Z",
+    "fix_to_advisory_hours": 1801.87
+   },
+   {
+    "id": "GHSA-m8f5-rh7h-vgg3",
+    "package": "microsandbox",
+    "advisory_published": "2026-09-22T19:43:04Z",
+    "fixed_version": "0.5.10",
+    "fixed_published": "2026-06-24T23:01:49.827759Z",
+    "fix_to_advisory_hours": 2156.69
+   },
+   {
+    "id": "GHSA-2jx3-ff3v-j7jj",
+    "package": "yara-x",
+    "advisory_published": "2026-09-24T19:09:28Z",
+    "fixed_version": "1.19.0",
+    "fixed_published": "2026-06-24T12:48:26.371173Z",
+    "fix_to_advisory_hours": 2214.35
+   },
+   {
+    "id": "GHSA-m6mh-2hw2-555x",
+    "package": "ammonia",
+    "advisory_published": "2026-09-29T23:09:16Z",
+    "fixed_version": "3.3.3",
+    "fixed_published": "2026-07-22T03:45:29.369396Z",
+    "fix_to_advisory_hours": 1675.4
+   },
+   {
+    "id": "GHSA-g6xm-f9xp-qq35",
+    "package": "russh",
+    "advisory_published": "2026-09-30T23:26:17Z",
+    "fixed_version": "0.62.6",
+    "fixed_published": "2026-08-11T09:22:00.287388Z",
+    "fix_to_advisory_hours": 1214.07
+   },
+   {
+    "id": "GHSA-w3jg-pjxf-73p4",
+    "package": "russh",
+    "advisory_published": "2026-09-30T23:26:48Z",
+    "fixed_version": "0.63.0",
+    "fixed_published": "2026-08-21T13:25:20.130227Z",
+    "fix_to_advisory_hours": 970.02
+   },
+   {
+    "id": "GHSA-47hw-gvq5-r2gm",
+    "package": "russh",
+    "advisory_published": "2026-09-30T23:27:17Z",
+    "fixed_version": "0.63.1",
+    "fixed_published": "2026-08-23T18:16:15.142404Z",
+    "fix_to_advisory_hours": 917.18
+   },
+   {
+    "id": "GHSA-p8qx-h547-fjw9",
+    "package": "russh",
+    "advisory_published": "2026-09-30T23:27:30Z",
+    "fixed_version": "0.63.1",
+    "fixed_published": "2026-08-23T18:16:15.142404Z",
+    "fix_to_advisory_hours": 917.19
+   },
+   {
+    "id": "GHSA-35g8-35p8-c8fw",
+    "package": "russh",
+    "advisory_published": "2026-09-30T23:40:43Z",
+    "fixed_version": "0.63.2",
+    "fixed_published": "2026-09-03T18:36:00.435174Z",
+    "fix_to_advisory_hours": 653.08
+   },
+   {
+    "id": "GHSA-g4mp-vgx3-xrvm",
+    "package": "pageant",
+    "advisory_published": "2026-09-30T23:41:02Z",
+    "fixed_version": "0.2.3",
+    "fixed_published": "2026-09-03T18:35:39.142847Z",
+    "fix_to_advisory_hours": 653.09
+   },
+   {
+    "id": "GHSA-c9xm-49cp-xcr9",
+    "package": "rmcp",
+    "advisory_published": "2026-10-02T16:12:31Z",
+    "fixed_version": "2.0.0",
+    "fixed_published": "2026-06-29T12:32:23.215849Z",
+    "fix_to_advisory_hours": 2283.67
+   },
+   {
+    "id": "GHSA-6g2r-675j-hx59",
+    "package": "xxhash-rust",
+    "advisory_published": "2026-10-02T18:29:13Z",
+    "fixed_version": "0.8.16",
+    "fixed_published": "2026-07-01T13:13:31.701792Z",
+    "fix_to_advisory_hours": 2237.26
+   },
+   {
+    "id": "GHSA-8ffr-xgwf-xj56",
+    "package": "aws-smithy-json",
+    "advisory_published": "2026-10-02T22:44:52Z",
+    "fixed_version": "0.62.7",
+    "fixed_published": "2026-06-01T19:38:47.7811Z",
+    "fix_to_advisory_hours": 2955.1
+   },
+   {
+    "id": "GHSA-2hw9-mc66-jc2q",
+    "package": "wasmtime",
+    "advisory_published": "2026-10-02T22:45:29Z",
+    "fixed_version": "46.0.2",
+    "fixed_published": "2026-07-31T16:15:53.96981Z",
+    "fix_to_advisory_hours": 1518.49
+   },
+   {
+    "id": "GHSA-cjcg-cxmh-9wcr",
+    "package": "praxis-proxy",
+    "advisory_published": "2026-10-02T23:09:37Z",
+    "fixed_version": "0.5.2",
+    "fixed_published": "2026-08-12T12:41:33.907073Z",
+    "fix_to_advisory_hours": 1234.47
+   },
+   {
+    "id": "GHSA-5j98-2g5x-46v6",
+    "package": "hickory-resolver",
+    "advisory_published": "2026-10-05T22:54:35Z",
+    "fixed_version": "0.26.2",
+    "fixed_published": "2026-09-03T19:35:39.013179Z",
+    "fix_to_advisory_hours": 771.32
+   },
+   {
+    "id": "GHSA-6w6g-hm98-mhgm",
+    "package": "hickory-resolver",
+    "advisory_published": "2026-10-05T22:55:10Z",
+    "fixed_version": "0.26.2",
+    "fixed_published": "2026-09-03T19:35:39.013179Z",
+    "fix_to_advisory_hours": 771.33
+   },
+   {
+    "id": "GHSA-6f2x-v7q7-m7m5",
+    "package": "hickory-resolver",
+    "advisory_published": "2026-10-05T22:55:18Z",
+    "fixed_version": "0.26.2",
+    "fixed_published": "2026-09-03T19:35:39.013179Z",
+    "fix_to_advisory_hours": 771.33
+   },
+   {
+    "id": "GHSA-2mjx-qc3c-rqvc",
+    "package": "rustls",
+    "advisory_published": "2026-10-05T23:30:17Z",
+    "fixed_version": "0.23.45",
+    "fixed_published": "2026-09-14T15:11:17.808465Z",
+    "fix_to_advisory_hours": 512.32
+   },
+   {
+    "id": "GHSA-2cv4-cqwr-gwf7",
+    "package": "uv",
+    "advisory_published": "2026-10-05T23:42:09Z",
+    "fixed_version": "0.12.18",
+    "fixed_published": "2026-09-22T23:01:45.854811Z",
+    "fix_to_advisory_hours": 312.67
+   },
+   {
+    "id": "GHSA-g74g-rg72-j2p3",
+    "package": "mise",
+    "advisory_published": "2026-10-15T20:16:09Z",
+    "fixed_version": "2026.7.14",
+    "fixed_published": "2026-07-26T15:21:11.240802Z",
+    "fix_to_advisory_hours": 1948.92
+   },
+   {
+    "id": "GHSA-6fj4-rcr3-r7rr",
+    "package": "lopdf",
+    "advisory_published": "2026-10-16T19:55:39Z",
+    "fixed_version": "0.42.0",
+    "fixed_published": "2026-06-24T02:50:33.947869Z",
+    "fix_to_advisory_hours": 2753.08
+   },
+   {
+    "id": "GHSA-4ch3-9j33-3pmj",
+    "package": "wasmtime-wasi",
+    "advisory_published": "2026-10-16T19:57:26Z",
+    "fixed_version": "24.0.11",
+    "fixed_published": "2026-06-24T18:11:50.193305Z",
+    "fix_to_advisory_hours": 2737.76
+   },
+   {
+    "id": "GHSA-j7h2-66j4-ghjf",
+    "package": "russh",
+    "advisory_published": "2026-10-19T17:06:29Z",
+    "fixed_version": "0.64.0",
+    "fixed_published": "2026-10-04T15:21:41.604031Z",
+    "fix_to_advisory_hours": 361.75
+   },
+   {
+    "id": "GHSA-4wc5-f2rc-q74m",
+    "package": "russh",
+    "advisory_published": "2026-10-19T17:06:46Z",
+    "fixed_version": "0.64.1",
+    "fixed_published": "2026-10-05T06:53:32.454537Z",
+    "fix_to_advisory_hours": 346.22
+   },
+   {
+    "id": "GHSA-26w4-8w32-4x3v",
+    "package": "slack-morphism",
+    "advisory_published": "2026-10-21T16:38:47Z",
+    "fixed_version": "2.28.0",
+    "fixed_published": "2026-09-09T07:05:01.33407Z",
+    "fix_to_advisory_hours": 1017.56
+   },
+   {
+    "id": "GHSA-9jh8-v38h-cvhr",
+    "package": "ammonia",
+    "advisory_published": "2026-10-22T14:06:10Z",
+    "fixed_version": "3.3.2",
+    "fixed_published": "2026-06-30T07:36:55.708534Z",
+    "fix_to_advisory_hours": 2742.49
+   },
+   {
+    "id": "GHSA-cpvr-w4j5-2mpg",
+    "package": "librsvg",
+    "advisory_published": "2026-10-22T15:52:48Z",
+    "fixed_version": "2.57.5",
+    "fixed_published": "2026-10-01T18:23:24.506977Z",
+    "fix_to_advisory_hours": 501.49
+   },
+   {
+    "id": "GHSA-q54r-jf2p-rfr2",
+    "package": "gix",
+    "advisory_published": "2026-10-23T20:52:28Z",
+    "fixed_version": "0.90.0",
+    "fixed_published": "2026-10-22T13:58:58.939364Z",
+    "fix_to_advisory_hours": 30.89
+   },
+   {
+    "id": "GHSA-5wjr-9356-4wc8",
+    "package": "tokio",
+    "advisory_published": "2026-10-23T20:54:00Z",
+    "fixed_version": "1.54.1",
+    "fixed_published": "2026-10-21T21:05:43.950213Z",
+    "fix_to_advisory_hours": 47.8
+   },
+   {
+    "id": "GHSA-jfwm-3p3c-6hx5",
+    "package": "fallow-cli",
+    "advisory_published": "2026-10-23T21:57:37Z",
+    "fixed_version": "3.34.0",
+    "fixed_published": "2026-10-17T15:59:22.367343Z",
+    "fix_to_advisory_hours": 149.97
+   },
+   {
+    "id": "GHSA-h4fr-cmh5-qr62",
+    "package": "fallow-cli",
+    "advisory_published": "2026-10-23T21:58:16Z",
+    "fixed_version": "3.34.0",
+    "fixed_published": "2026-10-17T15:59:22.367343Z",
+    "fix_to_advisory_hours": 149.98
+   },
+   {
+    "id": "GHSA-897f-g5gm-fmxm",
+    "package": "wasmtime",
+    "advisory_published": "2026-10-23T22:02:20Z",
+    "fixed_version": "36.0.19",
+    "fixed_published": "2026-10-19T19:05:13.049487Z",
+    "fix_to_advisory_hours": 98.95
+   },
+   {
+    "id": "GHSA-9pvw-hwfg-92h5",
+    "package": "wasmtime",
+    "advisory_published": "2026-10-23T22:04:45Z",
+    "fixed_version": "48.0.7",
+    "fixed_published": "2026-10-19T19:16:54.079881Z",
+    "fix_to_advisory_hours": 98.8
+   },
+   {
+    "id": "GHSA-h2v8-394m-p7vv",
+    "package": "rustls",
+    "advisory_published": "2026-10-27T16:08:36Z",
+    "fixed_version": "0.23.46",
+    "fixed_published": "2026-10-14T09:54:15.075873Z",
+    "fix_to_advisory_hours": 318.24
+   },
+   {
+    "id": "GHSA-c8m5-c952-6cm4",
+    "package": "rustls",
+    "advisory_published": "2026-10-27T16:08:47Z",
+    "fixed_version": "0.23.46",
+    "fixed_published": "2026-10-14T09:54:15.075873Z",
+    "fix_to_advisory_hours": 318.24
+   },
+   {
+    "id": "GHSA-w44r-93j7-qv28",
+    "package": "rustls",
+    "advisory_published": "2026-10-27T16:08:54Z",
+    "fixed_version": "0.23.46",
+    "fixed_published": "2026-10-14T09:54:15.075873Z",
+    "fix_to_advisory_hours": 318.24
+   },
+   {
+    "id": "GHSA-vp88-798v-h67f",
+    "package": "rustls",
+    "advisory_published": "2026-10-27T16:08:59Z",
+    "fixed_version": "0.23.46",
+    "fixed_published": "2026-10-14T09:54:15.075873Z",
+    "fix_to_advisory_hours": 318.25
+   },
+   {
+    "id": "GHSA-m665-v7pm-7grj",
+    "package": "zip",
+    "advisory_published": "2026-10-28T21:09:50Z",
+    "fixed_version": "9.0.5",
+    "fixed_published": "2026-10-17T18:45:16.846672Z",
+    "fix_to_advisory_hours": 266.41
+   },
+   {
+    "id": "GHSA-mghf-wjfp-p5xm",
+    "package": "wasmtime",
+    "advisory_published": "2026-10-28T21:14:14Z",
+    "fixed_version": "36.0.19",
+    "fixed_published": "2026-10-19T19:05:13.049487Z",
+    "fix_to_advisory_hours": 218.15
+   },
+   {
+    "id": "GHSA-c33x-vcv4-vg3g",
+    "package": "cedar-policy",
+    "advisory_published": "2026-10-29T16:35:04Z",
+    "fixed_version": "4.11.1",
+    "fixed_published": "2026-06-09T15:19:25.537917Z",
+    "fix_to_advisory_hours": 3409.26
+   },
+   {
+    "id": "GHSA-q7v9-x93c-xqv3",
+    "package": "zip",
+    "advisory_published": "2026-10-29T16:40:01Z",
+    "fixed_version": "9.0.0",
+    "fixed_published": "2026-10-09T04:48:51.262822Z",
+    "fix_to_advisory_hours": 491.85
+   },
+   {
+    "id": "GHSA-8hxf-qr8p-62x4",
+    "package": "zip",
+    "advisory_published": "2026-10-29T16:40:07Z",
+    "fixed_version": "9.0.0",
+    "fixed_published": "2026-10-09T04:48:51.262822Z",
+    "fix_to_advisory_hours": 491.85
+   },
+   {
+    "id": "GHSA-hjqx-j4rw-g7xv",
+    "package": "zip",
+    "advisory_published": "2026-10-29T16:40:12Z",
+    "fixed_version": "9.0.0",
+    "fixed_published": "2026-10-09T04:48:51.262822Z",
+    "fix_to_advisory_hours": 491.86
+   },
+   {
+    "id": "GHSA-9hj8-73fh-9963",
+    "package": "zip",
+    "advisory_published": "2026-10-29T16:40:19Z",
+    "fixed_version": "9.0.0",
+    "fixed_published": "2026-10-09T04:48:51.262822Z",
+    "fix_to_advisory_hours": 491.86
+   },
+   {
+    "id": "GHSA-9wfm-jcj8-jfv9",
+    "package": "russh",
+    "advisory_published": "2026-10-30T22:58:47Z",
+    "fixed_version": "0.65.0",
+    "fixed_published": "2026-10-25T16:41:14.462182Z",
+    "fix_to_advisory_hours": 126.29
+   },
+   {
+    "id": "GHSA-662x-8wvj-2276",
+    "package": "pageant",
+    "advisory_published": "2026-10-30T22:59:00Z",
+    "fixed_version": "0.2.5",
+    "fixed_published": "2026-10-25T16:41:14.109135Z",
+    "fix_to_advisory_hours": 126.3
+   },
+   {
+    "id": "GHSA-736f-c93q-9fwx",
+    "package": "russh",
+    "advisory_published": "2026-11-13T19:10:46Z",
+    "fixed_version": "0.65.1",
+    "fixed_published": "2026-11-03T16:33:12.258813Z",
+    "fix_to_advisory_hours": 242.63
+   },
+   {
+    "id": "GHSA-9264-jvgf-6w2f",
+    "package": "russh",
+    "advisory_published": "2026-11-13T19:20:16Z",
+    "fixed_version": "0.65.1",
+    "fixed_published": "2026-11-03T16:33:12.258813Z",
+    "fix_to_advisory_hours": 242.78
+   },
+   {
+    "id": "GHSA-pxh3-4qqv-58mg",
+    "package": "servo",
+    "advisory_published": "2026-11-19T20:45:22Z",
+    "fixed_version": "0.3.0",
+    "fixed_published": "2026-06-15T09:45:33.557621Z",
+    "fix_to_advisory_hours": 3779.0
+   },
+   {
+    "id": "GHSA-8hp3-xxrg-v9c8",
+    "package": "codewhale-tui",
+    "advisory_published": "2026-11-19T22:47:33Z",
+    "fixed_version": "0.9.0",
+    "fixed_published": "2026-07-16T21:27:43.774551Z",
+    "fix_to_advisory_hours": 3025.33
+   },
+   {
+    "id": "GHSA-3mgh-93r5-r7jf",
+    "package": "codewhale-tui",
+    "advisory_published": "2026-11-19T22:48:14Z",
+    "fixed_version": "0.9.0",
+    "fixed_published": "2026-07-16T21:27:43.774551Z",
+    "fix_to_advisory_hours": 3025.34
+   },
+   {
+    "id": "GHSA-x26x-7f4v-cqx7",
+    "package": "snark-verifier",
+    "advisory_published": "2026-11-20T00:01:59Z",
+    "fixed_version": "0.2.6",
+    "fixed_published": "2026-07-10T15:16:37.892453Z",
+    "fix_to_advisory_hours": 3176.76
+   },
+   {
+    "id": "GHSA-25rm-9wvm-m38v",
+    "package": "falcon-rust",
+    "advisory_published": "2026-11-20T00:17:04Z",
+    "fixed_version": "0.2.0",
+    "fixed_published": "2026-07-12T23:18:35.41002Z",
+    "fix_to_advisory_hours": 3120.97
+   },
+   {
+    "id": "GHSA-fjjq-8hw5-cf9f",
+    "package": "uu_split",
+    "advisory_published": "2026-11-20T16:33:27Z",
+    "fixed_version": "0.10.0",
+    "fixed_published": "2026-08-05T21:05:43.824693Z",
+    "fix_to_advisory_hours": 2563.46
+   },
+   {
+    "id": "GHSA-xhrc-7f76-vh96",
+    "package": "uu_env",
+    "advisory_published": "2026-11-20T16:36:31Z",
+    "fixed_version": "0.10.0",
+    "fixed_published": "2026-08-05T21:11:33.304439Z",
+    "fix_to_advisory_hours": 2563.42
+   },
+   {
+    "id": "GHSA-9rv8-9hvg-92mq",
+    "package": "uu_chcon",
+    "advisory_published": "2026-11-20T16:39:34Z",
+    "fixed_version": "0.10.0",
+    "fixed_published": "2026-08-05T21:13:41.065859Z",
+    "fix_to_advisory_hours": 2563.43
+   },
+   {
+    "id": "GHSA-qh76-45cr-8xrc",
+    "package": "sevenz-rust2",
+    "advisory_published": "2026-11-20T23:33:14Z",
+    "fixed_version": "0.21.1",
+    "fixed_published": "2026-06-23T19:50:43.582007Z",
+    "fix_to_advisory_hours": 3603.71
+   },
+   {
+    "id": "GHSA-vw2v-g4x7-xcqg",
+    "package": "fulgur",
+    "advisory_published": "2026-11-25T19:46:45Z",
+    "fixed_version": "0.28.0",
+    "fixed_published": "2026-07-05T18:29:50.209166Z",
+    "fix_to_advisory_hours": 3433.28
+   },
+   {
+    "id": "GHSA-8wcq-xq25-7fhm",
+    "package": "cookie",
+    "advisory_published": "2026-12-01T19:00:12Z",
+    "fixed_version": "0.18.3",
+    "fixed_published": "2026-11-23T07:45:48.068974Z",
+    "fix_to_advisory_hours": 203.24
+   },
+   {
+    "id": "GHSA-xj2x-f8qw-37mr",
+    "package": "bcrypt",
+    "advisory_published": "2026-12-03T23:53:37Z",
+    "fixed_version": "0.19.2",
+    "fixed_published": "2026-06-16T09:13:20.163501Z",
+    "fix_to_advisory_hours": 4094.67
+   },
+   {
+    "id": "GHSA-395p-pj7r-jm42",
+    "package": "fulgur",
+    "advisory_published": "2026-12-04T21:13:48Z",
+    "fixed_version": "0.27.0",
+    "fixed_published": "2026-07-04T21:35:59.858102Z",
+    "fix_to_advisory_hours": 3671.63
+   },
+   {
+    "id": "GHSA-fc57-wfhg-7c2w",
+    "package": "gotatun",
+    "advisory_published": "2026-12-04T22:09:24Z",
+    "fixed_version": "0.10.0",
+    "fixed_published": "2026-10-14T07:33:52.451691Z",
+    "fix_to_advisory_hours": 1238.59
+   },
+   {
+    "id": "GHSA-69r6-7hv4-h9f2",
+    "package": "apollo-router",
+    "advisory_published": "2026-12-09T19:28:40Z",
+    "fixed_version": "2.16.1",
+    "fixed_published": "2026-07-21T20:44:52.98454Z",
+    "fix_to_advisory_hours": 3382.73
+   },
+   {
+    "id": "GHSA-6p7q-4gq4-4vf7",
+    "package": "apollo-router",
+    "advisory_published": "2026-12-09T19:34:36Z",
+    "fixed_version": "2.16.1",
+    "fixed_published": "2026-07-21T20:44:52.98454Z",
+    "fix_to_advisory_hours": 3382.83
+   },
+   {
+    "id": "GHSA-8j6q-96xg-96rr",
+    "package": "apollo-router",
+    "advisory_published": "2026-12-09T19:35:01Z",
+    "fixed_version": "2.16.1",
+    "fixed_published": "2026-07-21T20:44:52.98454Z",
+    "fix_to_advisory_hours": 3382.84
+   },
+   {
+    "id": "GHSA-m5q4-q9rr-m3vr",
+    "package": "apollo-router",
+    "advisory_published": "2026-12-09T19:36:25Z",
+    "fixed_version": "2.16.1",
+    "fixed_published": "2026-07-21T20:44:52.98454Z",
+    "fix_to_advisory_hours": 3382.86
+   },
+   {
+    "id": "GHSA-gr6h-4wpf-xp52",
+    "package": "apollo-router",
+    "advisory_published": "2026-12-09T19:37:09Z",
+    "fixed_version": "2.16.1",
+    "fixed_published": "2026-07-21T20:44:52.98454Z",
+    "fix_to_advisory_hours": 3382.87
+   },
+   {
+    "id": "GHSA-5jp3-339h-vxqw",
+    "package": "crw-renderer",
+    "advisory_published": "2026-12-11T22:24:21Z",
+    "fixed_version": "0.30.0",
+    "fixed_published": "2026-08-09T10:42:22.393408Z",
+    "fix_to_advisory_hours": 2987.7
+   }
+  ]
+ }
+}

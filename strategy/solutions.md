@@ -56,3 +56,15 @@ measurement runs per ecosystem, and the order changes if the gap says so.
 | Go | Curated vuln DB, and govulncheck already checks reachability for free | govulncheck (strong) |
 | Rust (crates) | Small, careful ecosystem; RustSec is good | cargo-audit |
 The engine is built in Rust/Go either way (values); which ecosystems it scans is a separate choice.
+
+## Advisory lag by ecosystem (2026-12-13)
+Hours from a fixed version's publish to its GHSA advisory, advisories published 2026-09-14..2026-12-13,
+same method per ecosystem (`data/bench/advisory-lag.json`, `data/bench/advisory-lag-ecosystems.json`).
+| Ecosystem | n | p25 h | median h | p75 h | Published within 24 h of fix |
+|---|---|---|---|---|---|
+| npm | 100 | 291 | 535 | 1330 | 0% |
+| PyPI | 96 | 248 | 708 | 2179 | 4% |
+| crates.io | 74 | 350 | 1237 | 2741 | 0% |
+| Go | 87 | 1090 | 1761 | 2768 | 0% |
+Caveat: npm read advisories from the OSV dump, the other three from the GHSA REST API (reviewed only);
+skips (no patched version, version not found) are listed in the JSON.
