@@ -1,0 +1,30 @@
+{
+ "all": {
+  "skills": 386,
+  "malicious": 193,
+  "benign": 193,
+  "tp": 0,
+  "fp": 0,
+  "fn": 193,
+  "precision": null,
+  "recall": 0
+ },
+ "parseable": {
+  "skills": 18,
+  "malicious": 12,
+  "benign": 6,
+  "tp": 0,
+  "fp": 0,
+  "fn": 12,
+  "precision": null,
+  "recall": 0
+ },
+ "withJs": 18,
+ "withTsOnly": 3,
+ "withTs": 3,
+ "parseErrors": 0,
+ "jsFiles": 91,
+ "tsFiles": 24,
+ "findingRules": [],
+ "flagged": []
+}

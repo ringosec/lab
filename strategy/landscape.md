@@ -77,3 +77,18 @@ bundle doesn't carry: published precision and the registry-wide history.
 
 **Wrong if:** an incumbent ships verified, published precision at or above ours, for free or
 inside a bundle, and keeps it up for 6 months. Checked each landscape tick.
+
+## Public benchmarks (2026-12-13)
+
+| Benchmark | Subset size | Parseable | Our precision | Our recall | Their published numbers |
+| --- | --- | --- | --- | --- | --- |
+| MalSkillBench, wild malicious vs equal seeded benign (seed 7) | 386 skills (193 + 193) | 18 skills with JS (12 malicious, 6 benign); 91 JS files, 0 parse errors | n/a: 0 flagged (0 TP, 0 FP) | 0/193 = 0% overall; 0/12 on the parseable subset | Cisco skill-scanner precision 71.4% |
+| MCPZoo (arXiv 2607.11086), 10 CVEs / 38 servers | not run | not run | not run | not run | 45.53% precision, 24.17% recall (overall, 9 scanners) |
+
+- **We measure a different thing.** Our engine finds tool-argument taint in MCP servers, not malice. MalSkillBench
+  skills are mostly Python and Markdown prompts, so a 0 here says "not an MCP server we parse", not "we missed the attack".
+  Precision is undefined (nothing flagged). Only 3 skills ship TypeScript and none of it is parsed: the oracle config parses `.js/.mjs/.cjs` only.
+- **Subset.** The release has 193 of the 703 wild skills (its own inventory lists 703); the repo is about 1.4 GB, so it was
+  sparse-cloned and only the 386 sampled skill directories were fetched. Nothing from it was executed. Engine: eslint-plugin-mcp-sdk-security 2.2.0, `eslint.config.mjs`; a canary on a known-positive file still reports (`bench/canary.mjs`).
+- **MCPZoo is skipped.** The paper names the 10 CVEs (Appendix D) but not the 38 servers, and the 100 hand-checked alerts are not released;
+  the only public artifact is a query web interface. Recall per CVE cannot be computed on the same servers.
