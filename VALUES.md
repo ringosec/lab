@@ -16,6 +16,13 @@ The pains every security team has had for twenty years and still has:
 4. **Time from knowing to fixing.** Our answer: a verdict precise enough to act on without triage.
 AI agents and MCP are amplifiers of these pains, not the pain. We lead with the pain.
 
+**Fast engine, low-level language (Ofri, 2026-12-13):** the tooling world is moving engines to Go and
+Rust for speed (oxc, Biome, Ruff, uv, esbuild, Turbopack). Ringo's engine follows: the hot path
+(parse, taint, verdict) moves to Rust, starting from oxc's parser, while rules stay as data. Speed is
+not a feature here; it is the cost model. A verdict that runs 10-50x faster is what keeps cost per
+verdict falling and prices 30-40% below incumbents. The same shift is a target: more of the code
+agents run is Go and Rust CLIs, so those get source adapters after JS/TS and Python.
+
 **Not built on a protocol (Ofri, 2026-12-13):** Ringo does not bet on MCP or any other trend. Agents
 may move from MCP to plain API and CLI calls; the risk stays the same: input an agent controls
 reaching a dangerous action (file write, shell, network, secret) in code the agent runs for you.
