@@ -43,3 +43,5 @@ vulnerabilities in your dependencies a median of N days before the advisory, and
 M hours." N and M are filled from data, never estimated.
 First proof: backtest the quiet-fix flag on past GHSA fixes (would we have flagged the fix release
 before the advisory?).
+
+**Current definition:** see product.md (Ofri, 2026-12-13): this is what Ringo is.
