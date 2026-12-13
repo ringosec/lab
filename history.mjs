@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import * as espree from 'espree';
 
-const MAX_TGZ = 20 * 2 ** 20, MAX_FILE = 2 * 2 ** 20, MAX_SRC = 10_000, PAR = 8;
+const MAX_TGZ = 20 * 2 ** 20, MAX_FILE = 5 * 2 ** 20, MAX_SRC = 10_000, PAR = 8;
 const NPM_SEARCH_CAP = 5000; // measured 2026-12-13: npm search wraps to page 1 past from=5000
 const REG = 'https://registry.modelcontextprotocol.io/v0/servers';
 
@@ -91,15 +91,21 @@ function toolsIn(code, file) {
   const add = (name, description, sNode) => out.push({ name, description, ...schema(sNode), file });
   const walk = (n) => {
     if (!n || typeof n.type !== 'string') return;
-    if (n.type === 'CallExpression' && n.callee.type === 'MemberExpression' && !n.callee.computed) {
-      const m = n.callee.property.name, a = n.arguments, name = str(a[0]);
-      if (m === 'tool' && name !== null && a.length >= 2) {
+    const c = n.type === 'CallExpression' ? n.callee : null;
+    const m = c?.type === 'Identifier' ? c.name : c?.type === 'MemberExpression' && !c.computed ? c.property.name : null;
+    if (m) {
+      const a = n.arguments, name = str(a[0]);
+      if (/^(tool|registerTool|defineTool|createTool)$/.test(m) && name !== null && a[1]?.type === 'ObjectExpression') {
+        // registerTool(name, {description, inputSchema}) and framework tool(name, {description, input})
+        add(name, str(prop(a[1], 'description')), prop(a[1], 'inputSchema', 'input', 'parameters', 'schema'));
+      } else if (m === 'addTool' && a[0]?.type === 'ObjectExpression' && str(prop(a[0], 'name')) !== null) {
+        // FastMCP addTool({name, description, parameters})
+        add(str(prop(a[0], 'name')), str(prop(a[0], 'description')), prop(a[0], 'parameters', 'inputSchema'));
+      } else if (m === 'tool' && c.type === 'MemberExpression' && name !== null && a.length >= 2) {
         // McpServer.tool(name, [description], [paramsSchema], [annotations], cb)
         const rest = a.slice(1).filter((x) => !isFn(x));
         const desc = str(rest[0]);
         add(name, desc, rest[desc !== null ? 1 : 0]);
-      } else if (m === 'registerTool' && name !== null && a[1]?.type === 'ObjectExpression') {
-        add(name, str(prop(a[1], 'description')), prop(a[1], 'inputSchema'));
       }
     } else if (n.type === 'ObjectExpression') {
       const name = str(prop(n, 'name')), s = prop(n, 'inputSchema', 'input_schema');
@@ -133,14 +139,16 @@ export function extract(files) {
 }
 
 // ---------- listing ----------
-const getJson = async (url, tries = 3) => {
+const getJson = async (url, tries = 4) => {
   for (let i = 0; ; i++) {
+    let wait = 2000 * 2 ** i;
     try {
       const r = await fetch(url);
       if (r.status === 404) return null;
+      if (r.status === 429) wait = Math.max(wait, 1000 * Number(r.headers.get('retry-after') || 0));
       if (!r.ok) throw new Error(`${r.status} ${url}`);
       return await r.json();
-    } catch (e) { if (i + 1 >= tries) throw e; await new Promise((s) => setTimeout(s, 1000 * (i + 1))); }
+    } catch (e) { if (i + 1 >= tries) throw e; await new Promise((s) => setTimeout(s, Math.min(wait, 60_000))); }
   }
 };
 
@@ -164,7 +172,10 @@ async function listNpm() {
   const out = new Map();
   let first;
   for (let from = 0; from < NPM_SEARCH_CAP; from += 250) {
-    const j = await getJson(`https://registry.npmjs.org/-/v1/search?text=keywords:mcp&size=250&from=${from}`);
+    let j;
+    // npm search rate-limits (429): keep what was listed; the registry is the primary source
+    try { j = await getJson(`https://registry.npmjs.org/-/v1/search?text=keywords:mcp&size=250&from=${from}`); }
+    catch (e) { console.error(`npm search stopped at from=${from}: ${e.message}`); break; }
     if (!j?.objects?.length || j.objects[0].package.name === first) break;
     first ??= j.objects[0].package.name;
     for (const { package: p } of j.objects) out.set(`${p.name}@${p.version}`, { pkg: p.name, version: p.version, publishedAt: p.date ?? '' });
