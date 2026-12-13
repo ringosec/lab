@@ -4,6 +4,8 @@
 // Usage: node history.mjs [--date YYYY-MM-DD] [--limit N] [--dir data/history]
 //        node history.mjs --parse <file.tgz>      (print the tools found in one tarball)
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
+import { gzipSync as gz } from 'node:zlib';
+import { DAY, load as loadDay } from './drift.mjs';
 import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -215,16 +217,17 @@ async function main() {
   const date = arg('--date', new Date().toISOString().slice(0, 10));
   const limit = Number(arg('--limit', 3000));
   mkdirSync(dir, { recursive: true });
-  const todayFile = join(dir, `${date}.json`);
-  const days = readdirSync(dir).filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f)).sort();
+  // day files are gzipped (one tool-heavy day can pass GitHub's 100 MB file limit); .json still reads
+  const todayFile = join(dir, `${date}.json.gz`);
+  const days = readdirSync(dir).filter((f) => DAY.test(f)).sort();
   // ponytail: reads every day file to know what is recorded; add a seen-index when this gets slow
   const seen = new Set();
-  for (const f of days) for (const k of Object.keys(JSON.parse(readFileSync(join(dir, f), 'utf8')).versions)) seen.add(k);
-  const today = existsSync(todayFile) ? JSON.parse(readFileSync(todayFile, 'utf8')) : { versions: {} };
-  const prev = days.filter((f) => f < `${date}.json`).at(-1);
+  for (const f of days) for (const k of Object.keys(loadDay(join(dir, f)).versions)) seen.add(k);
+  const today = existsSync(todayFile) ? loadDay(todayFile) : { versions: {} };
+  const prev = days.filter((f) => f.slice(0, 10) < date).at(-1);
   // While a backlog remains, walk the whole registry; after that only what changed since the last
   // run, overlapping one day so nothing published near midnight is missed (seen dedupes).
-  const backlog = prev ? JSON.parse(readFileSync(join(dir, prev), 'utf8')).budgetLeft : 1;
+  const backlog = prev ? loadDay(join(dir, prev)).budgetLeft : 1;
   const since = backlog > 0 ? '' : new Date(Date.parse(prev.slice(0, 10)) - 864e5).toISOString();
 
   const [reg, npm] = await Promise.all([listRegistry(since), listNpm()]);
@@ -241,7 +244,7 @@ async function main() {
     }));
   }
   const out = sortKeys({ date, listed: { registry: reg.size, npm: npm.size }, budgetLeft: todo.length - take.length + failed, versions: today.versions });
-  writeFileSync(todayFile, JSON.stringify(out, null, 1) + '\n');
+  writeFileSync(todayFile, gz(JSON.stringify(out) + '\n', { level: 9 }));
   const counts = {};
   for (const v of Object.values(today.versions)) counts[v.extract] = (counts[v.extract] ?? 0) + 1;
   console.log({ date, listedRegistry: reg.size, listedNpm: npm.size, new: take.length - failed, failed, left: out.budgetLeft, ...counts });

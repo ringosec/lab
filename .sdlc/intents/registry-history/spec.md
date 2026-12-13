@@ -35,7 +35,9 @@ Intent: [`intent.md`](./intent.md). **Status:** accepted by Ofri 2026-12-13.
 - Budget: at most 3,000 tarballs a run (8 in parallel), newest publishes first, so the 100,785-version
   backfill finishes in about five weeks while each day's new versions always fit.
 
-### Snapshot file `data/history/YYYY-MM-DD.json`
+### Snapshot file `data/history/YYYY-MM-DD.json.gz`
+
+Gzipped, minified JSON: the first live day was 70 MB raw (68k tools from 3,000 versions), 13.8 MB gzipped; GitHub refuses files over 100 MB. `drift.mjs` reads `.json` and `.json.gz`.
 ```json
 { "date": "2026-12-14", "listed": { "registry": 0, "npm": 0 }, "budgetLeft": 0,
   "versions": { "<pkg>@<version>": {

@@ -1,9 +1,11 @@
 // Diff tool definitions between two history snapshots.
 // Usage: node drift.mjs older.json newer.json   |   node drift.mjs --history data/history newer.json
 import { readFileSync, readdirSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 
-const load = (f) => JSON.parse(readFileSync(f, 'utf8'));
+export const DAY = /^\d{4}-\d\d-\d\d\.json(\.gz)?$/;
+export const load = (f) => JSON.parse((f.endsWith('.gz') ? gunzipSync(readFileSync(f)) : readFileSync(f)).toString('utf8'));
 const cmpVer = (a, b) => {
   const pa = a.split(/[.+-]/), pb = b.split(/[.+-]/);
   for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
@@ -51,7 +53,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (args[0] === '--history') {
       newerFile = args[2];
       const name = newerFile.split('/').pop();
-      older = readdirSync(args[1]).filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f) && f < name)
+      older = readdirSync(args[1]).filter((f) => DAY.test(f) && f.slice(0, 10) < name.slice(0, 10))
         .map((f) => load(join(args[1], f)));
     } else {
       older = [load(args[0])];
