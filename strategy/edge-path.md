@@ -66,3 +66,12 @@ funded incumbents and slows the loop.
   release is the same loop pointed the other way: recall is measured, not assumed.
 - **Speed of the loop is the asset.** Intent to measured fix took one day. That cycle time, not any
   single rule, is what a platform buying us would be buying (tracked on the scoreboard).
+
+## The compounding edge: cost per verdict (Ofri, 2026-12-13)
+
+If our cost per verdict keeps falling faster than incumbents can cut theirs, a lower price becomes
+an advantage they cannot answer: they would have to rebuild how they operate, not just reprice.
+It holds only while three things are true, each on the scoreboard:
+1. **Cost per verdict falls every quarter** (open contributors, agent-written rules, static infra).
+2. **Precision does not fall with it**: a cheap verdict nobody trusts is worth nothing in security.
+3. **Volume grows**: a low price needs many buyers; a flat buyer count with low prices is a slow death.
