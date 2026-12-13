@@ -75,3 +75,16 @@ It holds only while three things are true, each on the scoreboard:
 1. **Cost per verdict falls every quarter** (open contributors, agent-written rules, static infra).
 2. **Precision does not fall with it**: a cheap verdict nobody trusts is worth nothing in security.
 3. **Volume grows**: a low price needs many buyers; a flat buyer count with low prices is a slow death.
+
+## What makes someone bet on us (Ofri, 2026-12-13)
+
+The only outside money is a founder sale of a share (VALUES), so someone has to choose to bet on
+Ringo. We never pitch; the bet comes from what they can already see in public:
+- **Value:** organizations using it (installs, CI runs, paying buyers on the scoreboard).
+- **An approach worth betting on:** published precision, falling cost per verdict, and the
+  registry history no one else holds, all reproducible from the open repo.
+- **Pace:** the commit and release record shows velocity without a deck.
+
+Likely bettors are the companies already buying agent security (Snyk, Socket, Cisco, F5, Palo Alto,
+SentinelOne) or people who use the product. Both judge us by the same public numbers, so the work
+that wins customers is the same work that attracts the bet; nothing extra is built for it.
