@@ -9,6 +9,8 @@ Re-check each quarter alongside the landscape scan.
 | Vercel | Zero-config first run, a CLI that just works, docs written for the next action | `npx ringosec check` gives a verdict before any signup |
 | Clerk | Drop-in components, copy-paste docs, a free tier that covers real use | Copy-paste setup for every surface; a free tier generous enough to spread |
 | WorkOS | Enterprise needs (SSO, SCIM, audit logs) sold as plain APIs with published prices | Evidence packs and audit exports as self-serve APIs with a price on the page |
+| Stripe | API design and docs as the product: versioned API, test mode, errors that say the fix | A stable, versioned verdict schema; a free test mode; every error names its fix |
+| Shopify | A platform others build on: app store, partners earn on it, merchants self-serve | Rules and adapters as a marketplace contributors build and get credit for |
 
 ## Auditing and vulnerability types
 | Product | What they do best | What Ringo takes |
