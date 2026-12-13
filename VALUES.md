@@ -130,6 +130,12 @@ or agents use us three years from now. Revenue never depends on someone visiting
 paid thing must still earn when its only caller is an agent. Lessons behind it:
 strategy/open-core-lessons.md.
 
+**Trustworthy sources only (Ofri, 2026-12-13).** Ringo is inspired by, and acts on, trustworthy
+information only: primary sources (CVE/NVD, OSV, GitHub advisories, vendor and maintainer statements,
+peer-reviewed or reproducible research, our own measured data). Every claim we publish links its
+source; a claim we cannot source is not published. Rumor, unsourced posts and vendor marketing can
+start a question, never settle one.
+
 11. **We bet on proven problems.** We build only for problems that have survived every turn of the
    software industry (untrusted input, code you did not write, noise, slow fixes). A new problem
    tied to one technology can vanish when the industry turns, taking the product with it. Test for
