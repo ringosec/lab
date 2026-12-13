@@ -52,3 +52,17 @@ funded incumbents and slows the loop.
 | 1 | npm weekly downloads; Action installs | flat for 8 weeks after the Action ships |
 | 2 | verdict requests/week; strict precision per release | precision < 0.7 on a fresh seed |
 | 3 | platform integrations; MRR | no platform pilots 6 months after the feed is public |
+
+## Evidence from the first precision loop (2026-12-13)
+
+- **Precision moves when we work on it, and we can show it.** One build dropped 9 of 11 known false
+  alarms on seed 7 and kept all 14 real findings. A competitor quoting "5% false positives" cannot
+  show a before/after on named packages; we can, per release.
+- **Verdicts are a two-way check.** The deterministic rule caught a wrong human verdict
+  (open-finding-s8 `tools.js:2654`: the regex guard sat in the other branch). A finding with its line
+  is something a buyer can re-check; an opaque score is something they must trust.
+- **An independent reviewer catches our own over-suppression.** The fresh-context review of this
+  build found 8 shapes where a fix for a false alarm could hide a real bug. Fixing those before
+  release is the same loop pointed the other way: recall is measured, not assumed.
+- **Speed of the loop is the asset.** Intent to measured fix took one day. That cycle time, not any
+  single rule, is what a platform buying us would be buying (tracked on the scoreboard).
