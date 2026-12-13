@@ -1,7 +1,18 @@
 # How we frame Ringo (draft, 2026-12-13)
 
-**One line:** Ringo closes vulnerabilities in the code you did not write, before the world hears
-about them.
+**One line (aim, not yet a public claim):** Ringo closes vulnerabilities in the code you did not
+write, before the world hears about them.
+
+**Messaging rule:** every public sentence is one we can prove today, with the number linked.
+The line above becomes public only when the numbers below back it.
+
+| Stage | What we may say | Backed by |
+|---|---|---|
+| Today | "On npm, the fix for a vulnerability ships a median 22 days before its advisory. Ringo is built to close that gap." | data/bench/advisory-lag.json (100 advisories, 2026-09/12) |
+| After the backtest | "Ringo would have flagged X% of these fixes, a median N days before the advisory, with Y% of flags correct." | data/bench/quiet-fix-backtest.json |
+| After live running | "Ringo flagged X% of fixes a median N days early; customers merged them in a median M hours." | live data, dated |
+
+Words we do not use until measured: "before anyone", "every", "guaranteed", "zero false alarms".
 
 **For:** teams and their coding agents who ship on open-source code, below the size where
 Wiz and Snyk send a salesperson.
