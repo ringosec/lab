@@ -31,3 +31,17 @@ The disclosure deadline (for example 90 days) is still Ofri's call (QUEUE.md).
 - **Our possible angle:** the score is per org, not per CVE (EPSS plus whether *their* code reaches
   it), its accuracy is published, and the "quiet fix" score points at the gap before an advisory
   exists. Unmeasured.
+
+## End to end: where Wiz and Snyk stop, and where Ringo could go further (possibility)
+| Step | Wiz / Snyk | Ringo (possible) |
+|---|---|---|
+| Before it enters | Snyk scans on request | Verdict before install, readable by agents |
+| Find | Known CVEs, scans on a schedule | Every release as it lands; quiet fixes; own research |
+| Decide | Severity per CVE, plus reachability (paid) | Per-org score with published accuracy |
+| Fix | Fix PRs, often one per package | Few grouped PRs, safe to merge; a failing fix splits out |
+| Confirm | Rescan later | Check right after merge that the issue is closed |
+| Prove | Dashboards and reports | Evidence pack for auditors, generated from the history |
+| Pay | Per seat or workload, paid whether fixed or not | Possibly priced on outcome: issues closed, time to fix |
+
+The core difference: they are paid for findings and seats; Ringo could be paid for issues closed.
+We do not compete on breadth (cloud runtime, containers, IaC): one slice, end to end.
