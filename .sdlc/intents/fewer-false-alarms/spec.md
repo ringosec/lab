@@ -1,6 +1,6 @@
 # Design: fewer false alarms in tool-argument verdicts
 
-Intent: [`intent.md`](./intent.md). **Status:** built, Check passing (2026-12-13); ships on merge.
+Intent: [`intent.md`](./intent.md). **Status:** shipped (2026-12-13, ofri-peretz/eslint#2075).
 
 ## Requirements
 - R1 (SSRF, fixed host): `no-ssrf-in-tool` reports only when a tool argument can change the
@@ -77,4 +77,4 @@ Seed 7 against the new baseline: 14/14 tp kept, 9 fp dropped. `data/findings.jso
 seed-7 scan with this build. The remaining false positives on seed 11 are three fixed-host SSRF
 helpers reached through a `path.startsWith("http")` branch (the census shape) and three transport
 findings behind route-level auth or an Origin check in another file. Those are the next intent's
-targets. Ships when the eslint PR on `sdlc/fewer-false-alarms` merges.
+targets. Shipped in ofri-peretz/eslint#2075.
