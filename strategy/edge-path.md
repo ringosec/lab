@@ -197,3 +197,16 @@ without breaking a sales-led model priced per seat. That is the bet.
 The first number to prove: **how long the window before an advisory really is.** If new malicious or
 vulnerable versions usually get a public advisory within hours, that row is weak. If it takes days,
 it is our opening. Measured next (data/bench/advisory-lag.json).
+
+**Measured advisory lag (2026-12-13, data/bench/advisory-lag.json).** Advisories published in the
+last 90 days, npm publish times from the registry, no package installed or downloaded. Malicious
+packages (OSV MAL-*, 136 measured of 150 sampled, 14 skipped because the registry no longer serves
+them): median 71 h from publish to advisory, p25 4 h, p75 973 h (about 40 days), p90 5,823 h, and
+40% were listed within 24 h. Vulnerabilities (GHSA, 100 sampled): median 535 h (22 days) from the
+fixed release to the advisory, p25 291 h, p75 1,330 h, p90 2,367 h, none within 24 h. Only 14 of 100
+had a first affected version recent enough to time (median 1,461 h), so that figure is thin. What it
+means for the row: the window is real but bimodal. Malicious-package reporting is fast for the 40%
+caught within a day, and the long tail is mostly old packages reported late, so our edge there is
+the median day or three and the tail, not "before anyone knows". For vulnerabilities the weeks-long
+gap after a fix is where the row is strongest. This measures public advisories only, not how long a
+bad version sat unreported or unexploited.

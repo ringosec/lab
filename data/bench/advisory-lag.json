@@ -1,0 +1,3622 @@
+{
+ "measured_on": "2026-12-13",
+ "window": "advisories published 2026-09-14..2026-12-13 (90 days)",
+ "method": [
+  "Only public metadata: OSV npm all.zip (one 214 MB zip of JSON advisories, read in place) and registry.npmjs.org package documents (JSON). No package was installed, no tarball downloaded, no code executed.",
+  "MAL: OSV MAL-* npm entries with published in the last 90 days and an explicit affected.versions list (entries listing no versions are excluded from the pool: the earliest affected version is not knowable). 150 sampled evenly over advisory publish time. lag = OSV published minus registry publish time of the earliest listed affected version. OSV carries no publish time for these, so entries whose package the registry no longer serves (404) are skipped.",
+  "GHSA: GHSA-* npm entries in the last 90 days with a SEMVER range that has a fixed event; 100 sampled evenly. fix_to_advisory = advisory published minus registry publish time of the first fixed version (negative means the advisory preceded the fixed release). first_affected = earliest-published version inside [introduced, fixed) (prereleases excluded unless introduced is one); counted only if published within 180 days before the advisory, else skipped as ancient.",
+  "Quantiles use linear interpolation. Samples are picked at index i*N/n over entries sorted by advisory time, no randomness."
+ ],
+ "sources": [
+  {
+   "name": "OSV npm bulk dump",
+   "url": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip"
+  },
+  {
+   "name": "npm registry package documents (time field)",
+   "url": "https://registry.npmjs.org/<package>"
+  }
+ ],
+ "summary": {
+  "MAL_publish_to_advisory_hours": {
+   "n": 136,
+   "min": -12.5,
+   "p25": 4.0,
+   "median": 70.6,
+   "p75": 972.9,
+   "p90": 5823.4,
+   "max": 80980.4,
+   "share_within_24h": 0.404,
+   "share_negative": 0.007
+  },
+  "GHSA_fixed_version_publish_to_advisory_hours": {
+   "n": 100,
+   "min": 24.8,
+   "p25": 290.6,
+   "median": 535.4,
+   "p75": 1329.7,
+   "p90": 2367.1,
+   "max": 3853.0,
+   "share_within_24h": 0.0,
+   "share_negative": 0.0
+  },
+  "GHSA_first_recent_affected_publish_to_advisory_hours": {
+   "n": 14,
+   "min": 501.6,
+   "p25": 860.8,
+   "median": 1460.9,
+   "p75": 2849.8,
+   "p90": 3273.4,
+   "max": 3358.7,
+   "share_within_24h": 0.0,
+   "share_negative": 0.0
+  },
+  "skips": {
+   "MAL": {
+    "registry_http404": 14
+   },
+   "GHSA_fixed_lag": {},
+   "GHSA_first_affected_lag": {
+    "ancient_affected_range (>180d before advisory)": 86
+   }
+  },
+  "pools": {
+   "MAL_recent_total": 4457,
+   "MAL_with_explicit_versions": 2109,
+   "MAL_sampled": 150,
+   "GHSA_recent_total": 920,
+   "GHSA_npm_with_fixed": 867,
+   "GHSA_sampled": 100
+  }
+ },
+ "rows": {
+  "mal": [
+   {
+    "id": "MAL-2026-16154",
+    "package": "pino-ulid",
+    "advisory_published": "2026-09-14T00:00:00Z",
+    "versions": [
+     "2.12.3",
+     "3.0.1",
+     "2.12.2"
+    ],
+    "first_version": "2.12.2",
+    "version_published": "2026-09-12T14:18:32.475Z",
+    "lag_hours": 33.69
+   },
+   {
+    "id": "MAL-2026-16149",
+    "package": "os-info-meeb322k",
+    "advisory_published": "2026-09-14T16:44:27Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-09-14T10:08:48.435Z",
+    "lag_hours": 6.59
+   },
+   {
+    "id": "MAL-2026-16183",
+    "package": "strapi-plugin-resh-meeb322k",
+    "advisory_published": "2026-09-15T15:53:09Z",
+    "versions": [
+     "3.6.8"
+    ],
+    "first_version": "3.6.8",
+    "version_published": "2026-09-15T07:33:50.825Z",
+    "lag_hours": 8.32
+   },
+   {
+    "id": "MAL-2026-16192",
+    "package": "strapi-plugin-weccresh-meeb",
+    "advisory_published": "2026-09-15T15:55:27Z",
+    "versions": [
+     "3.6.8"
+    ],
+    "first_version": "3.6.8",
+    "version_published": "2026-09-15T09:11:33.282Z",
+    "lag_hours": 6.73
+   },
+   {
+    "id": "MAL-2026-16209",
+    "package": "strapi-plugin-ccsuc-meeb",
+    "advisory_published": "2026-09-16T06:29:16Z",
+    "versions": [
+     "3.6.8"
+    ],
+    "first_version": "3.6.8",
+    "version_published": "2026-09-16T04:15:16.567Z",
+    "lag_hours": 2.23
+   },
+   {
+    "id": "MAL-2026-16231",
+    "package": "strapi-plugin-honey-meeb",
+    "advisory_published": "2026-09-16T13:58:12Z",
+    "versions": [
+     "3.6.8"
+    ],
+    "first_version": "3.6.8",
+    "version_published": "2026-09-16T08:15:22.830Z",
+    "lag_hours": 5.71
+   },
+   {
+    "id": "MAL-2026-16246",
+    "package": "kartyk-github-token-pkg",
+    "advisory_published": "2026-09-16T23:31:17Z",
+    "versions": [
+     "1.0.4",
+     "1.0.3"
+    ],
+    "first_version": "1.0.3",
+    "version_published": "2026-09-16T22:58:59.784Z",
+    "lag_hours": 0.54
+   },
+   {
+    "id": "MAL-2026-16271",
+    "package": "test89078-auth",
+    "advisory_published": "2026-09-17T23:12:41Z",
+    "versions": [
+     "99.99.99"
+    ],
+    "first_version": "99.99.99",
+    "version_published": "2026-09-17T15:06:10.371Z",
+    "lag_hours": 8.11
+   },
+   {
+    "id": "MAL-2026-16288",
+    "package": "test89-auth",
+    "advisory_published": "2026-09-18T16:01:50Z",
+    "versions": [
+     "1.0.1"
+    ],
+    "first_version": "1.0.1",
+    "version_published": "2026-09-18T14:42:27.397Z",
+    "lag_hours": 1.32
+   },
+   {
+    "id": "MAL-2026-16306",
+    "package": "@nimbusedge2/xa",
+    "advisory_published": "2026-09-21T02:59:02Z",
+    "versions": [
+     "1.1.0"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-16311",
+    "package": "test12vv36",
+    "advisory_published": "2026-09-21T03:23:35Z",
+    "versions": [
+     "99.99.99"
+    ],
+    "first_version": "99.99.99",
+    "version_published": "2026-09-18T20:39:39.829Z",
+    "lag_hours": 54.73
+   },
+   {
+    "id": "MAL-2026-16344",
+    "package": "sorrawit-dev-helper",
+    "advisory_published": "2026-09-21T03:30:28Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-09-18T04:42:04.814Z",
+    "lag_hours": 70.81
+   },
+   {
+    "id": "MAL-2026-16338",
+    "package": "pf23727",
+    "advisory_published": "2026-09-21T03:33:14Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-09-17T14:07:12.964Z",
+    "lag_hours": 85.43
+   },
+   {
+    "id": "MAL-2026-16357",
+    "package": "@asdfaskdjfksadhfkasf/nadaver2",
+    "advisory_published": "2026-09-21T19:06:07Z",
+    "versions": [
+     "102.0.0"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-16381",
+    "package": "cisco-github-simple",
+    "advisory_published": "2026-09-22T13:56:19Z",
+    "versions": [
+     "1.0.1"
+    ],
+    "first_version": "1.0.1",
+    "version_published": "2026-09-22T12:15:12.634Z",
+    "lag_hours": 1.69
+   },
+   {
+    "id": "MAL-2026-16494",
+    "package": "@client-web-next/ab-tests",
+    "advisory_published": "2026-09-22T17:02:19Z",
+    "versions": [
+     "0.0.1"
+    ],
+    "first_version": "0.0.1",
+    "version_published": "2026-03-27T16:17:52.056Z",
+    "lag_hours": 4296.74
+   },
+   {
+    "id": "MAL-2026-16508",
+    "package": "@client-web-next/tarjeta-button",
+    "advisory_published": "2026-09-22T17:02:36Z",
+    "versions": [
+     "0.0.1"
+    ],
+    "first_version": "0.0.1",
+    "version_published": "2026-03-27T16:18:31.501Z",
+    "lag_hours": 4296.73
+   },
+   {
+    "id": "MAL-2026-16523",
+    "package": "@ks-cqc/fingerprint-generator",
+    "advisory_published": "2026-09-22T17:06:18Z",
+    "versions": [
+     "1.99.99"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-16536",
+    "package": "mx-www-locales-common",
+    "advisory_published": "2026-09-22T17:33:05Z",
+    "versions": [
+     "99.0.0"
+    ],
+    "first_version": "99.0.0",
+    "version_published": "2026-08-06T18:42:29.452Z",
+    "lag_hours": 1126.84
+   },
+   {
+    "id": "MAL-2026-16391",
+    "package": "cloudndmcedu",
+    "advisory_published": "2026-09-22T18:13:10Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-09-22T03:25:27.103Z",
+    "lag_hours": 14.8
+   },
+   {
+    "id": "MAL-2026-16414",
+    "package": "@tvg-mar/storyblok-bridge",
+    "advisory_published": "2026-09-22T21:50:31Z",
+    "versions": [
+     "9.9.10"
+    ],
+    "first_version": "9.9.10",
+    "version_published": "2026-09-22T16:54:28.864Z",
+    "lag_hours": 4.93
+   },
+   {
+    "id": "MAL-2026-16443",
+    "package": "my-company-device",
+    "advisory_published": "2026-09-23T02:43:06Z",
+    "versions": [
+     "0.1.0",
+     "0.1.1"
+    ],
+    "first_version": "0.1.0",
+    "version_published": "2026-08-28T15:52:26.785Z",
+    "lag_hours": 610.84
+   },
+   {
+    "id": "MAL-2026-16455",
+    "package": "some-tool-package",
+    "advisory_published": "2026-09-23T03:07:33Z",
+    "versions": [
+     "99.0.0"
+    ],
+    "first_version": "99.0.0",
+    "version_published": "2026-07-10T15:41:49.363Z",
+    "lag_hours": 1787.43
+   },
+   {
+    "id": "MAL-2026-16480",
+    "package": "a-onesite",
+    "advisory_published": "2026-09-23T18:29:39Z",
+    "versions": [
+     "99.9.9"
+    ],
+    "first_version": "99.9.9",
+    "version_published": "2026-09-23T16:02:51.229Z",
+    "lag_hours": 2.45
+   },
+   {
+    "id": "MAL-2026-17160",
+    "package": "simple-date-formatter-new-14",
+    "advisory_published": "2026-09-24T13:17:15Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-09-24T06:19:41.928Z",
+    "lag_hours": 6.96
+   },
+   {
+    "id": "MAL-2026-17175",
+    "package": "n8n-nodes-flowstats",
+    "advisory_published": "2026-09-25T02:39:04Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-09-24T05:16:58.250Z",
+    "lag_hours": 21.37
+   },
+   {
+    "id": "MAL-2026-17211",
+    "package": "vinzzsync-wacli",
+    "advisory_published": "2026-09-28T05:55:23Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-09-10T05:26:07.723Z",
+    "lag_hours": 432.49
+   },
+   {
+    "id": "MAL-2026-17216",
+    "package": "img-to-native",
+    "advisory_published": "2026-09-28T16:07:38Z",
+    "versions": [
+     "1.0.0",
+     "1.0.1",
+     "1.0.3",
+     "1.0.2"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-09-26T02:21:26.262Z",
+    "lag_hours": 61.77
+   },
+   {
+    "id": "MAL-2026-17236",
+    "package": "mini-hardhat",
+    "advisory_published": "2026-09-28T22:06:31Z",
+    "versions": [
+     "1.1.4"
+    ],
+    "first_version": "1.1.4",
+    "version_published": "2026-09-28T17:20:08.876Z",
+    "lag_hours": 4.77
+   },
+   {
+    "id": "MAL-2026-17304",
+    "package": "dotenv-precheck",
+    "advisory_published": "2026-09-29T14:09:20Z",
+    "versions": [
+     "1.1.1",
+     "1.0.0",
+     "1.1.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-09-29T13:59:44.977Z",
+    "lag_hours": 0.16
+   },
+   {
+    "id": "MAL-2026-17274",
+    "package": "@hrmony/pladddform-config",
+    "advisory_published": "2026-09-29T16:31:46Z",
+    "versions": [
+     "40.14.3"
+    ],
+    "first_version": "40.14.3",
+    "version_published": "2026-09-29T16:16:34.404Z",
+    "lag_hours": 0.25
+   },
+   {
+    "id": "MAL-2026-17249",
+    "package": "@hrmony/account-management",
+    "advisory_published": "2026-09-29T16:34:06Z",
+    "versions": [
+     "1.99.0"
+    ],
+    "first_version": "1.99.0",
+    "version_published": "2026-09-29T16:09:16.615Z",
+    "lag_hours": 0.41
+   },
+   {
+    "id": "MAL-2026-17289",
+    "package": "@rutxploit-sec/subsplash-google-tag-manager",
+    "advisory_published": "2026-09-29T22:11:49Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-17307",
+    "package": "fabric-mod-utils",
+    "advisory_published": "2026-09-30T01:26:57Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-09-28T20:18:39.185Z",
+    "lag_hours": 29.14
+   },
+   {
+    "id": "MAL-2026-17330",
+    "package": "imgbundle",
+    "advisory_published": "2026-09-30T04:50:10Z",
+    "versions": [
+     "1.0.0",
+     "1.0.1",
+     "1.0.2"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-09-30T03:29:46.219Z",
+    "lag_hours": 1.34
+   },
+   {
+    "id": "MAL-2026-17431",
+    "package": "apl-rive-renderer",
+    "advisory_published": "2026-09-30T07:11:22Z",
+    "versions": [
+     "100.0.0"
+    ],
+    "first_version": "100.0.0",
+    "version_published": "2026-09-30T07:04:50.366Z",
+    "lag_hours": 0.11
+   },
+   {
+    "id": "MAL-2026-17407",
+    "package": "syncxbails",
+    "advisory_published": "2026-09-30T09:57:36Z",
+    "versions": [
+     "1.0.1",
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-09-12T17:17:23.752Z",
+    "lag_hours": 424.67
+   },
+   {
+    "id": "MAL-2026-17490",
+    "package": "express-fork",
+    "advisory_published": "2026-10-03T05:14:11Z",
+    "versions": [
+     "5.2.2"
+    ],
+    "first_version": "5.2.2",
+    "version_published": "2026-10-03T05:13:51.907Z",
+    "lag_hours": 0.01
+   },
+   {
+    "id": "MAL-2026-17478",
+    "package": "css-field-sizing-polyfill",
+    "advisory_published": "2026-10-04T23:14:01Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-10-03T00:56:52.455Z",
+    "lag_hours": 46.29
+   },
+   {
+    "id": "MAL-2026-17496",
+    "package": "@angulra/core",
+    "advisory_published": "2026-10-04T23:18:17Z",
+    "versions": [
+     "1.0.67"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-17523",
+    "package": "studiocode_tools",
+    "advisory_published": "2026-10-04T23:25:54Z",
+    "versions": [
+     "1.0.1"
+    ],
+    "first_version": "1.0.1",
+    "version_published": "2026-10-01T13:35:38.543Z",
+    "lag_hours": 81.84
+   },
+   {
+    "id": "MAL-2026-17506",
+    "package": "hardhat-ftp",
+    "advisory_published": "2026-10-04T23:28:14Z",
+    "versions": [
+     "2.0.1"
+    ],
+    "first_version": "2.0.1",
+    "version_published": "2026-10-02T19:48:41.318Z",
+    "lag_hours": 51.66
+   },
+   {
+    "id": "MAL-2026-17541",
+    "package": "@anuglar/core",
+    "advisory_published": "2026-10-05T03:32:22Z",
+    "versions": [
+     "22.2.1"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-17550",
+    "package": "css-dwsawd-polyfill",
+    "advisory_published": "2026-10-05T03:35:36Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-10-04T15:09:58.842Z",
+    "lag_hours": 12.43
+   },
+   {
+    "id": "MAL-2026-17566",
+    "package": "unified-platform",
+    "advisory_published": "2026-10-05T03:38:21Z",
+    "versions": [
+     "99.9.1"
+    ],
+    "first_version": "99.9.1",
+    "version_published": "2026-10-02T18:11:21.916Z",
+    "lag_hours": 57.45
+   },
+   {
+    "id": "MAL-2026-17576",
+    "package": "css-nrmgzn-polyfill",
+    "advisory_published": "2026-10-05T16:15:10Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-10-05T09:58:28.239Z",
+    "lag_hours": 6.28
+   },
+   {
+    "id": "MAL-2026-17640",
+    "package": "browser-metrics-plugin.contrib",
+    "advisory_published": "2026-10-07T00:01:40Z",
+    "versions": [
+     "0.0.1",
+     "1.0.0",
+     "1.1.0",
+     "99.0.1",
+     "1.0.1"
+    ],
+    "first_version": "0.0.1",
+    "version_published": "2026-10-07T00:01:35.949Z",
+    "lag_hours": 0.0
+   },
+   {
+    "id": "MAL-2026-17649",
+    "package": "internallib_v788",
+    "advisory_published": "2026-10-08T01:50:59Z",
+    "versions": [
+     "1.0.1"
+    ],
+    "first_version": "1.0.1",
+    "version_published": "2026-10-08T00:51:07.819Z",
+    "lag_hours": 1.0
+   },
+   {
+    "id": "MAL-2026-17662",
+    "package": "hardhat-promised",
+    "advisory_published": "2026-10-08T03:44:05Z",
+    "versions": [
+     "2.21.0"
+    ],
+    "first_version": "2.21.0",
+    "version_published": "2026-10-06T13:59:50.186Z",
+    "lag_hours": 37.74
+   },
+   {
+    "id": "MAL-2026-17371",
+    "package": "@nyzzpediaa/baileys-new",
+    "advisory_published": "2026-10-08T13:15:35Z",
+    "versions": [
+     "1.0.12",
+     "1.0.11",
+     "1.0.10",
+     "1.0.9",
+     "1.0.8"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-09-05T06:20:30.593Z",
+    "lag_hours": 798.92
+   },
+   {
+    "id": "MAL-2026-17689",
+    "package": "@galicia-toolkit/error-master",
+    "advisory_published": "2026-10-08T15:20:36Z",
+    "versions": [
+     "999.0.3"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-17717",
+    "package": "@brick-v2/icons",
+    "advisory_published": "2026-10-09T00:00:00Z",
+    "versions": [
+     "999.0.1",
+     "999.0.3",
+     "999.0.2"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-17711",
+    "package": "wix-reg-poc-bypass",
+    "advisory_published": "2026-10-09T00:02:40Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-10-01T20:15:36.663Z",
+    "lag_hours": 171.78
+   },
+   {
+    "id": "MAL-2026-17864",
+    "package": "passwordcracker",
+    "advisory_published": "2026-10-10T00:14:23Z",
+    "versions": [
+     "1.1.1",
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-10-09T21:38:21.840Z",
+    "lag_hours": 2.6
+   },
+   {
+    "id": "MAL-2026-17771",
+    "package": "ksp-client-registry",
+    "advisory_published": "2026-10-11T13:56:54Z",
+    "versions": [
+     "100.100.100",
+     "100.100.101"
+    ],
+    "first_version": "100.100.100",
+    "version_published": "2026-10-09T18:45:11.250Z",
+    "lag_hours": 43.2
+   },
+   {
+    "id": "MAL-2026-17355",
+    "package": "@ikanngeming/ikannbail",
+    "advisory_published": "2026-10-12T15:13:38Z",
+    "versions": [
+     "1.0.7",
+     "1.0.6",
+     "1.0.5",
+     "1.0.4",
+     "1.0.3"
+    ],
+    "first_version": "1.0.2",
+    "version_published": "2026-09-05T09:14:12.025Z",
+    "lag_hours": 893.99
+   },
+   {
+    "id": "MAL-2026-17377",
+    "package": "@saazkira/baileys",
+    "advisory_published": "2026-10-12T15:49:42Z",
+    "versions": [
+     "2.1.9",
+     "2.1.8",
+     "2.1.7",
+     "2.1.6"
+    ],
+    "first_version": "2.1.6",
+    "version_published": "2026-08-08T05:03:20.534Z",
+    "lag_hours": 1570.77
+   },
+   {
+    "id": "MAL-2026-17874",
+    "package": "@user-interface-common/common-styles",
+    "advisory_published": "2026-10-13T00:00:00Z",
+    "versions": [
+     "66.1.6"
+    ],
+    "first_version": "66.1.6",
+    "version_published": "2026-10-13T12:31:09.816Z",
+    "lag_hours": -12.52
+   },
+   {
+    "id": "MAL-2026-17893",
+    "package": "buyerdashboard",
+    "advisory_published": "2026-10-15T13:28:14Z",
+    "versions": [
+     "45.3.4"
+    ],
+    "first_version": "45.3.4",
+    "version_published": "2026-10-15T13:24:17.645Z",
+    "lag_hours": 0.07
+   },
+   {
+    "id": "MAL-2026-18066",
+    "package": "animate-twcss-bridge",
+    "advisory_published": "2026-10-19T00:00:00Z",
+    "versions": [
+     "2.0.6"
+    ],
+    "first_version": "2.0.6",
+    "version_published": "2026-09-28T09:46:33.883Z",
+    "lag_hours": 494.22
+   },
+   {
+    "id": "MAL-2026-18080",
+    "package": "tailwind-animationlab",
+    "advisory_published": "2026-10-19T00:00:00Z",
+    "versions": [
+     "2.0.6",
+     "0.0.0-stage"
+    ],
+    "first_version": "2.0.6",
+    "version_published": "2026-09-28T14:12:06.181Z",
+    "lag_hours": 489.8
+   },
+   {
+    "id": "MAL-2026-17410",
+    "package": "xzbails",
+    "advisory_published": "2026-10-19T06:22:45Z",
+    "versions": [
+     "0.0.5",
+     "0.0.4",
+     "0.0.3"
+    ],
+    "first_version": "0.0.3",
+    "version_published": "2026-09-13T12:24:32.351Z",
+    "lag_hours": 857.97
+   },
+   {
+    "id": "MAL-2026-17935",
+    "package": "dsjklweuvhgsdcq",
+    "advisory_published": "2026-10-19T12:24:06Z",
+    "versions": [
+     "1.0.0",
+     "1.0.1"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-10-19T03:00:54.583Z",
+    "lag_hours": 9.39
+   },
+   {
+    "id": "MAL-2026-18061",
+    "package": "ccl-global-shopping",
+    "advisory_published": "2026-10-20T03:43:48Z",
+    "versions": [
+     "99.9.1",
+     "0.0.0-stage"
+    ],
+    "first_version": "99.9.1",
+    "version_published": "2026-10-20T03:38:51.633Z",
+    "lag_hours": 0.08
+   },
+   {
+    "id": "MAL-2026-18178",
+    "package": "event-emitter-testmetest",
+    "advisory_published": "2026-10-21T16:00:00Z",
+    "versions": [
+     "1.0.6",
+     "1.0.7",
+     "4.1.0",
+     "5.0.0"
+    ],
+    "first_version": "1.0.6",
+    "version_published": "2026-10-21T11:34:20.740Z",
+    "lag_hours": 4.43
+   },
+   {
+    "id": "MAL-2026-18186",
+    "package": "net-codec-testmetest",
+    "advisory_published": "2026-10-22T06:11:48Z",
+    "versions": [
+     "1.0.1"
+    ],
+    "first_version": "1.0.1",
+    "version_published": "2026-10-21T22:34:35.870Z",
+    "lag_hours": 7.62
+   },
+   {
+    "id": "MAL-2026-18205",
+    "package": "@tekmidian/pai",
+    "advisory_published": "2026-10-23T00:56:39Z",
+    "versions": [
+     "1.0.9",
+     "1.0.8",
+     "1.0.10"
+    ],
+    "first_version": "1.0.8",
+    "version_published": "2026-10-22T23:38:11.640Z",
+    "lag_hours": 1.31
+   },
+   {
+    "id": "MAL-2026-18282",
+    "package": "@greenlake/common-context",
+    "advisory_published": "2026-10-23T21:31:58Z",
+    "versions": [
+     "99.0.1",
+     "3.0.0",
+     "0.1.0",
+     "0.0.0-stage"
+    ],
+    "first_version": "0.1.0",
+    "version_published": "2026-10-23T21:26:15.185Z",
+    "lag_hours": 0.1
+   },
+   {
+    "id": "MAL-2026-18276",
+    "package": "@drone-js-ext/core",
+    "advisory_published": "2026-10-25T04:49:18Z",
+    "versions": [
+     "99.0.1",
+     "1.0.0",
+     "3.0.0",
+     "2.0.1",
+     "0.0.0-stage"
+    ],
+    "first_version": "0.1.0",
+    "version_published": "2026-10-25T04:48:50.339Z",
+    "lag_hours": 0.01
+   },
+   {
+    "id": "MAL-2026-18278",
+    "package": "@factoryz/apollo",
+    "advisory_published": "2026-10-25T15:05:42Z",
+    "versions": [
+     "99.9.1"
+    ],
+    "first_version": "99.9.1",
+    "version_published": "2026-10-19T02:46:16.261Z",
+    "lag_hours": 156.32
+   },
+   {
+    "id": "MAL-2026-18673",
+    "package": "@bellaxchan/sixtech",
+    "advisory_published": "2026-10-26T00:00:00Z",
+    "versions": [
+     "1.1.5"
+    ],
+    "first_version": "1.1.5",
+    "version_published": "2026-10-10T09:06:59.980Z",
+    "lag_hours": 374.88
+   },
+   {
+    "id": "MAL-2026-18687",
+    "package": "ichigokurosaki-baileys",
+    "advisory_published": "2026-10-26T00:00:00Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-10-10T01:25:56.961Z",
+    "lag_hours": 382.57
+   },
+   {
+    "id": "MAL-2026-18701",
+    "package": "wxwxtt",
+    "advisory_published": "2026-10-26T00:00:00Z",
+    "versions": [
+     "0.0.0",
+     "0.0.1",
+     "0.1.0",
+     "1.0.0",
+     "1.0.1"
+    ],
+    "first_version": "99.0.1",
+    "version_published": "2026-10-08T19:27:32.929Z",
+    "lag_hours": 412.54
+   },
+   {
+    "id": "MAL-2026-18334",
+    "package": "postcss-semantic-themes",
+    "advisory_published": "2026-10-26T16:17:58Z",
+    "versions": [
+     "1.0.0",
+     "1.0.1",
+     "0.0.0-stage"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-10-25T12:10:52.880Z",
+    "lag_hours": 28.12
+   },
+   {
+    "id": "MAL-2026-18803",
+    "package": "@aboutdisz/baileys",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "1.0.0",
+     "1.0.10",
+     "1.0.11",
+     "1.0.12",
+     "1.0.13"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-10-10T19:06:23.522Z",
+    "lag_hours": 388.89
+   },
+   {
+    "id": "MAL-2026-18817",
+    "package": "@darling-2002/baileys",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "1.2.8",
+     "2.8.9"
+    ],
+    "first_version": "1.2.8",
+    "version_published": "2026-03-24T04:01:20.271Z",
+    "lag_hours": 5203.98
+   },
+   {
+    "id": "MAL-2026-18831",
+    "package": "@fadzzzslebew/baileys",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "0.1.1"
+    ],
+    "first_version": "0.1.1",
+    "version_published": "2025-11-17T13:31:38.863Z",
+    "lag_hours": 8242.47
+   },
+   {
+    "id": "MAL-2026-18845",
+    "package": "@hanzzyy/baileys",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "8.0.0",
+     "8.0.1"
+    ],
+    "first_version": "8.0.0",
+    "version_published": "2026-03-25T13:55:42.230Z",
+    "lag_hours": 5170.07
+   },
+   {
+    "id": "MAL-2026-18859",
+    "package": "@kyuu2nd/baileys",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "2.0.0",
+     "2.0.1",
+     "2.0.10",
+     "2.0.11",
+     "2.0.12"
+    ],
+    "first_version": "2.0.0",
+    "version_published": "2026-03-24T11:29:30.542Z",
+    "lag_hours": 5196.51
+   },
+   {
+    "id": "MAL-2026-18873",
+    "package": "@poucode/baileys",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "1.0.0",
+     "2.0.4",
+     "2.0.1",
+     "2.0.0",
+     "1.0.2"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-10-11T17:59:53.257Z",
+    "lag_hours": 366.0
+   },
+   {
+    "id": "MAL-2026-18887",
+    "package": "@rizzkezik/baileys",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "1.1.1"
+    ],
+    "first_version": "1.1.1",
+    "version_published": "2026-06-29T08:26:28.300Z",
+    "lag_hours": 2871.56
+   },
+   {
+    "id": "MAL-2026-18901",
+    "package": "@skycodee/baileys-mod",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "8.0.10",
+     "8.0.8"
+    ],
+    "first_version": "8.0.8",
+    "version_published": "2026-02-28T03:29:04.766Z",
+    "lag_hours": 5780.52
+   },
+   {
+    "id": "MAL-2026-18915",
+    "package": "@xsat10/baileys",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "7.0.0",
+     "7.0.1",
+     "7.0.2",
+     "7.0.3",
+     "7.0.4"
+    ],
+    "first_version": "7.0.0",
+    "version_published": "2026-08-01T05:24:22.527Z",
+    "lag_hours": 2082.59
+   },
+   {
+    "id": "MAL-2026-18929",
+    "package": "alip-baileys",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "1.0.0",
+     "1.0.1",
+     "1.0.2",
+     "1.0.3"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-10-01T23:38:47.311Z",
+    "lag_hours": 600.35
+   },
+   {
+    "id": "MAL-2026-18944",
+    "package": "baileys-p",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "6.7.19",
+     "6.7.20",
+     "6.7.21",
+     "6.7.22",
+     "6.7.23"
+    ],
+    "first_version": "6.7.19",
+    "version_published": "2025-06-28T15:55:09.095Z",
+    "lag_hours": 11648.08
+   },
+   {
+    "id": "MAL-2026-18958",
+    "package": "ctbaileys",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "1.0.13",
+     "1.0.14",
+     "1.0.5",
+     "1.0.6",
+     "1.0.7"
+    ],
+    "first_version": "1.0.5",
+    "version_published": "2026-07-23T17:48:15.861Z",
+    "lag_hours": 2286.2
+   },
+   {
+    "id": "MAL-2026-18972",
+    "package": "felixid",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "1.1.1",
+     "1.1.2"
+    ],
+    "first_version": "1.1.1",
+    "version_published": "2026-07-19T02:42:19.769Z",
+    "lag_hours": 2397.29
+   },
+   {
+    "id": "MAL-2026-18986",
+    "package": "madara-baileys",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "1.0.0",
+     "1.0.1"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-05-16T14:24:56.706Z",
+    "lag_hours": 3921.58
+   },
+   {
+    "id": "MAL-2026-19000",
+    "package": "patron-pro",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "2.0.3",
+     "2.1.0",
+     "2.1.3",
+     "2.1.4",
+     "2.1.5"
+    ],
+    "first_version": "2.0.3",
+    "version_published": "2026-02-24T13:44:55.523Z",
+    "lag_hours": 5866.25
+   },
+   {
+    "id": "MAL-2026-19014",
+    "package": "shadowmd-baileys",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "8.6.49",
+     "8.6.50",
+     "8.6.51",
+     "8.6.52",
+     "8.6.54"
+    ],
+    "first_version": "8.6.49",
+    "version_published": "2026-05-14T14:54:56.621Z",
+    "lag_hours": 3969.08
+   },
+   {
+    "id": "MAL-2026-19028",
+    "package": "venzuu-baileys",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2025-05-16T15:53:13.680Z",
+    "lag_hours": 12680.11
+   },
+   {
+    "id": "MAL-2026-19042",
+    "package": "yukistage",
+    "advisory_published": "2026-10-27T00:00:00Z",
+    "versions": [
+     "1.1.7"
+    ],
+    "first_version": "1.1.7",
+    "version_published": "2026-07-19T06:03:32.885Z",
+    "lag_hours": 2393.94
+   },
+   {
+    "id": "MAL-2026-18339",
+    "package": "buttoncontent",
+    "advisory_published": "2026-10-27T16:17:39Z",
+    "versions": [
+     "0.0.0-stage"
+    ],
+    "first_version": "0.0.0-stage",
+    "version_published": "2026-10-27T16:16:52.596Z",
+    "lag_hours": 0.01
+   },
+   {
+    "id": "MAL-2026-18367",
+    "package": "identity-two-factor",
+    "advisory_published": "2026-10-28T06:56:31Z",
+    "versions": [
+     "999.0.0"
+    ],
+    "first_version": "999.0.0",
+    "version_published": "2026-10-28T06:56:16.133Z",
+    "lag_hours": 0.0
+   },
+   {
+    "id": "MAL-2026-18366",
+    "package": "dsh-redteam-mode",
+    "advisory_published": "2026-10-29T05:23:36Z",
+    "versions": [
+     "0.15.2"
+    ],
+    "first_version": "0.15.2",
+    "version_published": "2026-10-28T07:48:05.411Z",
+    "lag_hours": 21.59
+   },
+   {
+    "id": "MAL-2026-18448",
+    "package": "@mobile-platform/magnetic-components",
+    "advisory_published": "2026-10-29T15:19:02Z",
+    "versions": [
+     "0.0.1",
+     "0.0.2",
+     "0.0.3"
+    ],
+    "first_version": "0.0.1",
+    "version_published": "2026-10-29T15:18:54.632Z",
+    "lag_hours": 0.0
+   },
+   {
+    "id": "MAL-2026-18460",
+    "package": "dependencykfee-2",
+    "advisory_published": "2026-10-29T18:45:27Z",
+    "versions": [
+     "1.0.0",
+     "1.5.5",
+     "1.0.5",
+     "1.8.9"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-10-29T16:02:08.246Z",
+    "lag_hours": 2.72
+   },
+   {
+    "id": "MAL-2026-18425",
+    "package": "local-commander-agent",
+    "advisory_published": "2026-10-31T07:57:13Z",
+    "versions": [
+     "0.3.52"
+    ],
+    "first_version": "0.3.52",
+    "version_published": "2026-10-23T14:37:32.166Z",
+    "lag_hours": 185.33
+   },
+   {
+    "id": "MAL-2026-18459",
+    "package": "wallet-adapter-base",
+    "advisory_published": "2026-11-01T21:33:18Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-11-01T21:33:06.920Z",
+    "lag_hours": 0.0
+   },
+   {
+    "id": "MAL-2026-18501",
+    "package": "@goparrot-dashboard/franchise-menu-settings",
+    "advisory_published": "2026-11-02T03:53:39Z",
+    "versions": [
+     "0.0.1"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-18516",
+    "package": "@goparrot-dashboard-api/users",
+    "advisory_published": "2026-11-02T03:53:39Z",
+    "versions": [
+     "0.0.1"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-18619",
+    "package": "specific_sheep_violet-22",
+    "advisory_published": "2026-11-02T09:44:21Z",
+    "versions": [
+     "2.4.1"
+    ],
+    "first_version": "2.4.1",
+    "version_published": "2024-05-21T18:22:41.763Z",
+    "lag_hours": 21471.36
+   },
+   {
+    "id": "MAL-2026-18486",
+    "package": "@ifasn/md-doc-mcp",
+    "advisory_published": "2026-11-02T20:58:44Z",
+    "versions": [
+     "1.0.5",
+     "1.0.3",
+     "1.0.4"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-18521",
+    "package": "paidwithtab",
+    "advisory_published": "2026-11-03T06:27:47Z",
+    "versions": [
+     "3.0.0"
+    ],
+    "first_version": "3.0.0",
+    "version_published": "2026-11-03T05:06:33.532Z",
+    "lag_hours": 1.35
+   },
+   {
+    "id": "MAL-2026-18624",
+    "package": "screenshot-desktop",
+    "advisory_published": "2026-11-04T12:51:58Z",
+    "versions": [
+     "1.16.0"
+    ],
+    "first_version": "1.16.0",
+    "version_published": "2026-11-04T11:26:36.023Z",
+    "lag_hours": 1.42
+   },
+   {
+    "id": "MAL-2026-18648",
+    "package": "nminer",
+    "advisory_published": "2026-11-04T20:29:43Z",
+    "versions": [
+     "3.0.0"
+    ],
+    "first_version": "3.0.0",
+    "version_published": "2026-11-04T19:02:01.396Z",
+    "lag_hours": 1.46
+   },
+   {
+    "id": "MAL-2026-20811",
+    "package": "@robihostingid/baileys",
+    "advisory_published": "2026-11-06T00:00:00Z",
+    "versions": [
+     "8.0.8",
+     "8.0.9",
+     "9.0.0"
+    ],
+    "first_version": "8.0.8",
+    "version_published": "2026-03-24T04:47:13.182Z",
+    "lag_hours": 5443.21
+   },
+   {
+    "id": "MAL-2026-18802",
+    "package": "template-projection-map",
+    "advisory_published": "2026-11-07T18:10:16Z",
+    "versions": [
+     "99.1.3",
+     "22.1.1"
+    ],
+    "first_version": "22.1.1",
+    "version_published": "2026-11-07T05:40:24.137Z",
+    "lag_hours": 12.5
+   },
+   {
+    "id": "MAL-2026-19074",
+    "package": "futrou",
+    "advisory_published": "2026-11-10T07:01:46Z",
+    "versions": [
+     "2.0.40",
+     "2.0.39"
+    ],
+    "first_version": "2.0.39",
+    "version_published": "2026-11-02T12:34:11.183Z",
+    "lag_hours": 186.46
+   },
+   {
+    "id": "MAL-2026-19107",
+    "package": "yummy-bolts",
+    "advisory_published": "2026-11-11T01:41:29Z",
+    "versions": [
+     "1.4.0",
+     "1.3.1",
+     "1.3.0",
+     "1.2.0",
+     "1.1.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2017-08-15T21:19:58.931Z",
+    "lag_hours": 80980.36
+   },
+   {
+    "id": "MAL-2026-17418",
+    "package": "future-scripts",
+    "advisory_published": "2026-11-12T17:58:37Z",
+    "versions": [
+     "0.0.2",
+     "0.0.3"
+    ],
+    "first_version": "0.0.2",
+    "version_published": "2026-02-12T09:51:15.755Z",
+    "lag_hours": 6560.12
+   },
+   {
+    "id": "MAL-2026-19226",
+    "package": "quickgreet",
+    "advisory_published": "2026-11-13T03:54:05Z",
+    "versions": [
+     "0.0.2"
+    ],
+    "first_version": "0.0.2",
+    "version_published": "2026-10-21T11:48:19.298Z",
+    "lag_hours": 544.1
+   },
+   {
+    "id": "MAL-2026-19239",
+    "package": "sol-wallet-adapater",
+    "advisory_published": "2026-11-13T15:01:00Z",
+    "versions": [
+     "1.0.2",
+     "1.0.1",
+     "1.0.0",
+     "1.0.3",
+     "1.0.5"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-11-12T21:40:09.714Z",
+    "lag_hours": 17.35
+   },
+   {
+    "id": "MAL-2026-19945",
+    "package": "pmhq-dist-win-x64",
+    "advisory_published": "2026-11-16T00:12:56Z",
+    "versions": [
+     "9.0.2",
+     "9.0.6"
+    ],
+    "first_version": "9.0.2",
+    "version_published": "2026-10-08T14:38:17.578Z",
+    "lag_hours": 921.58
+   },
+   {
+    "id": "MAL-2026-20053",
+    "package": "ui-universal-auth",
+    "advisory_published": "2026-11-16T15:00:00Z",
+    "versions": [
+     "99.9.0"
+    ],
+    "first_version": "99.9.0",
+    "version_published": "2026-05-07T08:58:02.281Z",
+    "lag_hours": 4638.03
+   },
+   {
+    "id": "MAL-2026-17451",
+    "package": "wailib",
+    "advisory_published": "2026-11-16T18:50:00Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-08-23T13:05:10.302Z",
+    "lag_hours": 2045.75
+   },
+   {
+    "id": "MAL-2026-20065",
+    "package": "rel-zone",
+    "advisory_published": "2026-11-17T13:11:50Z",
+    "versions": [
+     "9.0.0"
+    ],
+    "first_version": "9.0.0",
+    "version_published": "2026-11-15T23:42:00.170Z",
+    "lag_hours": 37.5
+   },
+   {
+    "id": "MAL-2026-20178",
+    "package": "@bellaxchan/baileys",
+    "advisory_published": "2026-11-19T04:52:00Z",
+    "versions": [
+     "1.4.3"
+    ],
+    "first_version": "1.4.3",
+    "version_published": "2026-11-16T06:26:53.152Z",
+    "lag_hours": 70.42
+   },
+   {
+    "id": "MAL-2026-18442",
+    "package": "litecore-lib-ltc",
+    "advisory_published": "2026-11-19T13:36:51Z",
+    "versions": [
+     "1.0.0",
+     "1.9.3",
+     "1.9.4",
+     "1.9.5",
+     "1.9.6"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-03-01T22:23:59.127Z",
+    "lag_hours": 6303.21
+   },
+   {
+    "id": "MAL-2026-20430",
+    "package": "ugent_uws",
+    "advisory_published": "2026-11-20T00:00:00Z",
+    "versions": [
+     "10.9.9",
+     "10.9.10",
+     "10.9.11"
+    ],
+    "first_version": "10.9.9",
+    "version_published": "2026-04-19T18:01:43.866Z",
+    "lag_hours": 5141.97
+   },
+   {
+    "id": "MAL-2026-20532",
+    "package": "@prime0/glbo",
+    "advisory_published": "2026-11-20T00:00:00Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-20546",
+    "package": "@prime0/tye-fest",
+    "advisory_published": "2026-11-20T00:00:00Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-20278",
+    "package": "promise-retry-utils-testmetest",
+    "advisory_published": "2026-11-20T02:09:16Z",
+    "versions": [
+     "1.0.1"
+    ],
+    "first_version": "1.0.1",
+    "version_published": "2026-10-23T22:28:47.068Z",
+    "lag_hours": 651.67
+   },
+   {
+    "id": "MAL-2026-20296",
+    "package": "mayx-blog",
+    "advisory_published": "2026-11-20T09:49:26Z",
+    "versions": [
+     "1.0.0",
+     "0.0.0-g0938411"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-11-20T08:26:34.793Z",
+    "lag_hours": 1.38
+   },
+   {
+    "id": "MAL-2026-20321",
+    "package": "@pkgship/frps-windows-amd64",
+    "advisory_published": "2026-11-21T02:31:32Z",
+    "versions": [
+     "0.71.1"
+    ],
+    "first_version": "0.71.1",
+    "version_published": "2026-10-18T15:57:45.413Z",
+    "lag_hours": 802.56
+   },
+   {
+    "id": "MAL-2026-20334",
+    "package": "@callmewanz/bails",
+    "advisory_published": "2026-11-22T23:37:46Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-11-21T08:08:11.308Z",
+    "lag_hours": 39.49
+   },
+   {
+    "id": "MAL-2026-20376",
+    "package": "noname089",
+    "advisory_published": "2026-11-23T16:43:46Z",
+    "versions": [
+     "3.0.0"
+    ],
+    "first_version": "3.0.0",
+    "version_published": "2026-03-16T11:08:03.446Z",
+    "lag_hours": 6053.6
+   },
+   {
+    "id": "MAL-2026-20425",
+    "package": "youseethemoney",
+    "advisory_published": "2026-11-24T05:37:45Z",
+    "versions": [
+     "1.0.1"
+    ],
+    "first_version": "1.0.1",
+    "version_published": "2026-10-19T07:08:12.466Z",
+    "lag_hours": 862.49
+   },
+   {
+    "id": "MAL-2026-20568",
+    "package": "grpc-js-example",
+    "advisory_published": "2026-11-24T11:49:11Z",
+    "versions": [
+     "55.33.111"
+    ],
+    "first_version": "55.33.111",
+    "version_published": "2025-10-03T18:09:29.532Z",
+    "lag_hours": 10001.66
+   },
+   {
+    "id": "MAL-2026-20582",
+    "package": "mysql-example",
+    "advisory_published": "2026-11-24T12:06:10Z",
+    "versions": [
+     "55.33.111"
+    ],
+    "first_version": "55.33.111",
+    "version_published": "2025-10-03T18:19:08.565Z",
+    "lag_hours": 10001.78
+   },
+   {
+    "id": "MAL-2026-20596",
+    "package": "withnotification",
+    "advisory_published": "2026-11-24T12:20:56Z",
+    "versions": [
+     "55.33.111"
+    ],
+    "first_version": "55.33.111",
+    "version_published": "2025-10-03T17:56:59.054Z",
+    "lag_hours": 10002.4
+   },
+   {
+    "id": "MAL-2026-20552",
+    "package": "juyip-parser-assets",
+    "advisory_published": "2026-11-25T06:05:16Z",
+    "versions": [
+     "1.0.1",
+     "1.0.0",
+     "1.0.2"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-11-19T02:33:31.614Z",
+    "lag_hours": 147.53
+   },
+   {
+    "id": "MAL-2026-20605",
+    "package": "git-iss-creator",
+    "advisory_published": "2026-11-25T15:44:10Z",
+    "versions": [
+     "10.13.0"
+    ],
+    "first_version": "10.13.0",
+    "version_published": "2026-10-23T07:58:52.808Z",
+    "lag_hours": 799.75
+   },
+   {
+    "id": "MAL-2026-21036",
+    "package": "nakano-baileys",
+    "advisory_published": "2026-11-25T22:26:51Z",
+    "versions": [
+     "1.0.8",
+     "1.0.9",
+     "1.1.0",
+     "1.1.1",
+     "1.1.2"
+    ],
+    "first_version": "1.0.8",
+    "version_published": "2026-11-25T22:26:47.827Z",
+    "lag_hours": 0.0
+   },
+   {
+    "id": "MAL-2026-20672",
+    "package": "modelbufs",
+    "advisory_published": "2026-11-26T21:57:04Z",
+    "versions": [
+     "1.0.1"
+    ],
+    "first_version": "1.0.1",
+    "version_published": "2026-11-26T10:04:54.532Z",
+    "lag_hours": 11.87
+   },
+   {
+    "id": "MAL-2026-20818",
+    "package": "alwaysrizz",
+    "advisory_published": "2026-11-27T18:00:00Z",
+    "versions": [
+     "2.0.0"
+    ],
+    "first_version": "2.0.0",
+    "version_published": "2026-11-27T15:35:40.256Z",
+    "lag_hours": 2.41
+   },
+   {
+    "id": "MAL-2026-20946",
+    "package": "native-rabobank",
+    "advisory_published": "2026-12-01T00:00:00Z",
+    "versions": [
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2025-06-24T11:03:44.887Z",
+    "lag_hours": 12588.94
+   },
+   {
+    "id": "MAL-2026-20840",
+    "package": "supun-bailey-vip",
+    "advisory_published": "2026-12-01T13:10:29Z",
+    "versions": [
+     "1.0.5",
+     "1.0.1",
+     "1.0.3",
+     "1.0.4"
+    ],
+    "first_version": "1.0.1",
+    "version_published": "2026-11-18T23:02:35.533Z",
+    "lag_hours": 302.13
+   },
+   {
+    "id": "MAL-2026-21024",
+    "package": "coinme-transaction-history",
+    "advisory_published": "2026-12-02T13:21:57Z",
+    "versions": [
+     "99.0.0"
+    ],
+    "first_version": "99.0.0",
+    "version_published": "2026-12-02T13:21:45.741Z",
+    "lag_hours": 0.0
+   },
+   {
+    "id": "MAL-2026-21009",
+    "package": "@coinme-security/onboarding-sdk-react",
+    "advisory_published": "2026-12-02T16:12:28Z",
+    "versions": [
+     "99.0.0"
+    ],
+    "skip": "registry_http404"
+   },
+   {
+    "id": "MAL-2026-20036",
+    "package": "base64-x58",
+    "advisory_published": "2026-12-02T20:27:23Z",
+    "versions": [
+     "0.0.1",
+     "0.0.5"
+    ],
+    "first_version": "0.0.1",
+    "version_published": "2025-07-12T12:20:08.270Z",
+    "lag_hours": 12200.12
+   },
+   {
+    "id": "MAL-2026-21005",
+    "package": "@maxwell-integrations/web",
+    "advisory_published": "2026-12-03T05:16:06Z",
+    "versions": [
+     "0.1.15",
+     "0.1.100",
+     "0.1.99"
+    ],
+    "first_version": "0.1.15",
+    "version_published": "2026-12-03T05:15:59.623Z",
+    "lag_hours": 0.0
+   },
+   {
+    "id": "MAL-2026-21084",
+    "package": "provenix-suspect",
+    "advisory_published": "2026-12-03T20:37:44Z",
+    "versions": [
+     "1.0.2"
+    ],
+    "first_version": "1.0.2",
+    "version_published": "2026-11-25T05:44:58.201Z",
+    "lag_hours": 206.88
+   },
+   {
+    "id": "MAL-2026-21415",
+    "package": "com.unity.localization",
+    "advisory_published": "2026-12-04T18:00:00Z",
+    "versions": [
+     "1.3.2"
+    ],
+    "first_version": "1.3.2",
+    "version_published": "2026-12-04T13:34:32.841Z",
+    "lag_hours": 4.42
+   },
+   {
+    "id": "MAL-2026-21622",
+    "package": "@gwnshop/baileys",
+    "advisory_published": "2026-12-06T01:30:16Z",
+    "versions": [
+     "1.0.7-rc.2",
+     "1.0.3"
+    ],
+    "first_version": "1.0.7-rc.2",
+    "version_published": "2026-12-06T01:27:24.451Z",
+    "lag_hours": 0.05
+   },
+   {
+    "id": "MAL-2026-21419",
+    "package": "store-topstraching-by",
+    "advisory_published": "2026-12-07T02:18:15Z",
+    "versions": [
+     "99.0.0"
+    ],
+    "first_version": "99.0.0",
+    "version_published": "2026-12-06T04:46:43.441Z",
+    "lag_hours": 21.53
+   },
+   {
+    "id": "MAL-2026-20681",
+    "package": "@web2apkbail/baileys",
+    "advisory_published": "2026-12-08T20:33:53Z",
+    "versions": [
+     "3.0.1"
+    ],
+    "first_version": "3.0.1",
+    "version_published": "2026-11-15T09:31:54.725Z",
+    "lag_hours": 563.03
+   },
+   {
+    "id": "MAL-2026-21741",
+    "package": "lane-m-snackager-probe",
+    "advisory_published": "2026-12-09T22:34:04Z",
+    "versions": [
+     "1.0.1",
+     "1.0.0"
+    ],
+    "first_version": "1.0.0",
+    "version_published": "2026-11-05T15:43:33.518Z",
+    "lag_hours": 822.84
+   },
+   {
+    "id": "MAL-2026-21760",
+    "package": "nullsub",
+    "advisory_published": "2026-12-10T19:41:35Z",
+    "versions": [
+     "1.11.15"
+    ],
+    "first_version": "1.11.15",
+    "version_published": "2026-11-06T10:05:37.804Z",
+    "lag_hours": 825.6
+   },
+   {
+    "id": "MAL-2026-21799",
+    "package": "@piezas/mock-win32-x64",
+    "advisory_published": "2026-12-13T02:19:58Z",
+    "versions": [
+     "0.1.0"
+    ],
+    "first_version": "0.1.0",
+    "version_published": "2026-12-07T19:39:39.572Z",
+    "lag_hours": 126.67
+   }
+  ],
+  "ghsa": [
+   {
+    "id": "GHSA-5648-rgj9-v224",
+    "package": "@zereight/mcp-gitlab",
+    "advisory_published": "2026-09-15T20:48:22Z",
+    "ranges": [
+     [
+      "0",
+      "2.1.30"
+     ]
+    ],
+    "fixed_version": "2.1.30",
+    "fixed_published": "2026-07-05T05:45:42.602Z",
+    "fix_to_advisory_hours": 1743.04,
+    "first_affected_version": "1.0.0",
+    "first_affected_published": "2025-02-11T00:53:25.638Z",
+    "first_affected_to_advisory_hours": 13963.92,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-jgm3-qmp2-c4p7",
+    "package": "@vendure/core",
+    "advisory_published": "2026-09-17T14:49:56Z",
+    "ranges": [
+     [
+      "0",
+      "3.6.5"
+     ]
+    ],
+    "fixed_version": "3.6.5",
+    "fixed_published": "2026-07-01T10:06:04.014Z",
+    "fix_to_advisory_hours": 1876.73,
+    "first_affected_version": "0.2.0",
+    "first_affected_published": "2019-08-28T09:29:54.105Z",
+    "first_affected_to_advisory_hours": 61853.33,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-vrf4-mx87-p53w",
+    "package": "@libp2p/peer-store",
+    "advisory_published": "2026-09-17T18:01:38Z",
+    "ranges": [
+     [
+      "8.0.0",
+      "12.0.24"
+     ]
+    ],
+    "fixed_version": "12.0.24",
+    "fixed_published": "2026-07-19T14:39:11.565Z",
+    "fix_to_advisory_hours": 1443.37,
+    "first_affected_version": "8.0.0",
+    "first_affected_published": "2023-04-24T13:53:55.910Z",
+    "first_affected_to_advisory_hours": 29812.13,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-274f-6w77-8qm9",
+    "package": "@sync-in/server",
+    "advisory_published": "2026-09-22T14:44:43Z",
+    "ranges": [
+     [
+      "0",
+      "2.4.0"
+     ]
+    ],
+    "fixed_version": "2.4.0",
+    "fixed_published": "2026-06-22T22:33:56.699Z",
+    "fix_to_advisory_hours": 2200.18,
+    "first_affected_version": "1.0.0",
+    "first_affected_published": "2025-08-07T22:46:24.384Z",
+    "first_affected_to_advisory_hours": 9855.97,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-89vx-jh4q-vg3w",
+    "package": "@deepstream/server",
+    "advisory_published": "2026-09-22T19:56:34Z",
+    "ranges": [
+     [
+      "10.1.0",
+      "10.1.1"
+     ]
+    ],
+    "fixed_version": "10.1.1",
+    "fixed_published": "2026-06-29T03:39:54.447Z",
+    "fix_to_advisory_hours": 2056.28,
+    "first_affected_version": "10.1.0",
+    "first_affected_published": "2026-05-26T15:05:46.917Z",
+    "first_affected_to_advisory_hours": 2860.85
+   },
+   {
+    "id": "GHSA-cmhj-wh2f-9cgx",
+    "package": "9router",
+    "advisory_published": "2026-09-23T18:12:28Z",
+    "ranges": [
+     [
+      "0",
+      "0.5.2"
+     ]
+    ],
+    "fixed_version": "0.5.2",
+    "fixed_published": "2026-06-17T04:58:44.436Z",
+    "fix_to_advisory_hours": 2365.23,
+    "first_affected_version": "0.2.13",
+    "first_affected_published": "2026-01-03T10:05:55.906Z",
+    "first_affected_to_advisory_hours": 6320.11,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-fx6f-382r-j72c",
+    "package": "cyberchef",
+    "advisory_published": "2026-09-24T19:24:30Z",
+    "ranges": [
+     [
+      "0",
+      "11.2.0"
+     ]
+    ],
+    "fixed_version": "11.2.0",
+    "fixed_published": "2026-06-17T11:26:52.693Z",
+    "fix_to_advisory_hours": 2383.96,
+    "first_affected_version": "4.0.0",
+    "first_affected_published": "2016-11-28T22:55:48.860Z",
+    "first_affected_to_advisory_hours": 86084.48,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-9gfj-28hw-jchp",
+    "package": "knowns",
+    "advisory_published": "2026-09-25T19:32:05Z",
+    "ranges": [
+     [
+      "0",
+      "0.30.0"
+     ]
+    ],
+    "fixed_version": "0.30.0",
+    "fixed_published": "2026-08-16T10:56:09.296Z",
+    "fix_to_advisory_hours": 968.6,
+    "first_affected_version": "0.1.0",
+    "first_affected_published": "2025-12-25T17:57:08.250Z",
+    "first_affected_to_advisory_hours": 6577.58,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-f67j-2jqw-jpq7",
+    "package": "@angular/platform-server",
+    "advisory_published": "2026-09-28T21:31:21Z",
+    "ranges": [
+     [
+      "22.0.0",
+      "22.1.6"
+     ]
+    ],
+    "fixed_version": "22.1.6",
+    "fixed_published": "2026-09-09T20:13:28.410Z",
+    "fix_to_advisory_hours": 457.3,
+    "first_affected_version": "22.0.0",
+    "first_affected_published": "2026-06-03T13:04:36.616Z",
+    "first_affected_to_advisory_hours": 2816.45
+   },
+   {
+    "id": "GHSA-9qh4-3jw8-366w",
+    "package": "electron",
+    "advisory_published": "2026-09-29T18:02:18Z",
+    "ranges": [
+     [
+      "0",
+      "41.10.6"
+     ]
+    ],
+    "fixed_version": "41.10.6",
+    "fixed_published": "2026-08-18T18:56:15.792Z",
+    "fix_to_advisory_hours": 1007.1,
+    "first_affected_version": "0.1.0",
+    "first_affected_published": "2012-05-18T23:11:56.439Z",
+    "first_affected_to_advisory_hours": 125922.84,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-8436-99hf-9mmv",
+    "package": "undici",
+    "advisory_published": "2026-09-29T18:16:28Z",
+    "ranges": [
+     [
+      "7.0.0",
+      "7.29.1"
+     ]
+    ],
+    "fixed_version": "7.29.1",
+    "fixed_published": "2026-09-04T14:25:11.648Z",
+    "fix_to_advisory_hours": 603.85,
+    "first_affected_version": "7.0.0",
+    "first_affected_published": "2024-11-27T14:30:27.746Z",
+    "first_affected_to_advisory_hours": 16107.77,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-j5f4-cc29-5x44",
+    "package": "adm-zip",
+    "advisory_published": "2026-09-29T18:24:57Z",
+    "ranges": [
+     [
+      "0",
+      "0.6.1"
+     ]
+    ],
+    "fixed_version": "0.6.1",
+    "fixed_published": "2026-09-11T10:24:22.219Z",
+    "fix_to_advisory_hours": 440.01,
+    "first_affected_version": "0.1.1",
+    "first_affected_published": "2012-02-23T13:50:33.546Z",
+    "first_affected_to_advisory_hours": 127972.57,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-qhr7-859c-m2p7",
+    "package": "brace-expansion",
+    "advisory_published": "2026-09-29T23:45:17Z",
+    "ranges": [
+     [
+      "4.0.0",
+      "5.0.11"
+     ]
+    ],
+    "fixed_version": "5.0.11",
+    "fixed_published": "2026-09-14T21:49:31.581Z",
+    "fix_to_advisory_hours": 361.93,
+    "first_affected_version": "4.0.0",
+    "first_affected_published": "2024-02-27T11:56:43.001Z",
+    "first_affected_to_advisory_hours": 22691.81,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-m8vh-jmq9-5rjg",
+    "package": "@nestjs/microservices",
+    "advisory_published": "2026-09-29T23:54:44Z",
+    "ranges": [
+     [
+      "0",
+      "11.2.4"
+     ]
+    ],
+    "fixed_version": "11.2.4",
+    "fixed_published": "2026-09-14T18:15:09.569Z",
+    "fix_to_advisory_hours": 365.66,
+    "first_affected_version": "2.0.0",
+    "first_affected_published": "2017-05-14T13:42:03.753Z",
+    "first_affected_to_advisory_hours": 82210.21,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-c29m-xwm3-cm6r",
+    "package": "axios",
+    "advisory_published": "2026-09-30T15:03:21Z",
+    "ranges": [
+     [
+      "1.16.1",
+      "1.20.0"
+     ]
+    ],
+    "fixed_version": "1.20.0",
+    "fixed_published": "2026-08-26T08:20:14.517Z",
+    "fix_to_advisory_hours": 846.72,
+    "first_affected_version": "1.16.1",
+    "first_affected_published": "2026-05-13T16:22:46.037Z",
+    "first_affected_to_advisory_hours": 3358.68
+   },
+   {
+    "id": "GHSA-m9gg-hp2v-232j",
+    "package": "@grpc/grpc-js",
+    "advisory_published": "2026-09-30T15:35:53Z",
+    "ranges": [
+     [
+      "0",
+      "1.13.6"
+     ]
+    ],
+    "fixed_version": "1.13.6",
+    "fixed_published": "2026-09-17T19:47:30.631Z",
+    "fix_to_advisory_hours": 307.81,
+    "first_affected_version": "0.1.0",
+    "first_affected_published": "2018-04-30T23:47:43.472Z",
+    "first_affected_to_advisory_hours": 73791.8,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-p68q-wchp-6fh7",
+    "package": "fastify",
+    "advisory_published": "2026-09-30T23:45:34Z",
+    "ranges": [
+     [
+      "4.0.0",
+      "5.12.2"
+     ]
+    ],
+    "fixed_version": "5.12.2",
+    "fixed_published": "2026-09-04T08:21:15.123Z",
+    "fix_to_advisory_hours": 639.41,
+    "first_affected_version": "4.0.0",
+    "first_affected_published": "2022-06-08T17:23:25.592Z",
+    "first_affected_to_advisory_hours": 37806.37,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-wf3x-273g-mvxv",
+    "package": "devalue",
+    "advisory_published": "2026-10-01T15:17:13Z",
+    "ranges": [
+     [
+      "1.0.0",
+      "5.9.3"
+     ]
+    ],
+    "fixed_version": "5.9.3",
+    "fixed_published": "2026-09-18T18:45:39.495Z",
+    "fix_to_advisory_hours": 308.53,
+    "first_affected_version": "1.0.0",
+    "first_affected_published": "2018-03-10T21:54:57.872Z",
+    "first_affected_to_advisory_hours": 75041.37,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-647f-g98j-qq25",
+    "package": "vm2",
+    "advisory_published": "2026-10-01T15:32:10Z",
+    "ranges": [
+     [
+      "3.11.6",
+      "3.11.7"
+     ]
+    ],
+    "fixed_version": "3.11.7",
+    "fixed_published": "2026-08-24T22:22:53.937Z",
+    "fix_to_advisory_hours": 905.15,
+    "first_affected_version": "3.11.6",
+    "first_affected_published": "2026-08-14T20:11:42.618Z",
+    "first_affected_to_advisory_hours": 1147.34
+   },
+   {
+    "id": "GHSA-qhwx-74w5-xhxq",
+    "package": "vm2",
+    "advisory_published": "2026-10-01T15:41:31Z",
+    "ranges": [
+     [
+      "3.9.6",
+      "3.11.7"
+     ]
+    ],
+    "fixed_version": "3.11.7",
+    "fixed_published": "2026-08-24T22:22:53.937Z",
+    "fix_to_advisory_hours": 905.31,
+    "first_affected_version": "3.9.6",
+    "first_affected_published": "2022-02-08T13:26:22.858Z",
+    "first_affected_to_advisory_hours": 40706.25,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-pqxw-g93w-hj9x",
+    "package": "trigger.dev",
+    "advisory_published": "2026-10-02T22:39:48Z",
+    "ranges": [
+     [
+      "0",
+      "4.5.6"
+     ]
+    ],
+    "fixed_version": "4.5.6",
+    "fixed_published": "2026-07-21T11:21:44.538Z",
+    "fix_to_advisory_hours": 1763.3,
+    "first_affected_version": "1.0.1",
+    "first_affected_published": "2024-01-16T15:25:09.622Z",
+    "first_affected_to_advisory_hours": 23767.24,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-gcgf-fh7c-8gf2",
+    "package": "@orpc/zod",
+    "advisory_published": "2026-10-05T17:32:32Z",
+    "ranges": [
+     [
+      "0",
+      "1.14.10"
+     ]
+    ],
+    "fixed_version": "1.14.10",
+    "fixed_published": "2026-07-25T15:26:41.315Z",
+    "fix_to_advisory_hours": 1730.1,
+    "first_affected_version": "0.0.0",
+    "first_affected_published": "2024-11-16T06:14:08.983Z",
+    "first_affected_to_advisory_hours": 16523.31,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-r273-hxvj-fxhp",
+    "package": "vm2",
+    "advisory_published": "2026-10-05T22:37:40Z",
+    "ranges": [
+     [
+      "0",
+      "3.11.8"
+     ]
+    ],
+    "fixed_version": "3.11.8",
+    "fixed_published": "2026-08-27T20:00:02.954Z",
+    "fix_to_advisory_hours": 938.63,
+    "first_affected_version": "0.1.0",
+    "first_affected_published": "2014-01-14T12:17:34.402Z",
+    "first_affected_to_advisory_hours": 111538.33,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-5gmw-xhrv-c9v3",
+    "package": "tinypool",
+    "advisory_published": "2026-10-05T22:50:01Z",
+    "ranges": [
+     [
+      "0",
+      "2.1.1"
+     ]
+    ],
+    "fixed_version": "2.1.1",
+    "fixed_published": "2026-08-23T14:26:13.870Z",
+    "fix_to_advisory_hours": 1040.4,
+    "first_affected_version": "0.0.0",
+    "first_affected_published": "2021-12-17T06:55:23.016Z",
+    "first_affected_to_advisory_hours": 42087.91,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-6fw5-9hq8-w87g",
+    "package": "@graphql-tools/executor-legacy-ws",
+    "advisory_published": "2026-10-05T22:56:56Z",
+    "ranges": [
+     [
+      "0",
+      "1.1.35"
+     ]
+    ],
+    "fixed_version": "1.1.35",
+    "fixed_published": "2026-09-08T11:26:40.646Z",
+    "fix_to_advisory_hours": 659.5,
+    "first_affected_version": "0.0.1",
+    "first_affected_published": "2022-11-09T06:59:45.089Z",
+    "first_affected_to_advisory_hours": 34239.95,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-w2vw-w76x-qr89",
+    "package": "nx",
+    "advisory_published": "2026-10-05T23:29:06Z",
+    "ranges": [
+     [
+      "14.0.0",
+      "22.7.8"
+     ]
+    ],
+    "fixed_version": "22.7.8",
+    "fixed_published": "2026-07-30T23:14:23.504Z",
+    "fix_to_advisory_hours": 1608.25,
+    "first_affected_version": "14.0.0",
+    "first_affected_published": "2022-04-21T20:37:38.382Z",
+    "first_affected_to_advisory_hours": 39074.86,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-858h-whjf-mvg5",
+    "package": "simple-git",
+    "advisory_published": "2026-10-05T23:47:58Z",
+    "ranges": [
+     [
+      "0",
+      "4.0.0"
+     ]
+    ],
+    "fixed_version": "4.0.0",
+    "fixed_published": "2026-09-25T10:38:18.544Z",
+    "fix_to_advisory_hours": 253.16,
+    "first_affected_version": "0.0.1",
+    "first_affected_published": "2013-08-09T18:42:16.515Z",
+    "first_affected_to_advisory_hours": 115325.09,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-6qxp-vccf-f47h",
+    "package": "@modelcontextprotocol/sdk",
+    "advisory_published": "2026-10-06T15:35:44Z",
+    "ranges": [
+     [
+      "1.12.0",
+      "1.31.0"
+     ]
+    ],
+    "fixed_version": "1.31.0",
+    "fixed_published": "2026-09-28T18:59:36.307Z",
+    "fix_to_advisory_hours": 188.6,
+    "first_affected_version": "1.12.0",
+    "first_affected_published": "2025-05-22T15:50:27.866Z",
+    "first_affected_to_advisory_hours": 12047.75,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-r9v2-gg2j-22q5",
+    "package": "@payloadcms/plugin-stripe",
+    "advisory_published": "2026-10-06T16:09:46Z",
+    "ranges": [
+     [
+      "0",
+      "3.90.0"
+     ]
+    ],
+    "fixed_version": "3.90.0",
+    "fixed_published": "2026-09-18T14:20:07.442Z",
+    "fix_to_advisory_hours": 433.83,
+    "first_affected_version": "0.0.1",
+    "first_affected_published": "2022-08-24T12:19:06.936Z",
+    "first_affected_to_advisory_hours": 36099.84,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-wmpw-j6qv-mw88",
+    "package": "@quasar/icongenie",
+    "advisory_published": "2026-10-07T16:14:14Z",
+    "ranges": [
+     [
+      "0",
+      "6.1.1"
+     ]
+    ],
+    "fixed_version": "6.1.1",
+    "fixed_published": "2026-07-20T06:30:13.389Z",
+    "fix_to_advisory_hours": 1905.73,
+    "first_affected_version": "2.0.0",
+    "first_affected_published": "2020-04-24T14:46:30.288Z",
+    "first_affected_to_advisory_hours": 56569.46,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-w7x8-q2gp-5cgg",
+    "package": "flowise",
+    "advisory_published": "2026-10-07T16:17:21Z",
+    "ranges": [
+     [
+      "0",
+      "3.1.3"
+     ]
+    ],
+    "fixed_version": "3.1.3",
+    "fixed_published": "2026-06-25T10:41:14.612Z",
+    "fix_to_advisory_hours": 2501.6,
+    "first_affected_version": "1.0.0",
+    "first_affected_published": "2023-04-10T19:39:46.916Z",
+    "first_affected_to_advisory_hours": 30620.63,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-cm77-ch27-6w6v",
+    "package": "@backstage/plugin-techdocs-node",
+    "advisory_published": "2026-10-07T16:23:46Z",
+    "ranges": [
+     [
+      "0",
+      "1.15.4"
+     ]
+    ],
+    "fixed_version": "1.15.4",
+    "fixed_published": "2026-08-28T08:22:04.139Z",
+    "fix_to_advisory_hours": 968.03,
+    "first_affected_version": "0.11.12",
+    "first_affected_published": "2022-03-10T13:08:07.378Z",
+    "first_affected_to_advisory_hours": 40131.26,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-g2v8-7jhw-pp8p",
+    "package": "@backstage/plugin-scaffolder-backend",
+    "advisory_published": "2026-10-07T17:59:19Z",
+    "ranges": [
+     [
+      "0",
+      "3.3.1"
+     ]
+    ],
+    "fixed_version": "3.3.1",
+    "fixed_published": "2026-08-29T11:20:28.486Z",
+    "fix_to_advisory_hours": 942.65,
+    "first_affected_version": "0.1.1",
+    "first_affected_published": "2020-11-03T12:47:54.645Z",
+    "first_affected_to_advisory_hours": 51941.19,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-826h-28h9-65hg",
+    "package": "@backstage/plugin-auth-backend-module-oidc-provider",
+    "advisory_published": "2026-10-07T18:01:02Z",
+    "ranges": [
+     [
+      "0",
+      "0.4.20"
+     ]
+    ],
+    "fixed_version": "0.4.20",
+    "fixed_published": "2026-08-28T08:17:49.074Z",
+    "fix_to_advisory_hours": 969.72,
+    "first_affected_version": "0.1.0",
+    "first_affected_published": "2024-02-20T13:27:58.774Z",
+    "first_affected_to_advisory_hours": 23044.55,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-2cmg-v53w-8xfp",
+    "package": "@backstage/plugin-scaffolder-backend-module-confluence-to-markdown",
+    "advisory_published": "2026-10-07T18:02:59Z",
+    "ranges": [
+     [
+      "0",
+      "0.3.25"
+     ]
+    ],
+    "fixed_version": "0.3.25",
+    "fixed_published": "2026-08-28T08:20:54.597Z",
+    "fix_to_advisory_hours": 969.7,
+    "first_affected_version": "0.1.0",
+    "first_affected_published": "2023-04-18T14:17:20.736Z",
+    "first_affected_to_advisory_hours": 30435.76,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-g734-fhp4-7mfp",
+    "package": "@backstage/plugin-scaffolder-backend-module-sentry",
+    "advisory_published": "2026-10-07T20:25:01Z",
+    "ranges": [
+     [
+      "0.3.0",
+      "0.3.8"
+     ]
+    ],
+    "fixed_version": "0.3.8",
+    "fixed_published": "2026-09-15T16:21:12.728Z",
+    "fix_to_advisory_hours": 532.06,
+    "first_affected_version": "0.3.0",
+    "first_affected_published": "2026-01-20T20:02:31.851Z",
+    "first_affected_to_advisory_hours": 6240.37,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-v6q3-xqxm-6f5v",
+    "package": "ghost",
+    "advisory_published": "2026-10-07T20:26:19Z",
+    "ranges": [
+     [
+      "4.39.0",
+      "6.64.0"
+     ]
+    ],
+    "fixed_version": "6.64.0",
+    "fixed_published": "2026-09-15T15:29:10.028Z",
+    "fix_to_advisory_hours": 532.95,
+    "first_affected_version": "4.39.0",
+    "first_affected_published": "2022-03-11T16:05:39.813Z",
+    "first_affected_to_advisory_hours": 40108.34,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-7vg8-29qx-jgj8",
+    "package": "@payloadcms/storage-s3",
+    "advisory_published": "2026-10-07T20:28:59Z",
+    "ranges": [
+     [
+      "0",
+      "3.90.0"
+     ]
+    ],
+    "fixed_version": "3.90.0",
+    "fixed_published": "2026-09-18T14:20:45.745Z",
+    "fix_to_advisory_hours": 462.14,
+    "first_affected_version": "3.0.0",
+    "first_affected_published": "2024-11-19T01:16:46.566Z",
+    "first_affected_to_advisory_hours": 16507.2,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-cjq9-62q9-8jv4",
+    "package": "next",
+    "advisory_published": "2026-10-07T20:30:55Z",
+    "ranges": [
+     [
+      "16.0.0",
+      "16.3.8"
+     ]
+    ],
+    "fixed_version": "16.3.8",
+    "fixed_published": "2026-09-30T16:07:21.198Z",
+    "fix_to_advisory_hours": 172.39,
+    "first_affected_version": "16.0.0",
+    "first_affected_published": "2025-10-22T00:12:16.323Z",
+    "first_affected_to_advisory_hours": 8420.31,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-fwh9-qg68-vxp4",
+    "package": "ghost",
+    "advisory_published": "2026-10-07T20:42:53Z",
+    "ranges": [
+     [
+      "4.0.0",
+      "6.67.0"
+     ]
+    ],
+    "fixed_version": "6.67.0",
+    "fixed_published": "2026-09-29T17:40:56.071Z",
+    "fix_to_advisory_hours": 195.03,
+    "first_affected_version": "4.0.0",
+    "first_affected_published": "2021-03-15T23:44:01.723Z",
+    "first_affected_to_advisory_hours": 48764.98,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-8hq7-ggx2-cc6m",
+    "package": "msgpack5",
+    "advisory_published": "2026-10-08T17:39:57Z",
+    "ranges": [
+     [
+      "0",
+      "6.1.0"
+     ]
+    ],
+    "fixed_version": "6.1.0",
+    "fixed_published": "2026-09-26T10:56:08.309Z",
+    "fix_to_advisory_hours": 294.73,
+    "first_affected_version": "1.0.0",
+    "first_affected_published": "2014-07-21T10:46:48.546Z",
+    "first_affected_to_advisory_hours": 107094.89,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-xw65-4hp5-5hc7",
+    "package": "handlebars",
+    "advisory_published": "2026-10-08T17:52:37Z",
+    "ranges": [
+     [
+      "4.0.0",
+      "4.7.10"
+     ]
+    ],
+    "fixed_version": "4.7.10",
+    "fixed_published": "2026-10-05T22:37:37.837Z",
+    "fix_to_advisory_hours": 67.25,
+    "first_affected_version": "4.0.0",
+    "first_affected_published": "2015-09-01T13:19:39.900Z",
+    "first_affected_to_advisory_hours": 97324.55,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-f94x-6692-553q",
+    "package": "music-metadata",
+    "advisory_published": "2026-10-08T19:43:25Z",
+    "ranges": [
+     [
+      "0",
+      "11.16.0"
+     ]
+    ],
+    "fixed_version": "11.16.0",
+    "fixed_published": "2026-09-22T16:14:22.304Z",
+    "fix_to_advisory_hours": 387.48,
+    "first_affected_version": "0.0.1",
+    "first_affected_published": "2016-11-15T18:09:35.471Z",
+    "first_affected_to_advisory_hours": 86737.56,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-x937-hj6v-793p",
+    "package": "fast-jwt",
+    "advisory_published": "2026-10-08T22:10:35Z",
+    "ranges": [
+     [
+      "0",
+      "6.3.4"
+     ]
+    ],
+    "fixed_version": "6.3.4",
+    "fixed_published": "2026-10-04T14:58:40.714Z",
+    "fix_to_advisory_hours": 103.2,
+    "first_affected_version": "0.1.0",
+    "first_affected_published": "2020-06-23T09:14:07.319Z",
+    "first_affected_to_advisory_hours": 55164.94,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-qfxx-c367-67f8",
+    "package": "@appium/support",
+    "advisory_published": "2026-10-15T20:18:56Z",
+    "ranges": [
+     [
+      "0",
+      "7.2.6"
+     ]
+    ],
+    "fixed_version": "7.2.6",
+    "fixed_published": "2026-07-25T06:57:45.297Z",
+    "fix_to_advisory_hours": 1981.35,
+    "first_affected_version": "2.53.0",
+    "first_affected_published": "2021-05-26T22:21:15.777Z",
+    "first_affected_to_advisory_hours": 47229.96,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-62vg-58rm-qff7",
+    "package": "@angular/router",
+    "advisory_published": "2026-10-20T14:36:39Z",
+    "ranges": [
+     [
+      "22.0.0",
+      "22.2.1"
+     ]
+    ],
+    "fixed_version": "22.2.1",
+    "fixed_published": "2026-09-30T18:37:00.101Z",
+    "fix_to_advisory_hours": 475.99,
+    "first_affected_version": "22.0.0",
+    "first_affected_published": "2026-06-03T13:04:40.048Z",
+    "first_affected_to_advisory_hours": 3337.53
+   },
+   {
+    "id": "GHSA-89mh-mm8c-mv7f",
+    "package": "@apostrophecms/form",
+    "advisory_published": "2026-10-20T18:08:31Z",
+    "ranges": [
+     [
+      "0",
+      "1.5.5"
+     ]
+    ],
+    "fixed_version": "1.5.5",
+    "fixed_published": "2026-09-30T19:27:43.851Z",
+    "fix_to_advisory_hours": 478.68,
+    "first_affected_version": "1.0.0",
+    "first_affected_published": "2022-02-04T15:50:14.594Z",
+    "first_affected_to_advisory_hours": 41258.3,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-jqw5-w6h3-44g6",
+    "package": "@apostrophecms/import-export",
+    "advisory_published": "2026-10-20T18:19:19Z",
+    "ranges": [
+     [
+      "0",
+      "3.7.0"
+     ]
+    ],
+    "fixed_version": "3.7.0",
+    "fixed_published": "2026-09-30T19:28:47.261Z",
+    "fix_to_advisory_hours": 478.84,
+    "first_affected_version": "1.0.0",
+    "first_affected_published": "2023-10-12T19:17:55.049Z",
+    "first_affected_to_advisory_hours": 26495.02,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-22jm-h49p-29qw",
+    "package": "@modelcontextprotocol/sdk",
+    "advisory_published": "2026-10-20T18:26:54Z",
+    "ranges": [
+     [
+      "1.24.0",
+      "1.32.0"
+     ]
+    ],
+    "fixed_version": "1.32.0",
+    "fixed_published": "2026-10-02T17:32:51.427Z",
+    "fix_to_advisory_hours": 432.9,
+    "first_affected_version": "1.24.0",
+    "first_affected_published": "2025-12-02T13:47:24.146Z",
+    "first_affected_to_advisory_hours": 7732.66,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-gfr2-rv44-r23c",
+    "package": "markdown-it",
+    "advisory_published": "2026-10-20T20:28:44Z",
+    "ranges": [
+     [
+      "14.1.0",
+      "14.3.3"
+     ]
+    ],
+    "fixed_version": "14.3.3",
+    "fixed_published": "2026-10-16T01:47:54.675Z",
+    "fix_to_advisory_hours": 114.68,
+    "first_affected_version": "14.1.0",
+    "first_affected_published": "2024-03-18T23:17:52.302Z",
+    "first_affected_to_advisory_hours": 22701.18,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-c9rx-x947-fp3h",
+    "package": "sanitize-html",
+    "advisory_published": "2026-10-21T17:05:01Z",
+    "ranges": [
+     [
+      "2.18.0",
+      "2.18.1"
+     ]
+    ],
+    "fixed_version": "2.18.1",
+    "fixed_published": "2026-10-14T18:15:44.574Z",
+    "fix_to_advisory_hours": 166.82,
+    "first_affected_version": "2.18.0",
+    "first_affected_published": "2026-09-30T19:26:15.077Z",
+    "first_affected_to_advisory_hours": 501.65
+   },
+   {
+    "id": "GHSA-3x84-qq85-fj65",
+    "package": "openclaw",
+    "advisory_published": "2026-10-21T19:37:42Z",
+    "ranges": [
+     [
+      "0",
+      "2026.6.6"
+     ]
+    ],
+    "fixed_version": "2026.6.6",
+    "fixed_published": "2026-06-12T11:03:39.456Z",
+    "fix_to_advisory_hours": 3152.57,
+    "first_affected_version": "0.0.1",
+    "first_affected_published": "2026-01-29T11:08:12.101Z",
+    "first_affected_to_advisory_hours": 6368.49,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-mchm-gjx6-7h55",
+    "package": "@sentry/nextjs",
+    "advisory_published": "2026-10-22T15:55:07Z",
+    "ranges": [
+     [
+      "9.36.0",
+      "9.47.2"
+     ]
+    ],
+    "fixed_version": "9.47.2",
+    "fixed_published": "2026-09-29T08:52:40.090Z",
+    "fix_to_advisory_hours": 559.04,
+    "first_affected_version": "9.36.0",
+    "first_affected_published": "2025-07-09T10:38:29.957Z",
+    "first_affected_to_advisory_hours": 11285.28,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-98hj-9722-w3j8",
+    "package": "astro",
+    "advisory_published": "2026-10-22T16:30:26Z",
+    "ranges": [
+     [
+      "0",
+      "7.3.2"
+     ]
+    ],
+    "fixed_version": "7.3.2",
+    "fixed_published": "2026-09-08T15:55:00.599Z",
+    "fix_to_advisory_hours": 1056.59,
+    "first_affected_version": "0.8.0",
+    "first_affected_published": "2021-03-12T14:14:02.833Z",
+    "first_affected_to_advisory_hours": 49202.27,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-h3v5-h239-pg29",
+    "package": "electron",
+    "advisory_published": "2026-10-22T16:44:33Z",
+    "ranges": [
+     [
+      "0",
+      "42.11.6"
+     ]
+    ],
+    "fixed_version": "42.11.6",
+    "fixed_published": "2026-09-18T17:57:41.013Z",
+    "fix_to_advisory_hours": 814.78,
+    "first_affected_version": "0.1.0",
+    "first_affected_published": "2012-05-18T23:11:56.439Z",
+    "first_affected_to_advisory_hours": 126473.54,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-vjh5-4x84-xrqp",
+    "package": "nuxt",
+    "advisory_published": "2026-10-22T16:59:55Z",
+    "ranges": [
+     [
+      "4.0.0",
+      "4.6.2"
+     ]
+    ],
+    "fixed_version": "4.6.2",
+    "fixed_published": "2026-10-16T17:37:32.009Z",
+    "fix_to_advisory_hours": 143.37,
+    "first_affected_version": "4.0.0",
+    "first_affected_published": "2025-07-15T22:17:36.055Z",
+    "first_affected_to_advisory_hours": 11130.71,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-4v6f-7vjh-6x4m",
+    "package": "@strands-agents/sdk",
+    "advisory_published": "2026-10-23T20:48:29Z",
+    "ranges": [
+     [
+      "0",
+      "1.5.0"
+     ]
+    ],
+    "fixed_version": "1.5.0",
+    "fixed_published": "2026-06-12T15:06:43.370Z",
+    "fix_to_advisory_hours": 3197.7,
+    "first_affected_version": "0.0.1",
+    "first_affected_published": "2025-11-28T20:54:16.434Z",
+    "first_affected_to_advisory_hours": 7895.9,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-85x2-q946-cp5h",
+    "package": "nodemailer",
+    "advisory_published": "2026-10-23T21:51:18Z",
+    "ranges": [
+     [
+      "3.0.0",
+      "10.1.4"
+     ]
+    ],
+    "fixed_version": "10.1.4",
+    "fixed_published": "2026-10-18T11:59:56.239Z",
+    "fix_to_advisory_hours": 129.86,
+    "first_affected_version": "3.0.0",
+    "first_affected_published": "2017-01-31T10:17:16.780Z",
+    "first_affected_to_advisory_hours": 85259.57,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-m5mm-p8h7-m29v",
+    "package": "serialize-javascript",
+    "advisory_published": "2026-10-23T22:09:52Z",
+    "ranges": [
+     [
+      "0",
+      "7.1.3"
+     ]
+    ],
+    "fixed_version": "7.1.3",
+    "fixed_published": "2026-10-22T21:24:35.883Z",
+    "fix_to_advisory_hours": 24.75,
+    "first_affected_version": "1.0.0",
+    "first_affected_published": "2014-09-16T16:06:10.211Z",
+    "first_affected_to_advisory_hours": 106086.06,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-4g23-2xm8-66gc",
+    "package": "nodemailer",
+    "advisory_published": "2026-10-27T15:04:33Z",
+    "ranges": [
+     [
+      "3.0.0",
+      "10.0.10"
+     ]
+    ],
+    "fixed_version": "10.0.10",
+    "fixed_published": "2026-09-14T12:57:22.601Z",
+    "fix_to_advisory_hours": 1034.12,
+    "first_affected_version": "3.0.0",
+    "first_affected_published": "2017-01-31T10:17:16.780Z",
+    "first_affected_to_advisory_hours": 85348.79,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-55wc-3pg8-jfw6",
+    "package": "undici",
+    "advisory_published": "2026-10-27T19:02:10Z",
+    "ranges": [
+     [
+      "7.15.0",
+      "7.30.1"
+     ]
+    ],
+    "fixed_version": "7.30.1",
+    "fixed_published": "2026-10-15T14:18:31.283Z",
+    "fix_to_advisory_hours": 292.73,
+    "first_affected_version": "7.15.0",
+    "first_affected_published": "2025-08-22T15:54:08.251Z",
+    "first_affected_to_advisory_hours": 10347.13,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-x94g-w73q-hpcw",
+    "package": "dd-trace",
+    "advisory_published": "2026-10-27T21:07:25Z",
+    "ranges": [
+     [
+      "2.0.0",
+      "5.131.1"
+     ]
+    ],
+    "fixed_version": "5.131.1",
+    "fixed_published": "2026-10-08T10:19:00.332Z",
+    "fix_to_advisory_hours": 466.81,
+    "first_affected_version": "2.0.0",
+    "first_affected_published": "2022-01-28T20:30:03.028Z",
+    "first_affected_to_advisory_hours": 41592.62,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-5ghw-9mgr-jvx2",
+    "package": "@highcharts/grid-pro",
+    "advisory_published": "2026-10-28T19:56:02Z",
+    "ranges": [
+     [
+      "2.0.0",
+      "3.2.0"
+     ]
+    ],
+    "fixed_version": "3.2.0",
+    "fixed_published": "2026-09-18T10:35:55.774Z",
+    "fix_to_advisory_hours": 969.34,
+    "first_affected_version": "2.0.0",
+    "first_affected_published": "2025-10-29T10:37:22.821Z",
+    "first_affected_to_advisory_hours": 8745.31,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-rmxm-3fg6-px4f",
+    "package": "@hono/node-server",
+    "advisory_published": "2026-10-28T21:05:00Z",
+    "ranges": [
+     [
+      "1.19.10",
+      "2.1.3"
+     ]
+    ],
+    "fixed_version": "2.1.3",
+    "fixed_published": "2026-09-29T06:10:34.512Z",
+    "fix_to_advisory_hours": 710.91,
+    "first_affected_version": "1.19.10",
+    "first_affected_published": "2026-03-03T10:30:48.101Z",
+    "first_affected_to_advisory_hours": 5746.57,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-gg6h-894w-4m9c",
+    "package": "re2js",
+    "advisory_published": "2026-10-28T21:10:01Z",
+    "ranges": [
+     [
+      "2.2.0",
+      "2.8.7"
+     ]
+    ],
+    "fixed_version": "2.8.7",
+    "fixed_published": "2026-10-17T19:21:18.170Z",
+    "fix_to_advisory_hours": 265.81,
+    "first_affected_version": "2.2.0",
+    "first_affected_published": "2026-04-14T07:43:26.192Z",
+    "first_affected_to_advisory_hours": 4741.44,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-9wx9-5pv9-3349",
+    "package": "seroval",
+    "advisory_published": "2026-10-28T21:17:31Z",
+    "ranges": [
+     [
+      "1.5.5",
+      "1.6.10"
+     ]
+    ],
+    "fixed_version": "1.6.10",
+    "fixed_published": "2026-10-18T07:46:41.772Z",
+    "fix_to_advisory_hours": 253.51,
+    "first_affected_version": "1.5.5",
+    "first_affected_published": "2026-07-08T17:04:48.246Z",
+    "first_affected_to_advisory_hours": 2692.21
+   },
+   {
+    "id": "GHSA-8g5g-mxqh-grgj",
+    "package": "vite",
+    "advisory_published": "2026-10-29T16:39:56Z",
+    "ranges": [
+     [
+      "6.4.4",
+      "6.4.5"
+     ]
+    ],
+    "fixed_version": "6.4.5",
+    "fixed_published": "2026-10-21T05:35:48.976Z",
+    "fix_to_advisory_hours": 203.07,
+    "first_affected_version": "6.4.4",
+    "first_affected_published": "2026-10-06T05:49:07.089Z",
+    "first_affected_to_advisory_hours": 562.85
+   },
+   {
+    "id": "GHSA-x287-wcfc-q46c",
+    "package": "@nuxt/vite-builder",
+    "advisory_published": "2026-10-30T23:00:48Z",
+    "ranges": [
+     [
+      "4.6.0",
+      "4.6.3"
+     ]
+    ],
+    "fixed_version": "4.6.3",
+    "fixed_published": "2026-10-27T01:07:54.118Z",
+    "fix_to_advisory_hours": 93.88,
+    "first_affected_version": "4.6.0",
+    "first_affected_published": "2026-10-05T22:33:36.275Z",
+    "first_affected_to_advisory_hours": 600.45
+   },
+   {
+    "id": "GHSA-h6cr-wjv9-3cpp",
+    "package": "node-forge",
+    "advisory_published": "2026-10-30T23:02:20Z",
+    "ranges": [
+     [
+      "0",
+      "1.4.1"
+     ]
+    ],
+    "fixed_version": "1.4.1",
+    "fixed_published": "2026-10-27T04:44:07.718Z",
+    "fix_to_advisory_hours": 90.3,
+    "first_affected_version": "0.1.2",
+    "first_affected_published": "2013-06-19T17:20:37.534Z",
+    "first_affected_to_advisory_hours": 117149.7,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-f9j6-8p6x-r9j6",
+    "package": "@sd-jwt/core",
+    "advisory_published": "2026-11-02T17:54:39Z",
+    "ranges": [
+     [
+      "0",
+      "0.20.0"
+     ]
+    ],
+    "fixed_version": "0.20.0",
+    "fixed_published": "2026-06-29T11:33:50.087Z",
+    "fix_to_advisory_hours": 3030.35,
+    "first_affected_version": "0.1.0",
+    "first_affected_published": "2023-11-28T22:30:45.847Z",
+    "first_affected_to_advisory_hours": 25675.4,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-9qw7-j9xw-fv9c",
+    "package": "isomorphic-git",
+    "advisory_published": "2026-11-09T19:53:44Z",
+    "ranges": [
+     [
+      "0",
+      "1.38.6"
+     ]
+    ],
+    "fixed_version": "1.38.6",
+    "fixed_published": "2026-06-30T23:09:58.057Z",
+    "fix_to_advisory_hours": 3164.73,
+    "first_affected_version": "0.0.1",
+    "first_affected_published": "2017-09-22T03:25:01.896Z",
+    "first_affected_to_advisory_hours": 80056.48,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-xggf-m53x-jc3f",
+    "package": "node-opcua",
+    "advisory_published": "2026-11-10T15:56:52Z",
+    "ranges": [
+     [
+      "2.42.0",
+      "2.180.0"
+     ]
+    ],
+    "fixed_version": "2.180.0",
+    "fixed_published": "2026-09-03T10:17:05.262Z",
+    "fix_to_advisory_hours": 1637.66,
+    "first_affected_version": "2.42.0",
+    "first_affected_published": "2021-05-16T20:00:14.338Z",
+    "first_affected_to_advisory_hours": 48091.94,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-9wg5-mj3p-v49q",
+    "package": "node-forge",
+    "advisory_published": "2026-11-10T15:57:48Z",
+    "ranges": [
+     [
+      "0",
+      "1.4.1"
+     ]
+    ],
+    "fixed_version": "1.4.1",
+    "fixed_published": "2026-10-27T04:44:07.718Z",
+    "fix_to_advisory_hours": 347.23,
+    "first_affected_version": "0.1.2",
+    "first_affected_published": "2013-06-19T17:20:37.534Z",
+    "first_affected_to_advisory_hours": 117406.62,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-474x-hrwr-fgx4",
+    "package": "fast-xml-parser",
+    "advisory_published": "2026-11-10T21:09:44Z",
+    "ranges": [
+     [
+      "0",
+      "5.12.0"
+     ]
+    ],
+    "fixed_version": "5.12.0",
+    "fixed_published": "2026-11-03T12:15:08.693Z",
+    "fix_to_advisory_hours": 176.91,
+    "first_affected_version": "1.0.0",
+    "first_affected_published": "2017-01-28T23:53:05.426Z",
+    "first_affected_to_advisory_hours": 85749.28,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-jpvv-r467-5p4w",
+    "package": "@hono/node-server",
+    "advisory_published": "2026-11-12T21:28:02Z",
+    "ranges": [
+     [
+      "2.0.0",
+      "2.1.6"
+     ]
+    ],
+    "fixed_version": "2.1.6",
+    "fixed_published": "2026-11-02T10:22:05.655Z",
+    "fix_to_advisory_hours": 251.1,
+    "first_affected_version": "2.0.0",
+    "first_affected_published": "2026-04-21T00:25:40.852Z",
+    "first_affected_to_advisory_hours": 4941.04,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-h7mg-cq63-vhpq",
+    "package": "hono",
+    "advisory_published": "2026-11-12T23:23:30Z",
+    "ranges": [
+     [
+      "4.1.4",
+      "4.13.16"
+     ]
+    ],
+    "fixed_version": "4.13.16",
+    "fixed_published": "2026-11-01T03:04:37.067Z",
+    "fix_to_advisory_hours": 284.31,
+    "first_affected_version": "4.1.4",
+    "first_affected_published": "2024-03-25T07:54:18.950Z",
+    "first_affected_to_advisory_hours": 23103.49,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-r99w-jh2x-3mg9",
+    "package": "@nuxt/nitro-server",
+    "advisory_published": "2026-11-13T19:32:21Z",
+    "ranges": [
+     [
+      "4.6.0",
+      "4.6.4"
+     ]
+    ],
+    "fixed_version": "4.6.4",
+    "fixed_published": "2026-11-02T20:47:20.640Z",
+    "fix_to_advisory_hours": 262.75,
+    "first_affected_version": "4.6.0",
+    "first_affected_published": "2026-10-05T22:33:12.810Z",
+    "first_affected_to_advisory_hours": 932.99
+   },
+   {
+    "id": "GHSA-m9j8-jcmv-hp69",
+    "package": "@sveltejs/kit",
+    "advisory_published": "2026-11-16T14:59:00Z",
+    "ranges": [
+     [
+      "3.0.0",
+      "3.1.1"
+     ]
+    ],
+    "fixed_version": "3.1.1",
+    "fixed_published": "2026-10-29T23:48:42.310Z",
+    "fix_to_advisory_hours": 423.17,
+    "first_affected_version": "3.0.0",
+    "first_affected_published": "2026-10-01T17:22:34.593Z",
+    "first_affected_to_advisory_hours": 1101.61
+   },
+   {
+    "id": "GHSA-vc7v-qv4w-wrv8",
+    "package": "next",
+    "advisory_published": "2026-11-17T16:13:26Z",
+    "ranges": [
+     [
+      "16.2.0",
+      "16.4.5"
+     ]
+    ],
+    "fixed_version": "16.4.5",
+    "fixed_published": "2026-11-03T18:01:54.667Z",
+    "fix_to_advisory_hours": 334.19,
+    "first_affected_version": "16.2.0",
+    "first_affected_published": "2026-03-18T17:17:23.927Z",
+    "first_affected_to_advisory_hours": 5854.93,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-4c2f-96cf-f5fc",
+    "package": "@openeudi/openid4vp",
+    "advisory_published": "2026-11-19T20:35:57Z",
+    "ranges": [
+     [
+      "0",
+      "0.8.1"
+     ]
+    ],
+    "fixed_version": "0.8.1",
+    "fixed_published": "2026-07-09T18:48:01.696Z",
+    "fix_to_advisory_hours": 3193.8,
+    "first_affected_version": "0.1.0",
+    "first_affected_published": "2026-04-11T18:31:36.366Z",
+    "first_affected_to_advisory_hours": 5330.07,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-f3mh-rxg3-f5g2",
+    "package": "next",
+    "advisory_published": "2026-11-19T22:23:21Z",
+    "ranges": [
+     [
+      "15.0.0",
+      "15.5.29"
+     ]
+    ],
+    "fixed_version": "15.5.29",
+    "fixed_published": "2026-11-03T18:36:52.834Z",
+    "fix_to_advisory_hours": 387.77,
+    "first_affected_version": "15.0.0",
+    "first_affected_published": "2024-10-21T18:22:34.996Z",
+    "first_affected_to_advisory_hours": 18220.01,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-6jcc-5g8w-32mx",
+    "package": "i18next",
+    "advisory_published": "2026-11-23T20:53:00Z",
+    "ranges": [
+     [
+      "0",
+      "26.3.4"
+     ]
+    ],
+    "fixed_version": "26.3.4",
+    "fixed_published": "2026-06-30T06:23:58.694Z",
+    "fix_to_advisory_hours": 3518.48,
+    "first_affected_version": "0.0.1",
+    "first_affected_published": "2012-01-03T13:06:12.544Z",
+    "first_affected_to_advisory_hours": 130519.78,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-mf4q-589h-8gwx",
+    "package": "@imrrd/powershell-mcp",
+    "advisory_published": "2026-11-30T20:47:44Z",
+    "ranges": [
+     [
+      "0",
+      "0.5.3"
+     ]
+    ],
+    "fixed_version": "0.5.3",
+    "fixed_published": "2026-09-02T17:26:45.049Z",
+    "fix_to_advisory_hours": 2139.35,
+    "first_affected_version": "0.3.2",
+    "first_affected_published": "2026-06-03T09:04:59.136Z",
+    "first_affected_to_advisory_hours": 4331.71,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-p79r-mf8q-r78h",
+    "package": "vite-plus",
+    "advisory_published": "2026-12-01T01:35:46Z",
+    "ranges": [
+     [
+      "0.3.3",
+      "1.5.1"
+     ]
+    ],
+    "fixed_version": "1.5.1",
+    "fixed_published": "2026-11-09T14:00:53.544Z",
+    "fix_to_advisory_hours": 515.58,
+    "first_affected_version": "0.3.3",
+    "first_affected_published": "2026-09-18T03:10:15.184Z",
+    "first_affected_to_advisory_hours": 1774.43
+   },
+   {
+    "id": "GHSA-cf2h-pxjq-68xw",
+    "package": "minimatch",
+    "advisory_published": "2026-12-01T18:00:15Z",
+    "ranges": [
+     [
+      "11.0.0",
+      "11.0.7"
+     ]
+    ],
+    "fixed_version": "11.0.7",
+    "fixed_published": "2026-11-10T23:03:46.619Z",
+    "fix_to_advisory_hours": 498.94,
+    "first_affected_version": "11.0.0",
+    "first_affected_published": "2026-10-27T21:19:21.401Z",
+    "first_affected_to_advisory_hours": 836.68
+   },
+   {
+    "id": "GHSA-7m2v-44vx-v55w",
+    "package": "react-router",
+    "advisory_published": "2026-12-01T18:25:22Z",
+    "ranges": [
+     [
+      "6.4.0",
+      "7.18.3"
+     ]
+    ],
+    "fixed_version": "7.18.3",
+    "fixed_published": "2026-08-28T14:30:10.445Z",
+    "fix_to_advisory_hours": 2283.92,
+    "first_affected_version": "6.4.0",
+    "first_affected_published": "2022-09-13T19:48:13.791Z",
+    "first_affected_to_advisory_hours": 36958.62,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-25mm-r35j-6hgm",
+    "package": "tar",
+    "advisory_published": "2026-12-01T19:27:34Z",
+    "ranges": [
+     [
+      "7.5.22",
+      "8.0.0"
+     ]
+    ],
+    "fixed_version": "8.0.0",
+    "fixed_published": "2026-11-28T03:49:45.435Z",
+    "fix_to_advisory_hours": 87.63,
+    "first_affected_version": "7.5.22",
+    "first_affected_published": "2026-07-24T15:48:51.111Z",
+    "first_affected_to_advisory_hours": 3123.65
+   },
+   {
+    "id": "GHSA-hqgx-p3r3-2cfg",
+    "package": "tar",
+    "advisory_published": "2026-12-02T01:09:07Z",
+    "ranges": [
+     [
+      "0",
+      "8.0.0"
+     ]
+    ],
+    "fixed_version": "8.0.0",
+    "fixed_published": "2026-11-28T03:49:45.435Z",
+    "fix_to_advisory_hours": 93.32,
+    "first_affected_version": "0.0.1",
+    "first_affected_published": "2011-11-20T07:11:18.109Z",
+    "first_affected_to_advisory_hours": 131777.96,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-p96f-8xj2-g85p",
+    "package": "tar",
+    "advisory_published": "2026-12-02T01:33:14Z",
+    "ranges": [
+     [
+      "7.0.0",
+      "8.0.0"
+     ]
+    ],
+    "fixed_version": "8.0.0",
+    "fixed_published": "2026-11-28T03:49:45.435Z",
+    "fix_to_advisory_hours": 93.72,
+    "first_affected_version": "7.0.0",
+    "first_affected_published": "2024-04-10T20:07:24.043Z",
+    "first_affected_to_advisory_hours": 23165.43,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-2m57-xxmh-v696",
+    "package": "@theia/core",
+    "advisory_published": "2026-12-03T01:14:23Z",
+    "ranges": [
+     [
+      "1.26.0",
+      "1.73.0"
+     ]
+    ],
+    "fixed_version": "1.73.0",
+    "fixed_published": "2026-06-25T12:15:49.111Z",
+    "fix_to_advisory_hours": 3852.98,
+    "first_affected_version": "1.26.0",
+    "first_affected_published": "2022-05-26T18:21:49.063Z",
+    "first_affected_to_advisory_hours": 39630.88,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-c6wh-w8c3-cv3g",
+    "package": "glob",
+    "advisory_published": "2026-12-04T21:47:55Z",
+    "ranges": [
+     [
+      "0",
+      "14.0.6"
+     ]
+    ],
+    "fixed_version": "14.0.6",
+    "fixed_published": "2026-11-12T12:02:26.469Z",
+    "fix_to_advisory_hours": 537.76,
+    "first_affected_version": "1.0.1",
+    "first_affected_published": "2011-01-02T22:10:36.356Z",
+    "first_affected_to_advisory_hours": 139559.62,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-9239-v992-p74f",
+    "package": "tar",
+    "advisory_published": "2026-12-05T00:16:01Z",
+    "ranges": [
+     [
+      "0",
+      "8.0.0"
+     ]
+    ],
+    "fixed_version": "8.0.0",
+    "fixed_published": "2026-11-28T03:49:45.435Z",
+    "fix_to_advisory_hours": 164.44,
+    "first_affected_version": "0.0.1",
+    "first_affected_published": "2011-11-20T07:11:18.109Z",
+    "first_affected_to_advisory_hours": 131849.08,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-f42p-ffpq-jh5c",
+    "package": "@wbce-d9/api",
+    "advisory_published": "2026-12-08T16:13:11Z",
+    "ranges": [
+     [
+      "0",
+      "12.5.11"
+     ]
+    ],
+    "fixed_version": "12.5.11",
+    "fixed_published": "2026-10-14T08:17:21.222Z",
+    "fix_to_advisory_hours": 1327.93,
+    "first_affected_version": "9.26.3",
+    "first_affected_published": "2023-05-26T10:36:22.959Z",
+    "first_affected_to_advisory_hours": 31013.61,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-636h-q6wh-5978",
+    "package": "@wbce-d9/api",
+    "advisory_published": "2026-12-08T18:10:03Z",
+    "ranges": [
+     [
+      "0",
+      "12.6.1"
+     ]
+    ],
+    "fixed_version": "12.6.1",
+    "fixed_published": "2026-10-16T12:11:54.522Z",
+    "fix_to_advisory_hours": 1277.97,
+    "first_affected_version": "9.26.3",
+    "first_affected_published": "2023-05-26T10:36:22.959Z",
+    "first_affected_to_advisory_hours": 31015.56,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-783c-g97w-mq7q",
+    "package": "@wbce-d9/api",
+    "advisory_published": "2026-12-08T23:16:34Z",
+    "ranges": [
+     [
+      "0",
+      "12.5.11"
+     ]
+    ],
+    "fixed_version": "12.5.11",
+    "fixed_published": "2026-10-14T08:17:21.222Z",
+    "fix_to_advisory_hours": 1334.99,
+    "first_affected_version": "9.26.3",
+    "first_affected_published": "2023-05-26T10:36:22.959Z",
+    "first_affected_to_advisory_hours": 31020.67,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-mpqv-hhgh-5rvm",
+    "package": "@wbce-d9/app",
+    "advisory_published": "2026-12-09T22:21:28Z",
+    "ranges": [
+     [
+      "0",
+      "11.3.0"
+     ]
+    ],
+    "fixed_version": "11.3.0",
+    "fixed_published": "2026-10-22T11:10:19.873Z",
+    "fix_to_advisory_hours": 1163.19,
+    "first_affected_version": "9.26.3",
+    "first_affected_published": "2023-05-26T10:36:16.119Z",
+    "first_affected_to_advisory_hours": 31043.75,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-3hmc-phch-vq53",
+    "package": "@wbce-d9/api",
+    "advisory_published": "2026-12-09T22:46:27Z",
+    "ranges": [
+     [
+      "0",
+      "12.7.3"
+     ]
+    ],
+    "fixed_version": "12.7.3",
+    "fixed_published": "2026-10-28T12:54:45.602Z",
+    "fix_to_advisory_hours": 1017.86,
+    "first_affected_version": "9.26.3",
+    "first_affected_published": "2023-05-26T10:36:22.959Z",
+    "first_affected_to_advisory_hours": 31044.17,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-2xp8-p559-r942",
+    "package": "css-what",
+    "advisory_published": "2026-12-10T00:04:17Z",
+    "ranges": [
+     [
+      "2.0.0",
+      "8.1.0"
+     ]
+    ],
+    "fixed_version": "8.1.0",
+    "fixed_published": "2026-12-02T01:40:01.683Z",
+    "fix_to_advisory_hours": 190.4,
+    "first_affected_version": "2.0.0",
+    "first_affected_published": "2015-03-01T13:46:19.791Z",
+    "first_affected_to_advisory_hours": 103234.3,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-qh3v-q696-68m4",
+    "package": "middleware-if-unless",
+    "advisory_published": "2026-12-11T17:59:31Z",
+    "ranges": [
+     [
+      "1.6.0",
+      "1.6.1"
+     ]
+    ],
+    "fixed_version": "1.6.1",
+    "fixed_published": "2026-07-18T08:37:01.441Z",
+    "fix_to_advisory_hours": 3513.37,
+    "first_affected_version": "1.6.0",
+    "first_affected_published": "2026-03-29T14:35:00.637Z",
+    "first_affected_to_advisory_hours": 6171.41,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   },
+   {
+    "id": "GHSA-vj8w-6ggc-jp53",
+    "package": "@wbce-d9/api",
+    "advisory_published": "2026-12-11T23:35:14Z",
+    "ranges": [
+     [
+      "0",
+      "12.9.1"
+     ]
+    ],
+    "fixed_version": "12.9.1",
+    "fixed_published": "2026-11-27T10:55:40.822Z",
+    "fix_to_advisory_hours": 348.66,
+    "first_affected_version": "9.26.3",
+    "first_affected_published": "2023-05-26T10:36:22.959Z",
+    "first_affected_to_advisory_hours": 31092.98,
+    "first_affected_lag_skip": "ancient_affected_range (>180d before advisory)"
+   }
+  ]
+ }
+}
