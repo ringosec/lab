@@ -30,6 +30,20 @@ A solo developer or OSS maintainer should never meet a limit at all.
 | Alerts daily digest | Real-time |
 | Fix PRs: shown as a suggestion in the PR comment | Opened and confirmed by our app |
 | 30 days of history | Full history, evidence pack |
+| 1 webhook (hourly batch), 1 chat channel | Many webhooks, real-time, Jira/Linear/PR connectors |
+
+## Webhooks, events and connectors
+Integrations are where a team starts relying on us, so they are the natural line between free and paid.
+- **Free:** one outgoing webhook and the public event feed (new verdicts on public packages, as a static
+  RSS/JSON feed anyone can poll at no cost to us). Slack/Discord notification for one channel.
+- **Team:** many webhooks, signed and retried, event filters per repo and severity; connectors that act
+  (Jira/Linear issues, GitHub/GitLab PRs, PagerDuty) and the API with higher limits.
+- **Enterprise:** SIEM and data-lake exports (Splunk, Datadog, S3), event history replay, SCIM.
+- **Cost rule:** every event is produced once by the watcher; fan-out to webhooks is a queue, metered per
+  plan. A free webhook is batched hourly; real-time delivery is paid. Failing endpoints back off and are
+  paused, so a broken free integration never costs us retries.
+- **Agents:** the same events are exposed as a pull endpoint and an MCP/CLI adapter, so agents subscribe
+  the same way people do; agent subscriptions count against the same plan limits.
 
 ## Check
 Track the share of free users who ever see a limit message. Most should never see one; if over ~10%

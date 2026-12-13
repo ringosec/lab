@@ -207,7 +207,25 @@ the data only we have.
 **First test, cheap:** rerun the confirm pass (above) with a small open-weight model in Docker,
 using the seed-7 and seed-11 labels as ground truth. The bar: confirm-pass precision within a few
 points of the frontier run, at near-zero cost per verdict. If it holds, the low-budget plan holds.
-Not run yet.
+
+**Result (2026-12-13): fails as is, and shows where the line between program and model goes.**
+`qwen2.5-coder:7b` (Ollama, Apache-2.0) on an M4 Pro, one prompt, no tuning, 56 labelled findings
+(`bench/small-model-confirm.py`, `data/bench/small-model-confirm.json`):
+
+| | Real findings kept | False ones dropped | Precision after |
+|---|---|---|---|
+| Frontier, seed 11 | 24 of 25 | 6 of 6 | 0.96 |
+| 7B model, seed 11 | 12 of 25 | 5 of 6 | 0.92 |
+| 7B model, seed 7 | 10 of 14 | 11 of 11 | 1.00 |
+
+- **Cost:** $0, 13 minutes for all 56, 3.5 to 6 seconds per finding.
+- **It filters noise well** (16 of 17 false findings dropped), so precision is in range.
+- **It drops too many real ones:** 17 of 39, against the frontier's 1 of 25. Recall is the bar it misses.
+- **14 of the 17 drops are path traversal**, with reasons like "path.resolve prevents traversal".
+  That is wrong, and it is exactly the kind of fact a program settles: is there a root check
+  between the tool argument and the write? So the fix is to move that question into the program
+  and give the model only what a program cannot decide. Then rerun, and try a larger open model
+  (14B to 32B) before calling it.
 
 ## Against Wiz, Snyk and SonarQube: what Ringo can do better (2026-12-13)
 They have years, teams and distribution. We do not fight them on what they already do well:
