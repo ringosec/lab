@@ -18,12 +18,13 @@ which stay open. Self-serve and agent-served only; 30–40% below incumbents; at
 | Evidence pack for auditors (SOC 2, ISO) | Accuracy ledger | Replaces manual audit prep |
 | Verdict API / feed | All of them | For platforms that gate agents and need a verdict per package or server |
 
-## How we price: not per seat
+## How we price: monthly, not per seat
+The goal is recurring monthly revenue. The default plan is a monthly subscription; everything else is an add-on.
 Seats break when agents write the code; an agent is not a seat, and seat pricing taxes the customer for
 using agents. We price by what is protected and what is fixed:
 - **Teams:** per active repo per month, card checkout, no call. Target: 30–40% below what the same team
   would pay Snyk or Socket per developer.
-- **Outcome option:** per issue closed (PR merged and fix confirmed), with a monthly cap, so the bill only
+- **Outcome option (later, add-on):** per issue closed (PR merged and fix confirmed), with a monthly cap, so the bill only
   grows when we delivered.
 - **Platforms:** usage-based API, priced per 1,000 verdicts, key issued on signup.
 - **Enterprise:** only when one comes to us; same product, plus contract terms.
@@ -40,3 +41,8 @@ have alerted you on day 0") and a checkout link. Agents pass it to their human; 
 ## What must be measured before prices are set
 Free-to-paid conversion, the cost per repo per month (compute.md), and how many quiet-fix alerts a typical
 repo would get a month. If that last number is near zero, the head-start feature can't carry a price.
+
+## What keeps people paying every month
+A monthly bill survives only if every month shows value. Each customer gets a monthly report: alerts
+received before the advisory, issues closed, hours saved, false alarms. If a month shows nothing, they cancel,
+so the number of useful alerts per repo per month is the one to measure first.
