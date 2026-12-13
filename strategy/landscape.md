@@ -107,3 +107,16 @@ inside a bundle, and keeps it up for 6 months. Checked each landscape tick.
   sparse-cloned and only the 386 sampled skill directories were fetched. Nothing from it was executed. Engine: eslint-plugin-mcp-sdk-security 2.2.0, `eslint.config.mjs`; a canary on a known-positive file still reports (`bench/canary.mjs`).
 - **MCPZoo is skipped.** The paper names the 10 CVEs (Appendix D) but not the 38 servers, and the 100 hand-checked alerts are not released;
   the only public artifact is a query web interface. Recall per CVE cannot be computed on the same servers.
+
+## Supply-chain scanners, Dec 2026 (search snippets, verify before quoting)
+- **Koi:** behavioral detection found PhantomRaven (126 npm packages, Oct 2025) while live.
+  Acquired by Palo Alto Networks (announced 2026-02-17, reported ~$400M). koi.ai blog, SC World, Globes.
+- **Socket:** own code analysis, free install firewall (npm/pip/cargo), from ~$25/dev.
+- **Snyk:** Evo dependency firewall (preview). **Endor:** reachability + package firewall with cooldown.
+- **Mend:** own campaign research (PhantomRaven wave 5). **JFrog Curation:** proxy blocking.
+- **Phylum:** tech assets bought by Veracode (2025-01). **Stacklok/Trusty:** trust scores, no acquisition found.
+- **Lava Security:** not found by name in this pass; ask Ofri for the URL.
+
+**What this means for Ringo:** malicious-package detection is crowded and already worth ~$400M to a
+buyer, so for us it is table stakes, not the edge. Not yet checked: whether anyone flags quiet security
+fixes before advisories, or publishes precision. Those, plus grouped fix PRs and price, stay our bet.
