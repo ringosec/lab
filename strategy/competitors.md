@@ -55,3 +55,21 @@ Honorable mentions: Pluto ($42M, MCP scanner + verified catalog), AIR ($50M), Je
 - Search tool results were often secondary (aggregators, dev.to). Primary pages fetched: Docker blog, Cisco IDE scanner blog, Help Net Security (SkillSpector), SiliconANGLE (Manifold), Snyk agent-scan README, JFrog blog, TheAIInsider (AIR), Forkast (JetStream). Pluto figures from search summary of TechCrunch/TNW, not opened.
 - "Invariant acquired by Snyk June 2025" and "Invariant wound down hosted ops Jan 2026" come from search-result summaries, not verified.
 - Endor, Semgrep, Wiz, Prompt Security, Pillar, Golf, Acuvity, Lasso, Zenity, Noma, Operant: searched, no MCP-server/skill vulnerability scanning launch found in the window; absence of evidence, not confirmation. Worth one targeted pass on each vendor's blog.
+
+## LLM security-review baseline (seed 11)
+
+A plain LLM review (one Claude session, grep/sed over the unpacked source, nothing executed) of 20 of the 200 seed-11 packages: the 8 that carry hand-verified verdicts plus 12 others. Details: `data/bench/llm-review-seed11.json`. Caveat: the 20 are not a random draw, and all 25 verdict TPs sit in the 8 verdict packages, so recall is measured only there.
+
+| | Ringo (seed 11) | LLM review |
+|---|---|---|
+| Findings | 31 | 20 |
+| Verdict TPs matched | 25 | 19 of 25 (recall 0.76) |
+| Verdict FPs matched | 6 | 0 (all 6 correctly not reported) |
+| Precision vs verdicts | 0.81 strict | 13 of 13 matched findings are TPs |
+| New (not in verdicts) | n/a | 7; 5 hand-checked, all real; 2 unchecked |
+| Strict, new-unchecked counted wrong | 0.81 | 0.90 (18/20) |
+| Wall clock | seconds for 200 pkgs | ~3 min of tool time for 20 pkgs |
+| Tokens | 0 | about 75k new input, 12k output, 0.9M cached re-read (estimate) |
+| Cost | ~0 | about $0.75, $0.04 per package (estimate, assumed rates) |
+
+Reading: on the packages where Ringo has verdicts the LLM matches its recall minus 6 lines (it merged open-finding-s1 sinks and judged the open-finding-s2 0.0.0.0 bind as OAuth-protected hosted), rejects all 6 Ringo false positives, and finds real issues Ringo missed: arbitrary recursive delete via `output_dir` in open-finding-s1 (533), an unauthenticated all-interface HTTP transport with wildcard CORS in `@upstash/redis-mcp`, an unrooted file read in iep-tracker-compare, an unrooted write in shutterbox. Ringo's edge is cost and scale: 200 packages in seconds for free, deterministic; the LLM's is precision and reach into packages Ringo skipped (`@upstash/redis-mcp` had 0 files scanned). Not measured: LLM run-to-run variance (one run), and the 180 packages it did not read. Treat the comparison as indicative, n=1 run, 20 packages.
