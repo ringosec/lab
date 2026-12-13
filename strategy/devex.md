@@ -60,3 +60,8 @@ The CLI is `ringosec`. One verdict engine, many surfaces, each a thin adapter ov
   diagnostics via SARIF/LSP, package-manager install hooks, agent tool (MCP today, whatever comes next).
 Order: CLI and static files first (cost $0), then GitHub Action, then webhooks, then SDKs. A surface
 ships only when its adapter is generated from the schema, so each new one is days, not weeks.
+
+## Naming (Ofri, 2026-12-13)
+Every package lives under the `@ringosec` scope: `@ringosec/cli` (installs the `ringosec` binary),
+`@ringosec/sdk`, `@ringosec/github-action`, `@ringosec/rules-*`, and so on. Registries without
+scopes use the same prefix: `ringosec-<name>` on crates.io and PyPI, `ringosec/<name>` on GitHub.
