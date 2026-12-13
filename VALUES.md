@@ -66,10 +66,10 @@ anyway (request counts, installs, issued keys), never from who the user is (rule
 | Revenue | MRR, paying teams, free→paid conversion | Stripe. Not yet |
 | A Velocity | intent→shipped lead time; PRs merged per week; median PR open→merge | git + `gh`. Not yet scripted |
 | B PLG | seconds from zero to first verdict, no signup | CI smoke test. Not yet |
-| C Data | servers × versions with a verdict; tick freshness (hours) | `data/` row counts |
+| C Data | servers × versions with a verdict; tick freshness (hours) | `node scoreboard.mjs` |
 | D Channels | channels live (npm, PyPI, crates, Go, GHA, CI, MCP, CLI, API); days to add one | release log |
 | E Dogfood | Interlace PRs merged that ringosec needed | `gh` search |
-| 1–3 Trust | strict precision per rule on ≥20 hand-verified findings | `check-precision.mjs` |
+| 1–3 Trust | strict precision per rule on ≥20 hand-verified findings | `check-precision.mjs`, trend in `node scoreboard.mjs` |
 | 5 No telemetry | user-identifying fields collected (must stay 0) | data contract review |
 
 Kill criteria (from the plan; rechecked every loop tick):
