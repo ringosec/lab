@@ -142,6 +142,19 @@ start a question, never settle one.
    software industry (untrusted input, code you did not write, noise, slow fixes). A new problem
    tied to one technology can vanish when the industry turns, taking the product with it. Test for
    any new area: was it a problem ten years ago, and will it be one in ten?
+12. **Allocate tokens like capital, distribute value to scale intelligence.** Puzzle-solving is
+   being commoditized; the leverage now is spending compute where it creates the most value and
+   getting that value to where it is used. In our area of focus this means:
+   - **Spend:** deterministic checks run on everything because they are almost free. A model spends
+     tokens only where the checks flag risk, and only on packages people actually install. Every
+     token buys a verdict, a fix or a measurement; a token that buys none of those is waste.
+   - **Measure the spend:** cost per verdict and cost per merged fix are tracked like capital
+     returns, and the spend goes where they are lowest (compute.md, north-star.md).
+   - **Distribute:** a verdict nobody sees is worth nothing. One verdict, delivered everywhere
+     engineers and agents already are (CLI, hook, Action, webhook, agent instructions), at zero
+     marginal cost for free users.
+   - **Compound:** each stronger model makes every token buy more, so the work is built to swap in
+     the next model and pass the saving on as lower prices.
 
 ## How we know (every value is measured)
 
