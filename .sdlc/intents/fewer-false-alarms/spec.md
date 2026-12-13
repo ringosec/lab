@@ -46,3 +46,14 @@ Intent: [`intent.md`](./intent.md). **Status:** accepted (2026-12-13).
 ## Out of scope
 Python servers, guards more than one call deep, and checking whether an env-configured base URL
 is itself safe.
+
+## Build notes (2026-12-13)
+
+- **R3 needs no code; the seed-7 verdict was wrong.** open-finding-s8 `tools.js:2654` is the `replay`
+  branch, guarded only by `if (!name) throw`; the `/^[\w-]+$/` check is in the `record` branch above
+  it. `name = "../../x"` reaches `readFile(join(FIXTURES_DIR, ...))`, so the finding is real. The rule
+  already treats an anchored regex `.test` as a check (existing test, `no-path-traversal-in-tool.test.ts`).
+  The verdict file is left as the reviewer wrote it; the drop check counts it as kept.
+- **Measured on seed 7 with the built plugin:** 14/14 true positives kept, 9/11 false positives
+  dropped (open-finding-s3 x2, darkradar, domshell, screencast x5). Kept: census-geocode (skipped as ambiguous
+  in R1) and open-finding-s8:2654 (above).
