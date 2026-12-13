@@ -138,3 +138,15 @@ Same 20 packages, ground truth 30 items (25 Ringo TPs + 5 re-checked-real LLM-on
 The confirm pass kept 24 of 25 TPs and rejected all 6 FPs (30 of 31 agree with labels; it lost open-finding-s2 server.mjs:244, a judgment call). The extend pass added 2 ground-truth finds and 5 unchecked ones, all in one package. Rates: $3.75/M input, $15/M output, $0.30/M cached; token counts are estimates, no counter.
 
 The pair is a little better than either alone on recall, but the LLM keeps the best precision and the gain is one or two findings; the extend pass cannot reach packages Ringo does not flag. Indicative only: one run, 20 packages, non-random sample, and the reviewer read the LLM baseline before the extend pass.
+
+## What we charge for (Ofri, 2026-12-13)
+The lint rules are free and stay free, so they are never what we sell. They are our cheapest way to
+produce findings, nothing more. We charge for three things no one else outside the org does better:
+
+| Paid value | What it means | How we measure it |
+|---|---|---|
+| **Quality of data** | Verified verdicts (rules + model + human spot-check), published precision, per-version history | Precision and recall per rule on a fixed ground-truth set; share of verdicts confirmed |
+| **Pace** | Time from a new package version or advisory to a verdict in the customer's hands | Median hours from publish to verdict; from advisory to affected-org alert |
+| **Mitigation** | The org fixes it faster than with any other tool: exact file:line, a patch or safe version, a PR | Median time from alert to fix merged at the customer; share of alerts with a ready fix |
+
+Test for any paid feature: does it raise one of these three numbers? If not, it belongs in the free layer.
