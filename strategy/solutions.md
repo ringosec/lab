@@ -1,4 +1,4 @@
-# What Ringo does (Ofri, 2026-12-13)
+# Possible jobs for Ringo (Ofri, 2026-12-13): options being explored, not decided
 
 For proven problems (third-party code, the fix-to-advisory gap, untrusted input reaching dangerous
 code), into the agentic era. Not new, unproven problems.
