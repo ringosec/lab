@@ -54,6 +54,13 @@ E. **We dogfood Interlace OSS.** The verdict engine is our open ESLint security 
    expect it to be copied. The registry-wide, per-version history of tool definitions, findings
    and drift grows with every tick, but it is a product of shipping fast, not a wall to hide
    behind. Nothing is justified by "no one else can do this".
+   We have fewer people, less money and a smaller AI budget than anyone we compete with. Building
+   in the open is how we get more of all three: contributors and agents write rules, users re-run
+   our checks, and everyone can watch how fast we ship. The scarce resource we manage is tokens,
+   so we measure how well we spend them (cost per shipped intent, per verified verdict).
+   **Open-security risks, handled on purpose:** a finding in someone else's server is disclosed
+   to its maintainer before it is public; detection rules are open, the per-server verdict feed
+   and history follow their own license; we assume attackers read our rules and ship faster.
 9. **A milestone is done when it is public.** A number in a private file does not count.
 
 ## How we know (every value is measured)
@@ -68,6 +75,8 @@ anyway (request counts, installs, issued keys), never from who the user is (rule
 | Free-tier adoption | weekly verdict requests; weekly distinct API keys; npm + Action installs | CDN/API counts, npm, GitHub. Not yet |
 | Revenue | MRR, paying teams, free→paid conversion | Stripe. Not yet |
 | A Velocity | intent→shipped lead time; PRs merged per week; median PR open→merge | git + `gh`. Not yet scripted |
+| A Token allocation | AI spend per shipped intent; AI spend per verified verdict; precision gained per $ | usage logs + `check-precision.mjs`. Not yet |
+| A Open leverage | outside contributors and agent-written rules merged per month; forks; re-runs of our checks by others | `gh`, npm. Not yet |
 | B PLG | seconds from zero to first verdict, no signup | CI smoke test. Not yet |
 | C Data | servers × versions with a verdict; tick freshness (hours) | `node scoreboard.mjs` |
 | D Channels | channels live (npm, PyPI, crates, Go, GHA, CI, MCP, CLI, API); days to add one | release log |
