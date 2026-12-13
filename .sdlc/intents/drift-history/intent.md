@@ -1,6 +1,6 @@
 # Intent — registry-wide tool drift history
 
-**Status:** review · **Opened:** 2026-12-09 · **Owner:** `@ofri-peretz`
+**Status:** superseded by [registry-history](../registry-history/intent.md) (parse-only, 2026-12-13) · **Opened:** 2026-12-09 · **Owner:** `@ofri-peretz`
 
 ## What is wanted
 An append-only, public, per-version record of every tracked MCP server's tool definitions (name,

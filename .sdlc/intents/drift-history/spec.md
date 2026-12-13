@@ -1,6 +1,6 @@
 # Design — registry-wide tool drift history
 
-Intent: [`intent.md`](./intent.md). **Status:** draft.
+Intent: [`intent.md`](./intent.md). **Status:** superseded by [registry-history](../registry-history/spec.md).
 
 ## Requirements
 - R1: Two evidence layers. Layer A, free: the MCP Registry's own per-publish history (334,874

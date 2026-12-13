@@ -1,6 +1,6 @@
 # Design — registry-wide MCP history, parse-only, daily
 
-Intent: [`intent.md`](./intent.md). **Status:** draft, awaiting Ofri's acceptance.
+Intent: [`intent.md`](./intent.md). **Status:** accepted by Ofri 2026-12-13.
 
 ## Design
 - **Shape:** one script `history.mjs` (list → fetch → parse → write), one `drift.mjs`, one workflow
