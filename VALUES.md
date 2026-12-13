@@ -125,6 +125,11 @@ E. **We dogfood Interlace OSS.** The verdict engine is our open ESLint security 
    competitor for the same job and still keep a gross margin of at least 80%, measured from what
    each verdict costs us to make. Cost per verdict must fall every quarter; the price follows it
    down. A price we can only hold by losing money breaks this value.
+**Timeless need, whoever the caller (Ofri, 2026-12-13).** We serve a need that holds whether people
+or agents use us three years from now. Revenue never depends on someone visiting our site: every
+paid thing must still earn when its only caller is an agent. Lessons behind it:
+strategy/open-core-lessons.md.
+
 11. **We bet on proven problems.** We build only for problems that have survived every turn of the
    software industry (untrusted input, code you did not write, noise, slow fixes). A new problem
    tied to one technology can vanish when the industry turns, taking the product with it. Test for
