@@ -125,6 +125,10 @@ E. **We dogfood Interlace OSS.** The verdict engine is our open ESLint security 
    competitor for the same job and still keep a gross margin of at least 80%, measured from what
    each verdict costs us to make. Cost per verdict must fall every quarter; the price follows it
    down. A price we can only hold by losing money breaks this value.
+11. **We bet on proven problems.** We build only for problems that have survived every turn of the
+   software industry (untrusted input, code you did not write, noise, slow fixes). A new problem
+   tied to one technology can vanish when the industry turns, taking the product with it. Test for
+   any new area: was it a problem ten years ago, and will it be one in ten?
 
 ## How we know (every value is measured)
 
@@ -147,6 +151,7 @@ anyway (request counts, installs, issued keys), never from who the user is (rule
 | E Dogfood | Interlace PRs merged that ringosec needed | `gh` search |
 | 1–3 Trust | strict precision per rule on ≥20 hand-verified findings | `check-precision.mjs`, trend in `node scoreboard.mjs` |
 | 5 No telemetry | user-identifying fields collected (must stay 0) | data contract review |
+| 11 Proven problems | share of rules mapped to a CWE that predates 2015 (target 100%) | rule metadata. Not yet |
 
 Kill criteria (from the plan; rechecked every loop tick):
 - Strict precision of 50% or more cannot be reached on 20+ hand-verified findings.
