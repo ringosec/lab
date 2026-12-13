@@ -152,3 +152,23 @@ so rules alone are never what we sell. Rules are only the cheapest way to produc
 | **Mitigation** | The org fixes it faster than with any other tool: exact file:line, a patch or safe version, a PR | Median time from alert to fix merged at the customer; share of alerts with a ready fix |
 
 Test for any paid feature: does it raise one of these three numbers? If not, it belongs in the free layer.
+
+## Revealing is one job; speed of data is the moat (Ofri, 2026-12-13)
+Ringo helps orgs **solve** security issues. Revealing them is one part of that, done by open-source
+engines Ringo builds itself (not borrowed ones). The engines are open, so they are not the moat.
+**The speed of the data is.**
+
+Speed here means the time from an event to a verified, usable answer in the org's hands:
+- a new package version is published → verdict;
+- an advisory or exploit goes public → every affected org is told, with the file:line and a fix.
+
+Why it is hard to copy, and what each part needs:
+| Part | Why a rival cannot just match it | What we must build |
+|---|---|---|
+| Always-on pipeline | Speed needs every version checked as it lands, not on request | Registry watch (the daily history cron is step one) moving to minutes |
+| Cost per verdict near $0 | Re-checking everything on every release only pays at our cost | Rules first, model only to confirm (the pair test) |
+| Data already in hand | Knowing which orgs use what lets us alert in minutes, not after a rescan | Per-version history plus what each customer depends on |
+| Measured, published | A speed claim with no number is a slogan | Publish median publish-to-verdict and advisory-to-alert hours |
+
+The number to watch: **median hours from publish (or advisory) to verdict.** Not measured yet.
+Next: record it on the daily history run, then tighten the cron until it falls.
