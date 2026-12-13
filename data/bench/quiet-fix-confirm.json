@@ -1,0 +1,557 @@
+{
+ "method": [
+  "Confirm pass over releases the rules flagged at threshold 4 (50 train, 33 test). Model: qwen2.5-coder:7b via local ollama (no API key in the environment), temperature 0, seed 7. Input: cached diff counts, categories touched, release notes and changelog lines, fenced as untrusted data. Question: does this release fix a security vulnerability; yes/no/unsure plus a one-line reason.",
+  "One prompt, written once; no iteration. Cutoff chosen on train: keep 'yes' only (yes-or-unsure was a tie on F1, 0.605 vs 0.602). Test scored once.",
+  "Cost: $0 in API spend; local run, 63993 prompt tokens, 2296 output tokens, 182s wall."
+ ],
+ "summary": {
+  "rules_only_test": {
+   "precision": 0.4545,
+   "recall": 0.375,
+   "median_lead_hours": 466.81,
+   "tp": 15,
+   "fp": 18
+  },
+  "rules_plus_model_test": {
+   "kept": 22,
+   "tp": 12,
+   "fp": 10,
+   "precision": 0.5454545454545454,
+   "recall": 0.3,
+   "median_lead_hours": 472.825
+  },
+  "rules_plus_model_train": {
+   "kept": 30,
+   "tp": 22,
+   "fp": 8,
+   "precision": 0.7333333333333333,
+   "recall": 0.5116279069767442,
+   "median_lead_hours": 559.715
+  },
+  "rules_only_train": {
+   "precision": 0.56,
+   "recall": 0.6512,
+   "tp": 28,
+   "fp": 22
+  },
+  "cutoff": "yes only",
+  "alt_yes_or_unsure_test": {
+   "kept": 24,
+   "tp": 13,
+   "fp": 11,
+   "precision": 0.5416666666666666,
+   "recall": 0.325,
+   "median_lead_hours": 466.81
+  },
+  "cost": {
+   "api_usd": 0,
+   "seconds": 182
+  }
+ },
+ "train": {
+  "results": {
+   "vm2@3.11.7": {
+    "label": "positive",
+    "lead_hours": 905.15,
+    "answer": "yes",
+    "reason": "The release notes mention multiple security fixes, including bypasses of host-Promise rejection sanitizers, nesting guards, sandbox escapes, and more, which are all security vulnerabilities."
+   },
+   "vm2@3.11.8": {
+    "label": "positive",
+    "lead_hours": 938.63,
+    "answer": "yes",
+    "reason": "The release notes explicitly list multiple security fixes, including GHSA-3vgf-8m4q-q4qr, GHSA-88hf-g992-jg85, GHSA-f8gf-w286-fmq2, GHSA-gjq8-xm47-88rc, GHSA-r273-hxvj-fxhp, and GHSA-x965-fc75-jpqh."
+   },
+   "vm2@3.10.1": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "fix: Promise callback sanitization bypass vulnerability"
+   },
+   "vm2@3.12.0": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "The release notes do not mention any security vulnerabilities."
+   },
+   "tinypool@2.1.1": {
+    "label": "positive",
+    "lead_hours": 1040.4,
+    "answer": "yes",
+    "reason": "The release notes explicitly mention a security fix for prototype pollution."
+   },
+   "simple-git@4.0.0": {
+    "label": "positive",
+    "lead_hours": 253.16,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "simple-git@3.33.0": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "The release notes mention enhancing `git -c` checks in the `unsafe` plugin, which could potentially fix a security vulnerability related to unsafe deserialization or command injection."
+   },
+   "music-metadata@11.16.0": {
+    "label": "positive",
+    "lead_hours": 387.48,
+    "answer": "yes",
+    "reason": "fix(mp4): validate atom sizes before payload allocation @Borewit (#2746)"
+   },
+   "@angular/router@22.2.1": {
+    "label": "positive",
+    "lead_hours": 475.99,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "@angular/router@22.3.3": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "re2js@2.8.7": {
+    "label": "positive",
+    "lead_hours": 265.81,
+    "answer": "yes",
+    "reason": "Small security fixes by @le0pard in https://github.com/le0pard/re2js/pull/60"
+   },
+   "hono@4.13.16": {
+    "label": "positive",
+    "lead_hours": 284.31,
+    "answer": "yes",
+    "reason": "The release notes explicitly list multiple security fixes, including issues related to path traversal, regex handling, form validation, HTML injection, and CSRF protection."
+   },
+   "hono@4.12.6": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "fix(accept): replace regex split to mitigate ReDoS"
+   },
+   "@openeudi/openid4vp@0.8.1": {
+    "label": "positive",
+    "lead_hours": 3193.8,
+    "answer": "yes",
+    "reason": "fix(trust): require cryptographic closure to anchor, not Subject-DN equality (GHSA-4c2f-96cf-f5fc)"
+   },
+   "@openeudi/openid4vp@0.11.1": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "unsure",
+    "reason": "no security-related changes mentioned"
+   },
+   "vite-plus@1.5.1": {
+    "label": "positive",
+    "lead_hours": 515.58,
+    "answer": "yes",
+    "reason": "Security: Vite+ verifies the pnpm that it downloads for its own setup against a hash in the CLI, and checks a downloaded pnpm, Yarn 2+, or bun against the integrity hash in the project's `packageManag"
+   },
+   "vite-plus@1.6.0": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "middleware-if-unless@1.6.1": {
+    "label": "positive",
+    "lead_hours": 3513.37,
+    "answer": "yes",
+    "reason": "security fix"
+   },
+   "middleware-if-unless@1.6.3": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "Security release for GHSA-66vh-5784-8983. All users should upgrade. 1.6.2 is superseded: it still allowed an unless() bypass and could block unrelated requests."
+   },
+   "undici@7.29.1": {
+    "label": "positive",
+    "lead_hours": 603.85,
+    "answer": "yes",
+    "reason": "security fixes"
+   },
+   "undici@7.30.1": {
+    "label": "positive",
+    "lead_hours": 292.73,
+    "answer": "yes",
+    "reason": "security fixes"
+   },
+   "undici@8.13.0": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "@nestjs/microservices@11.2.4": {
+    "label": "positive",
+    "lead_hours": 365.66,
+    "answer": "unsure",
+    "reason": "the text does not explicitly mention a security vulnerability, but it involves changes to handling patterns and middleware, which could potentially impact security"
+   },
+   "@modelcontextprotocol/sdk@1.32.0": {
+    "label": "positive",
+    "lead_hours": 432.9,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "msgpack5@6.1.0": {
+    "label": "positive",
+    "lead_hours": 294.73,
+    "answer": "yes",
+    "reason": "The release notes explicitly list multiple security fixes related to handling malformed and adversarial MessagePack input, which indicates that this release addresses security vulnerabilities."
+   },
+   "@apostrophecms/form@1.5.5": {
+    "label": "positive",
+    "lead_hours": 478.68,
+    "answer": "yes",
+    "reason": "The release notes mention fixes for security vulnerabilities related to CAPTCHA token handling and file upload limits."
+   },
+   "@apostrophecms/form@1.5.7": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "The release notes explicitly mention a security fix related to prototype pollution."
+   },
+   "@apostrophecms/form@1.5.4": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "The release notes explicitly mention a security fix related to file attachments and form submissions."
+   },
+   "seroval@1.7.0": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "i18next@26.3.4": {
+    "label": "positive",
+    "lead_hours": 3518.48,
+    "answer": "yes",
+    "reason": "The release notes explicitly mention a security fix related to a potential DoS vulnerability in the `deepExtend` function."
+   },
+   "minimatch@11.0.7": {
+    "label": "positive",
+    "lead_hours": 498.94,
+    "answer": "yes",
+    "reason": "Fixes GHSA-cf2h-pxjq-68xw: https://github.com/isaacs/minimatch/security/advisories/GHSA-cf2h-pxjq-68xw"
+   },
+   "@orpc/zod@1.14.10": {
+    "label": "positive",
+    "lead_hours": 1730.1,
+    "answer": "yes",
+    "reason": "Prevent prototype injection in smart coercion"
+   },
+   "@payloadcms/plugin-stripe@3.90.0": {
+    "label": "positive",
+    "lead_hours": 433.83,
+    "answer": "yes",
+    "reason": "The release notes mention 'Stricter validation for SVG and XML uploads' and 'Client uploads hardened across all adapters', which could potentially fix security vulnerabilities related to file uploads "
+   },
+   "@backstage/plugin-techdocs-node@1.15.4": {
+    "label": "positive",
+    "lead_hours": 968.03,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "@backstage/plugin-techdocs-node@1.14.2": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "unsure",
+    "reason": "The release notes mention 'Some security fixes' but do not specify which vulnerabilities are addressed."
+   },
+   "nuxt@4.7.1": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "serialize-javascript@7.1.3": {
+    "label": "positive",
+    "lead_hours": 24.75,
+    "answer": "yes",
+    "reason": "The release notes mention a fix for serialization of Dates with expanded ISO years, which could potentially be related to a security vulnerability."
+   },
+   "serialize-javascript@7.1.4": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "The release notes do not indicate any security fixes. The changes are related to method serialization and adding a security policy, but do not mention any vulnerabilities."
+   },
+   "serialize-javascript@7.1.1": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "The release notes mention a fix for an XSS bypass vulnerability."
+   },
+   "@hono/node-server@2.1.3": {
+    "label": "positive",
+    "lead_hours": 710.91,
+    "answer": "yes",
+    "reason": "Security fixes"
+   },
+   "@hono/node-server@2.1.6": {
+    "label": "positive",
+    "lead_hours": 251.1,
+    "answer": "yes",
+    "reason": "The release notes explicitly mention fixes for security issues, including backslash in the request path bypassing path-based access control and WebSocket upgrade request-target bypassing Origin checks"
+   },
+   "fast-xml-parser@5.12.0": {
+    "label": "positive",
+    "lead_hours": 176.91,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "fast-xml-parser@5.7.3": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "fast-xml-parser@5.5.12": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "performance improvement"
+   },
+   "@imrrd/powershell-mcp@0.5.3": {
+    "label": "positive",
+    "lead_hours": 2139.35,
+    "answer": "yes",
+    "reason": "security fix"
+   },
+   "@zereight/mcp-gitlab@3.1.1": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "The release notes mention a fix for a command injection vulnerability in the `cross-spawn` package."
+   },
+   "@sync-in/server@2.4.0": {
+    "label": "positive",
+    "lead_hours": 2200.18,
+    "answer": "yes",
+    "reason": "The release notes mention fixes for vulnerabilities related to 2FA enforcement for API tokens, protection against repeated TOTP attempts, safer synchronization filters, more reliable synchronization u"
+   },
+   "@sync-in/server@2.6.4": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "@sync-in/server@2.4.3": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "@sync-in/server@2.5.2": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   }
+  }
+ },
+ "test": {
+  "results": {
+   "@grpc/grpc-js@1.13.6": {
+    "label": "positive",
+    "lead_hours": 307.81,
+    "answer": "yes",
+    "reason": "Fix a bug that caused clients to automatically transmit excessive error details to clients by default"
+   },
+   "@grpc/grpc-js@1.13.7": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "Address remaining instances of [advisory GHSA-f596-whhp-79r4]"
+   },
+   "@grpc/grpc-js@1.14.6": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "Address remaining instances of [advisory GHSA-f596-whhp-79r4]"
+   },
+   "dd-trace@5.131.1": {
+    "label": "positive",
+    "lead_hours": 466.81,
+    "answer": "yes",
+    "reason": "GHSA-x94g-w73q-hpcw"
+   },
+   "@nuxt/vite-builder@4.6.3": {
+    "label": "positive",
+    "lead_hours": 93.88,
+    "answer": "yes",
+    "reason": "The release notes explicitly mention security fixes related to file reading, dev server access, and handling request paths."
+   },
+   "knowns@0.30.0": {
+    "label": "positive",
+    "lead_hours": 968.6,
+    "answer": "yes",
+    "reason": "The release notes explicitly mention addressing 8 security vulnerabilities, including critical issues related to remote code execution and permission escalation."
+   },
+   "fastify@5.12.2": {
+    "label": "positive",
+    "lead_hours": 639.41,
+    "answer": "yes",
+    "reason": "The release notes explicitly mention fixes for security advisories."
+   },
+   "fast-jwt@6.3.8": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "The release notes mention a dependency bump and a fix for an empty HMAC secret, but do not indicate a security vulnerability."
+   },
+   "fast-jwt@6.3.6": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "The release notes do not indicate any security vulnerabilities. The changes are primarily dependency updates and a documentation addition."
+   },
+   "sanitize-html@2.18.1": {
+    "label": "positive",
+    "lead_hours": 166.82,
+    "answer": "unsure",
+    "reason": "no relevant security terms"
+   },
+   "sanitize-html@2.17.1": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "unsure",
+    "reason": "no relevant security terms"
+   },
+   "astro@7.3.2": {
+    "label": "positive",
+    "lead_hours": 1056.59,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "astro@7.3.7": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "node-opcua@2.185.0": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "@nuxt/nitro-server@4.6.4": {
+    "label": "positive",
+    "lead_hours": 262.75,
+    "answer": "yes",
+    "reason": "The release notes explicitly state that it fixes security advisories in Nuxt and Nitro."
+   },
+   "@nuxt/nitro-server@3.21.7": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "The release notes explicitly state that it is a security hotfix release and mentions several fixes related to security vulnerabilities, such as preventing sibling-directory traversal and validating pr"
+   },
+   "@nuxt/nitro-server@3.21.0": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "@angular/platform-server@19.2.18": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "sanitize sensitive attributes on SVG script elements"
+   },
+   "axios@1.20.0": {
+    "label": "positive",
+    "lead_hours": 846.72,
+    "answer": "yes",
+    "reason": "Runtime Option Handling: Hardened behavioral configuration reads against shared and foreign prototype pollution and normalized unsafe interceptor replacement objects."
+   },
+   "axios@1.14.0": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "axios@1.21.1": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "The release notes mention a security fix for CVE-2026-116689 related to the `follow-redirects` package."
+   },
+   "@payloadcms/storage-s3@3.90.0": {
+    "label": "positive",
+    "lead_hours": 462.14,
+    "answer": "yes",
+    "reason": "The release notes mention 'Stricter validation for SVG and XML uploads' and 'Client uploads hardened across all adapters', which could potentially fix security vulnerabilities related to file uploads "
+   },
+   "@payloadcms/storage-s3@3.85.0": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "handlebars@4.7.10": {
+    "label": "positive",
+    "lead_hours": 67.25,
+    "answer": "yes",
+    "reason": "security: Sanitize the source map URL when minifying - f37c599"
+   },
+   "@apostrophecms/import-export@3.7.0": {
+    "label": "positive",
+    "lead_hours": 478.84,
+    "answer": "yes",
+    "reason": "The release notes mention that `apos.http.bigUploadMiddleware()` now requires a logged-in user by default and has been hardened, addressing security vulnerabilities (CWE-400, CWE-306, CWE-770, GHSA-86"
+   },
+   "@apostrophecms/import-export@3.7.2": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "The release notes mention fixes for vulnerabilities related to exporting and importing documents, specifically addressing issues with `viewPermission` and `_id` matching, which are security concerns."
+   },
+   "@sveltejs/kit@3.1.1": {
+    "label": "positive",
+    "lead_hours": 423.17,
+    "answer": "no",
+    "reason": "unsure"
+   },
+   "react-router@7.18.6": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "The release notes mention hardening RSC CSRF codepaths, which could indicate a security fix."
+   },
+   "glob@14.0.6": {
+    "label": "positive",
+    "lead_hours": 537.76,
+    "answer": "yes",
+    "reason": "Fixes GHSA-qxr8-q827-836c"
+   },
+   "@vendure/core@3.6.5": {
+    "label": "positive",
+    "lead_hours": 1876.73,
+    "answer": "yes",
+    "reason": "The release notes explicitly mention three security advisories fixed in this release."
+   },
+   "@vendure/core@3.8.1": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "The release notes mention fixes for three reported vulnerabilities, including a high severity vulnerability related to credentials in Admin API job data."
+   },
+   "@vendure/core@3.7.4": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "The release notes explicitly mention fixes for two reported vulnerabilities, one of which is a high-severity API key privilege escalation vulnerability."
+   },
+   "@deepstream/server@10.2.3": {
+    "label": "negative",
+    "lead_hours": null,
+    "answer": "yes",
+    "reason": "Fix bulk message vulnerability"
+   }
+  }
+ }
+}
