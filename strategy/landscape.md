@@ -32,3 +32,16 @@ anchors to beat, per buyer: developer seats under Socket/Snyk's $25/dev/month (o
 open plugin is the seat product); the verdict feed priced per server or per query, well under a
 platform's cost to build it; enterprise evidence packs well under Endor Labs' ~$34.7k median.
 Prices are set from measured cost per verdict, and the margin is on the scoreboard.
+
+## Belief: incumbents cannot out-bleed our price (Ofri, 2026-12-13)
+
+Bigger competitors can lose money to undercut us, but not for long: their costs (sales teams,
+platform overhead) don't fall, and ours are structurally low.
+
+**The counter-case we watch:** subsidy by bundling is cheaper than bleeding. Snyk agent-scan is
+already free and Socket includes MCP features on every plan, paid for by their core products.
+So we don't fight on the price of basic scanning, which is already zero; we price what their
+bundle doesn't carry: published precision and the registry-wide history.
+
+**Wrong if:** an incumbent ships verified, published precision at or above ours, for free or
+inside a bundle, and keeps it up for 6 months. Checked each landscape tick.
