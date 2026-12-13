@@ -50,4 +50,7 @@ so the number of useful alerts per repo per month is the one to measure first.
 ## Status of the head-start feature (2026-12-13, measured)
 The rules-only quiet-fix flag scored 45% precision and 38% recall on held-out npm data (n=140 releases,
 data/bench/quiet-fix-backtest.json), with a median 19.5-day lead when it hits. Not good enough to charge for.
-Next: a model confirm pass on flagged releases only (cheap, see compute.md), re-scored on the same split.
+A local 7B model confirm pass on flagged releases (data/bench/quiet-fix-confirm.json, $0, 3 min) moved held-out
+precision 45% -> 55% but recall 38% -> 30% (12 of 22 kept were real); the gain is within noise at this sample size.
+Still not sellable. Next: a larger sample (more packages, a year of releases) before tuning anything further;
+until then the head-start alert stays out of the paid pitch and paid value rests on fix PRs, the per-org view and evidence.
