@@ -227,6 +227,23 @@ points of the frontier run, at near-zero cost per verdict. If it holds, the low-
   and give the model only what a program cannot decide. Then rerun, and try a larger open model
   (14B to 32B) before calling it.
 
+**Second try, same day: program decides the path root, the 7B model the rest** (`bench/path-root-check.py`):
+
+| Seed | Real kept | False dropped | Precision after |
+|---|---|---|---|
+| 7 | 11 of 14 | 11 of 11 | 1.00 |
+| 11 | 24 of 25 | 5 of 6 | 0.96 |
+
+- **Together, 35 of 39 real kept** (frontier: 24 of 25 on seed 11), at $0. Close to the bar.
+- **The program check** is a text match: a root or allowed-dirs check near the sink, a strict
+  name allowlist like `^[\w-]+$`, or a central allowed-dirs guard in the file.
+- **Tuned on the same labels it is scored on.** Its first version kept every real finding but
+  passed 6 false ones; the allowlist and central-guard patterns were added after seeing them.
+  So this is not a result until it holds on a fresh seed.
+- **The 3 model misses are 2 transport-hardening findings and 1 command injection.** Transport
+  binding is also a fact a program can settle (listens on 0.0.0.0, no host or Origin check), so
+  it moves to the program next.
+
 ## Against Wiz, Snyk and SonarQube: what Ringo can do better (2026-12-13)
 They have years, teams and distribution. We do not fight them on what they already do well:
 - **Wiz:** cloud posture and runtime, agentless, sold top-down to security teams.
