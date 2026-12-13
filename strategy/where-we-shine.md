@@ -1,49 +1,44 @@
-# Where Ringo shines (2026-12-13)
+# Where Ringo can win fastest (2026-12-13)
 
-An area fits only if our values are an advantage there, not just allowed. The filter, from VALUES.md:
+**The question is not where our product is today, but how fast Ringo, with its values in
+front, can win each area.** Our assets: velocity, vision, trustworthiness (published precision),
+PLG, cheap to build (30–40% under, ≥80% margin), and the bet that smarter models make us
+cheaper every release. An area is fast to win when the people already there are weak exactly
+where we are strong.
 
-| Test | From value |
-| --- | --- |
-| E: the answer can be evidence (rule, file:line, replayable), not a score | 1, 3 |
-| P: precision can be hand-verified and published | 2, 9 |
-| O: being open helps us more than it helps a copier | 4, 8 |
-| S: self-serve, no people per customer (PLG, 30–40% under, ≥80% margin) | 6, 7 |
-| M: each smarter model makes us cheaper or better | the bet |
-| G: no incumbent publishes measured precision there | landscape.md |
+**What makes a competitor slow against us** (their structural weakness, not their product):
+sales-led (PLG beats it) · opaque scores, no published precision (trust beats it) · expensive
+platform (price beats it) · people per customer (models beat it) · market too young for anyone
+to own the buyer (velocity beats it).
 
-## Candidate areas
+## Areas, competitors, and how fast we can win
 
-Score: ● strong, ◐ partial, ○ fails. Competitor notes are from landscape.md and the scanner
-comparison (a81146a); rows marked *hypothesis* are not yet checked.
+"Win" = the default free tool developers reach for, plus the best published precision, plus
+paying buyers. Time is a guess to argue with, not a measurement.
 
-| Area | E | P | O | S | M | G | Verdict |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **1. MCP servers before install** (today) | ● | ● | ● | ● | ● | ● 0.56 vs 0.01–0.07 | **Shine: lead** |
-| **2. Agent skills and plugins** (Claude skills, Cursor rules, IDE extensions, hooks): third-party code and instructions an agent runs | ● | ● | ● | ● | ● | ● Cisco skill-scanner scored 0.04 on our sample | **Shine: next**, same engine, more packages |
-| **3. Agent config inside a repo** (AGENTS.md, CLAUDE.md, MCP config, hook scripts, permissions): a CI check that flags injected instructions and over-broad permissions | ● | ● | ● | ● free Action | ● | ◐ *hypothesis*: few tools, none measured | **Shine: channel**, the free PLG entry |
-| **4. The verified corpus itself**: ground-truth verdicts sold or licensed to model labs and scanner vendors to measure their models | ● | ● it *is* precision | ◐ corpus under its own licence | ● | ● every new model needs scoring | ◐ malice benchmarks exist (see checks) | **Shine, reframed**: vulnerability corpus |
-| 5. Registry-wide drift history | ● | ◐ precision of "meaningful change" | ● | ● | ◐ | ● nobody keeps one | Shine, but needs months of data first |
-| 6. A2A agent cards and other agent registries | ● | ● | ● | ● | ● | ● *hypothesis*: too early to have scanners | Later: same oracle, when volume exists |
-| 7. Verifying AI-written code in PRs | ● | ● | ● | ● | ● | ○ Snyk, Semgrep, CodeRabbit | Not head-on; our open plugins are enough |
-| 8. Package supply chain (typosquats, malware) | ◐ | ◐ | ● | ● | ◐ | ○ Socket strong | Avoid |
-| 9. CI/GitHub Actions hardening | ● | ● | ● | ● | ◐ | ○ zizmor free, StepSecurity | Avoid |
+| Area | Who is there | Their weakness against our values | What helps us | Win speed |
+| --- | --- | --- | --- | --- |
+| **1. MCP servers before install** | Snyk agent-scan (free, needs account), Cisco mcp-scanner, Socket MCP, Smithery (runs Snyk's scan), Glama / Manifold / CraftedTrust grades, Sun (runtime, sales-led) | No one publishes precision (MCPZoo measured 9 scanners at 45.53%); grades are opaque; Sun and Snyk are sales-led | Young market, no owner yet; our engine exists; open rules let registries check us | **Fastest: ~3–6 months** |
+| **2. Agent skills and plugins** | Cisco skill-scanner, NVIDIA SkillSpector, Snyk, ClawHub's own checks; MalSkillBench and SkillTrustBench as benchmarks | They hunt malice; few check vulnerabilities with file:line; precision published only by academics | Same engine and harness as area 1; skill counts growing fast | **Fast: ~6–9 months**, right after 1 |
+| **3. Agent config in repos (CI)** | AgentShield (free), Snyk agent-scan, ghostrules, mcpscan-cli, Hardpoint | All young, none measured; Snyk needs an account | 26% of popular repos already have AGENTS.md / CLAUDE.md; a free Action is PLG by design | **Fast: ~3–6 months** as the free channel; low revenue alone |
+| **4. Vulnerability test set for labs and scanner vendors** | MalSkillBench, MCPZoo, SkillTrustBench (academic, one-off) | Academic sets are frozen, label malice or 100 alerts, aren't maintained | Every model release needs re-scoring; our verdicts accrue as a by-product of 1–3 | **Medium: ~9–12 months**, needs volume from 1–3 |
+| 5. Registry-wide change history | mcpseal, Snyk hashing, Bernstein (all per install) | Nobody keeps a public history | Pure cron + static files: cheapest thing we can build | **Medium: ~6–12 months**, gated by calendar time, not effort |
+| 6. Other agent registries (A2A agent cards, skill hubs) | Almost nobody yet | Market barely exists | First mover with an engine already built | **Fast once demand exists**; watch, don't build |
+| 7. Verifying AI-written code in PRs | Snyk, Semgrep, CodeQL, CodeRabbit, Endor | Opaque precision, sales-led, expensive — the same weaknesses | Our open eslint security plugins already exist | **Slow: 2+ years**; buyers and distribution are locked in; enter only through 1–3 |
+| 8. Package supply chain / malware | Socket, Snyk, Phylum (Veracode), SecurityScorecard | Socket is PLG, cheap and fast too: weak against none of our values | Little | **Slow**: Socket plays our own game; avoid |
+| 9. Runtime protection for agents | Sun, Lakera (Check Point), Prompt Security (SentinelOne), Cloudflare | Sales-led, expensive | Nothing: always-on servers break our cost model | **Not ours** structurally, at any speed |
+| 10. Cloud, data and infra posture | Wiz (Google), Orion (DLP), Lava (AI infra graph), Palo Alto | Sales-led, expensive | Nothing: platform war, needs access to customer clouds | **Not ours** |
 
 ## Where we shine
 
-**"Third-party code and instructions that AI agents trust": MCP servers, then skills and
-plugins, checked in CI through repo agent config.** One engine, one data format, one precision
-harness covers 1, 2 and 3; 4 is the same verified data sold to the people building the models.
-Every row passes all six tests, and each is cheap because it is static analysis plus hand-checked
-verdicts, which smarter models make faster.
+**Win order: 1 and 3 together, then 2, then 4 and 5 as the data compounds.** In each, the
+people there are sales-led, opaque or academic, and the market is too young for anyone to own
+the buyer: our velocity, published precision and PLG are worth the most exactly there. 7 and 8
+have competitors with our own strengths (Socket) or locked-in buyers (Snyk, Semgrep): slow wins,
+so we reach them only through the agents' door. 9 and 10 conflict with being cheap to build.
 
-**Kill signal per area:** an incumbent publishes measured precision at or above ours there for
-6 months (checked each landscape tick).
-
-## Cheapest next checks
-
-1. Area 2: run our engine and Cisco skill-scanner on 12 popular skills or plugins; same scoring as a81146a.
-2. Area 3: count public repos with AGENTS.md / CLAUDE.md / `.mcp.json` (GitHub code search) to size the free channel.
-3. Area 4: search for any public MCP or agent-tool security benchmark; if none, our seed-7/11 verdicts are the first.
+**How we'd know we are winning, per area:** precision published above every listed competitor's;
+weekly installs of the free tool; first paying registry or platform. Re-scored each landscape tick.
 
 ## Check results (2026-12-13, desk research from search snippets; re-verify before quoting)
 
