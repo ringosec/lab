@@ -105,7 +105,7 @@ E. **We dogfood Interlace OSS.** Today's prototype verdict engine borrows ofri-p
    so we measure how well we spend them (cost per shipped intent, per verified verdict).
 5. **We never become the thing we flag.** No telemetry on users and no selling who installs what
    (Product 2 is dropped). The CLI works offline against a static snapshot.
-6. **Every caller is first-class.** Agents via MCP, CI via exit codes and SARIF, humans via a page.
+6. **Every caller is first-class.** Agents through whatever they already use (CLI, hooks, instructions, MCP among them), CI via exit codes and SARIF, humans via a page.
    Each one gets the same verdict.
 7. **Smallest thing that works, then measure.** Static JSON on a CDN before a database, and a
    cron before a crawler fleet. Infra arrives when a measured limit is hit, not before.
