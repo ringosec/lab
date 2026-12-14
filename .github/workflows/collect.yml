@@ -1,0 +1,43 @@
+name: collect
+# Runs in public so anyone can read what we collect and how. The data goes to a private store
+# (ringosec/findings) until each finding is reported; secrets live in the `collect` environment,
+# which only main can use. Rules, enforced by `npm test`: no pull_request triggers (fork PRs must
+# never reach a secret) and no uploaded artifacts (public repos serve them to anyone).
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: collect
+  cancel-in-progress: false
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    environment: collect
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - uses: actions/checkout@v4
+        with:
+          repository: ringosec/findings
+          ssh-key: ${{ secrets.FINDINGS_DEPLOY_KEY }}
+          path: store
+      # history.mjs logs counts only, never package names: these logs are public.
+      - run: node history.mjs --dir store/data/history
+      - name: store
+        working-directory: store
+        run: |
+          git add data/history
+          git diff --cached --quiet && exit 0
+          git -c user.name='ringo-collect[bot]' -c user.email='ringo-collect@users.noreply.github.com' \
+            commit -q -m "data: history $(date -u +%F)"
+          git push -q
