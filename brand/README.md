@@ -18,6 +18,8 @@ Colors: black `#121212`, brown `#A8552A`, gray `#8E9196`, white `#FFFFFF`.
 | `mark-small.svg` | Pixel-drawn mark on a 16-unit grid, for 32 px and under (favicon, IDE chips, tool lists) |
 | `mark-animated.svg` | Intro motion: upkeep tiles settle, the brown goal tile lands last; off under reduced motion |
 
+`kit/avatar-brown.svg` / `-512.png`: white mark on a brown circle, the default avatar for GitHub, X, Slack and app icons. `wall-check.png`: the mark tested on a YC-style wall and in a nav bar.
+
 Rules:
 - Color mark on white or light gray only. On dark backgrounds use the white versions (black tiles vanish on dark).
 - Clear space: half the mark's width on every side. Nothing else enters it.

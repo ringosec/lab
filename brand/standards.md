@@ -27,3 +27,13 @@
 | Grid plus optical fixes | Pixel-drawn 16 px version: done. Full-size optical pass: designer |
 | Quiet meaning | Brown (the goal) gets the most room; the upkeep tiles get less |
 | Context | Squircle, light and dark, round avatar crop: passes |
+
+## References checked (2026-12-13)
+- **Startup sites (Port, Sun Security, Contour, Orion):** a tiny one-color glyph next to a short wordmark, mostly lowercase, monochrome with at most one accent. The glyph is a single simple shape.
+- **YC logo wall (top companies):** every logo is circle-cropped, and most are one bold shape or wordmark in white on one saturated brand color (Airbnb, GitLab, Twitch, Reddit, DoorDash, Gusto, Stripe). The color carries the brand as much as the shape does.
+- **Security competitors (survey):** mascots exist (Chainguard octopus, Sonar whale); no dog marks found. Aikido, Endor and Wiz publish brand pages with mono versions, clear space and SVG/PNG. Whether any uses a four-square or plus mark was not verified (text-only fetch).
+
+**What Ringo takes from them** (rendered on a wall and in a nav bar):
+- Avatar and app icon: **white mark on a brown circle**. Brown becomes our one ownable color, the way orange is YC's. It is the strongest of the six tested on a logo wall.
+- Nav bar: mark + lowercase **ringo**, bold, tight tracking. Reads as current next to Port and Contour.
+- White-on-black alone is the closest to Microsoft's grid; avoid it as the primary avatar.
