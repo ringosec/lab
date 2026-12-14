@@ -12,7 +12,7 @@
   "type": "commonjs",
   "devDependencies": {
     "eslint": "^10.16.0",
-    "eslint-plugin-mcp-sdk-security": "^2.2.0",
+    "eslint-plugin-mcp-sdk-security": "^2.3.0",
     "eslint-plugin-node-security": "^6.4.2",
     "eslint-plugin-secure-coding": "^6.5.15"
   }
