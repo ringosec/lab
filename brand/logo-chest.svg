@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="Inter, Helvetica, Arial, sans-serif">
+  <!-- Four colors (Ofri): black #121212, brown #A8552A, gray #8E9196, white #FFFFFF.
+       The white chest mark on a Bernese is called the "Swiss cross"; the breed is from Bern. -->
+  <rect width="900" height="340" fill="#F4F4F2"/>
+  <defs><clipPath id="sq"><rect x="-90" y="-90" width="180" height="180" rx="50"/></clipPath></defs>
+
+  <!-- A: four quarters, white Swiss cross on top -->
+  <g transform="translate(150,150)" clip-path="url(#sq)">
+    <rect x="-90" y="-90" width="90" height="90" fill="#121212"/>
+    <rect x="0" y="-90" width="90" height="90" fill="#8E9196"/>
+    <rect x="-90" y="0" width="90" height="90" fill="#A8552A"/>
+    <rect x="0" y="0" width="90" height="90" fill="#121212"/>
+    <path d="M-16,-56 H16 V-16 H56 V16 H16 V56 H-16 V16 H-56 V-16 H-16 Z" fill="#FFFFFF"/>
+  </g>
+  <text x="150" y="300" text-anchor="middle" font-size="15" fill="#555">A · four quarters + Swiss cross</text>
+
+
+  <!-- C: lockup of A -->
+  <g transform="translate(660,150) scale(0.42)" clip-path="url(#sq)">
+    <rect x="-90" y="-90" width="90" height="90" fill="#121212"/>
+    <rect x="0" y="-90" width="90" height="90" fill="#8E9196"/>
+    <rect x="-90" y="0" width="90" height="90" fill="#A8552A"/>
+    <rect x="0" y="0" width="90" height="90" fill="#121212"/>
+    <path d="M-16,-56 H16 V-16 H56 V16 H16 V56 H-16 V16 H-56 V-16 H-16 Z" fill="#FFFFFF"/>
+  </g>
+  <text x="712" y="164" font-size="44" font-weight="700" letter-spacing="-1.5" fill="#121212">ringo</text>
+  <text x="760" y="300" text-anchor="middle" font-size="15" fill="#555">C · lockup</text>
+</svg>
