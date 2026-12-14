@@ -66,7 +66,7 @@ exit 2 only on unreadable input.
 3. `history.mjs` listing and budget, run locally with `--limit 50 --date 2026-12-14`.
    Proof: `data/history/2026-12-14.json` has 50 versions, and running it again changes no byte.
 4. `.github/workflows/history.yml`: `contents: write`, Node 22, `npm ci`, `node history.mjs`,
-   commit `data/history/` as `ringo-history[bot]` only if changed. Proof: one `workflow_dispatch`
+   commit `data/history/` as `ringosec-history[bot]` only if changed. Proof: one `workflow_dispatch`
    run commits a file (`gh run list -w history.yml` shows success).
 5. Add `"test": "<the Check>"` to `package.json`, replacing the failing placeholder.
 
