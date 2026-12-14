@@ -28,3 +28,13 @@ the link. No sales call, no form.
 An agent-adoption eval: give coding agents ordinary tasks ("add a CSV parser") in fresh repos with and
 without our snippet or hook, and count how often `ringosec` runs and whether its verdict changed what
 they installed. Track this per agent and per model release.
+
+## Agent-host plugins (Ofri, 2026-12-13)
+Meet customers inside the coding agent they already run. Each plugin is a thin wrapper over the
+`ringosec` CLI and its verdict JSON, so a new host costs a day, not a product.
+- **Claude Code:** plugin with a skill (when to call `ringosec`), a PreToolUse hook that checks
+  `npm install`/`add` before it runs, and a `/ringo` command for the weekly fix plan.
+- **Codex:** AGENTS.md snippet plus the CLI; MCP server where the user prefers it.
+- **Antigravity:** extension or MCP config pointing at the same CLI.
+- Order: Claude Code first (our own daily tool, so we dogfood it), then Codex, then Antigravity.
+- Proof per host: the agent-adoption eval (agent calls `ringosec` unprompted in ≥ 8 of 10 runs).
