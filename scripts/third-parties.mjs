@@ -4,8 +4,12 @@ import { readFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 
 const lab = new URL('..', import.meta.url).pathname;
-const listed = new Set(readFileSync(join(lab, 'third-parties.md'), 'utf8').split('\n')
-  .map((l) => l.match(/^\| (\S+) \| (\S+) \|/)).filter((m) => m && m[1] !== 'Package').map((m) => `${m[2]}:${m[1]}`));
+const KINDS = new Set(['ours', 'platform', 'utility', 'types']);
+const rows = readFileSync(join(lab, 'third-parties.md'), 'utf8').split('\n')
+  .map((l) => l.match(/^\| (\S+) \| (\S+) \| (\S*) \|/)).filter((m) => m && m[1] !== 'Package');
+const badKind = rows.filter((m) => !KINDS.has(m[3])).map((m) => `${m[2]}: ${m[1]} (kind "${m[3]}")`);
+if (badKind.length) { console.error(`kind must be one of ${[...KINDS].join(', ')}:\n  ${badKind.join('\n  ')}`); process.exit(1); }
+const listed = new Set(rows.map((m) => `${m[2]}:${m[1]}`));
 const dirs = process.argv.slice(2).length ? process.argv.slice(2).map((d) => resolve(d)) : [lab];
 const unlisted = dirs.flatMap((dir) => {
   const p = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
