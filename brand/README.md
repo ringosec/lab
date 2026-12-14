@@ -1,6 +1,6 @@
 # Ringo brand kit
 
-Mark: a squircle cut into four tiles (black, brown, gray, black); the white plus is the gap between them.
+Mark: a squircle cut into four tiles; the white plus is the gap between them. The plus sits down-left of center so brown (the goal) is the largest tile and black, gray, black (upkeep) take less room.
 Colors: black `#121212`, brown `#A8552A`, gray `#8E9196`, white `#FFFFFF`.
 
 | File (`kit/`) | Where it goes |
