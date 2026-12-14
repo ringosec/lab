@@ -6,8 +6,9 @@ K,B,G,W,CR,FUR='#121212','#A8552A','#8E9196','#FFFFFF','#ECE7DD','#C9A27E'
 def cap(cx,cy,rot):  # 4u wide x 6u tall capsule
     return f'<rect x="{-2*U}" y="{-3*U}" width="{4*U}" height="{6*U}" rx="{2*U}" transform="translate({cx*U},{cy*U}) rotate({rot})" FILL/>'
 # head: inverted triangle, corners (-6,-9) (6,-9) (0,1), rounded by a 4u stroke (=2u radius)
-HEAD=f'<path d="M{-5*U},{-7*U} L{5*U},{-7*U} L0,{-1*U} Z" stroke-width="{6*U}" stroke-linejoin="round" FILL/>'
-LIMBS=[('arm',-8.2,0.5,-35),('arm',8.2,0.5,35),('leg',-2.5,6.8,0),('leg',2.5,6.8,0)]
+HEAD=(f'<g FILL><circle cx="{-2.8*U}" cy="{-5.4*U}" r="{4.2*U}"/><circle cx="{2.8*U}" cy="{-5.4*U}" r="{4.2*U}"/>'
+      f'<path d="M{-5*U},{-5.4*U} L{5*U},{-5.4*U} L0,{0.4*U} Z" stroke-width="{4*U}" stroke-linejoin="round"/></g>')
+LIMBS=[('arm',-8.4,-0.4,-32),('arm',8.4,-0.4,32),('leg',-2.4,6.9,4),('leg',2.4,6.9,-4)]
 def bear(cols,x,y,size):
     k=size/(24*U); g=f'<g transform="translate({x},{y}) scale({k})">'
     g+=HEAD.replace('FILL',f'fill="{cols["head"]}" stroke="{cols["head"]}"')
@@ -20,7 +21,7 @@ def word(x,y,fs,ink,dot):
 one=lambda c:{'head':c,'arm':c,'leg':c}
 F='font-family="Inter,Helvetica,Arial,sans-serif"'
 s=f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" {F}><rect width="1600" height="900" fill="#F4F2EC"/>'
-s+=f'<text x="54" y="58" font-size="26" font-weight="700" fill="{K}">Paw-bear on a grid: one limb shape used four times, a rounder head</text>'
+s+=f'<text x="54" y="58" font-size="26" font-weight="700" fill="{K}">Paw-bear on a grid: one limb shape used four times, a head with the soft dip of the real pad</text>'
 # construction panel
 cx,cy,sz=230,290,360; k=sz/(24*U)
 s+=f'<rect x="{cx-sz/2}" y="{cy-sz/2}" width="{sz}" height="{sz}" fill="{W}" stroke="#DDD"/>'
@@ -28,7 +29,7 @@ for i in range(25):
     o=-sz/2+i*sz/24; w='#E4E4E4' if i%4 else '#C8C8C8'
     s+=f'<line x1="{cx+o}" y1="{cy-sz/2}" x2="{cx+o}" y2="{cy+sz/2}" stroke="{w}" stroke-width="1"/><line x1="{cx-sz/2}" y1="{cy+o}" x2="{cx+sz/2}" y2="{cy+o}" stroke="{w}" stroke-width="1"/>'
 s+=f'<g opacity="0.85">'+bear(one(K),cx,cy,sz)+'</g>'
-s+=f'<text x="{cx}" y="{cy+sz/2+28}" text-anchor="middle" font-size="16" fill="#555">24-unit grid · limbs 4×6 · head corner radius 3</text>'
+s+=f'<text x="{cx}" y="{cy+sz/2+28}" text-anchor="middle" font-size="16" fill="#555">24-unit grid · limbs 4×6 · head: two r4.2 lobes, 1-unit dip</text>'
 # avatars
 four={'head':B,'arm':G,'leg':K}
 wall=[(B,one(K),'black on brown'),(K,one(W),'white on black'),(W,one(K),'black on white'),
