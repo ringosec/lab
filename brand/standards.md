@@ -37,3 +37,11 @@
 - Avatar and app icon: **white mark on a brown circle**. Brown becomes our one ownable color, the way orange is YC's. It is the strongest of the six tested on a logo wall.
 - Nav bar: mark + lowercase **ringo**, bold, tight tracking. Reads as current next to Port and Contour.
 - White-on-black alone is the closest to Microsoft's grid; avoid it as the primary avatar.
+
+## Designer pass toward the YC wall (2026-12-13, `explore-yc.png`)
+1. **Optical shape:** a true squircle (superellipse, n=5) instead of circle arcs, softened inner corners, and the mark filling ~60% of the circle like the YC logos (it was 51%).
+2. **Goal in one color (chosen for the avatar):** the brown goal tile stays solid white and the three upkeep tiles fade to 42%. The one-color avatar now keeps the story: upkeep recedes, the goal stands out.
+3. Negative-space goal (the goal tile cut out): clever, but it reads as an "L" and loses the silhouette. Not used.
+4. Four colors on cream: for light surfaces only.
+- **Wordmark:** bold lowercase `ringo`, tight tracking, with the dot of the i as a small brown goal tile, so the name carries the mark.
+- Still to do: move the rest of the kit (mark, favicons, lockups, OG) onto the squircle geometry, and set the wordmark properly in a licensed or custom typeface.
