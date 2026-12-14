@@ -19,6 +19,9 @@ CASES=[
  ('mark-black.svg on white',W,[K],4.5),
  ('avatar-brown.svg (AA)',B,[W,'#E9D4CA'],3),
  ('avatar-aaa.svg (AAA)',K,[W,G],4.5),
+ ('wall: color on cream','#ECE7DD',[K,B,'#5E6166'],3),
+ ('wall: brown field',B,[K,W,'#E9D4CA'],3),
+ ('nav Install button',B,[W],4.5),
  ('wordmark text, light (AAA)',W,[K],7),('wordmark text, dark (AAA)',K,[W],7),
  ('og.svg tagline (AAA)',W,['#4A4A4A'],7),('og.svg handle (AA)',W,['#5E6166'],4.5),
 ]
