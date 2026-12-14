@@ -1,2 +1,11 @@
 node_modules/
 data/registry.json
+# Per-package findings name unreported vulnerabilities: they live in the private ringosec/findings repo until reported.
+data/fetched*.json
+data/findings*.json
+data/verdicts*.json
+data/verify*.json
+data/scan.log
+data/bench/llm-review*.json
+data/bench/pair-review*.json
+data/bench/malskill-findings.json
