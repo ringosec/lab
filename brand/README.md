@@ -43,6 +43,3 @@ WCAG has no AAA level for graphics, so the `-aaa` variants hold every tile to 4.
 | Text | brown #A8552A on white 5.25:1 (AA) | #7F3D1C on white 8.12:1 |
 
 Never: gray tiles on cream (2.74:1) or brown text on black (3.57:1).
-
-## Paw (community asset, not the logo)
-`explore-paw.svg` (built by `kit/paw.py`): a three-lobed brown pad (the goal) and four toes (upkeep). Use it for stickers, badges, CLI art and swag. The tile mark stays the logo: the paw breaks into dots at 16px, and paws are the default mark of thousands of pet brands.
