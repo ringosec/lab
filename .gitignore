@@ -10,3 +10,4 @@ data/bench/llm-review*.json
 data/bench/pair-review*.json
 data/bench/malskill-findings.json
 data/history/
+data/private/

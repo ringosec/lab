@@ -4,16 +4,21 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "sh check-public-ci.sh && node drift.mjs test/fixtures/history/2026-01-01.json test/fixtures/history/2026-01-02.json | grep -q \"^description-changed @acme/mcp read_file 1.0.0 -> 1.1.0$\" && node history.mjs --parse test/fixtures/tarballs/acme-mcp-1.0.0.tgz | grep -q \"^ok 5$\""
+    "test": "node scripts/third-parties.mjs && node cli/index.mjs dogfood --canary-only && sh check-public-ci.sh && node drift.mjs test/fixtures/history/2026-01-01.json test/fixtures/history/2026-01-02.json | grep -q \"^description-changed @acme/mcp read_file 1.0.0 -> 1.1.0$\" && node history.mjs --parse test/fixtures/tarballs/acme-mcp-1.0.0.tgz | grep -q \"^ok 5$\""
   },
   "keywords": [],
   "author": "",
   "license": "FSL-1.1-ALv2",
   "type": "commonjs",
   "devDependencies": {
+    "@typescript-eslint/parser": "^8.75.0",
+    "burgee": "^2.2.6",
     "eslint": "^10.16.0",
     "eslint-plugin-mcp-sdk-security": "^2.3.0",
     "eslint-plugin-node-security": "^6.4.2",
     "eslint-plugin-secure-coding": "^6.5.15"
+  },
+  "bin": {
+    "ringosec": "cli/index.mjs"
   }
 }
