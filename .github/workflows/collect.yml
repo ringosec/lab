@@ -41,4 +41,4 @@ jobs:
           git diff --cached --quiet && exit 0
           git -c user.name='ringo-collect[bot]' -c user.email='ringo-collect@users.noreply.github.com' \
             commit -q -m "data: history $(date -u +%F)"
-          git push -q
+          git pull -q --rebase && git push -q
