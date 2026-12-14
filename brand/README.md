@@ -15,8 +15,15 @@ Colors: black `#121212`, brown `#A8552A`, gray `#8E9196`, white `#FFFFFF`.
 | `icon.svg`, `avatar-400.png` | Avatars: GitHub org, npm org, X, LinkedIn, Discord, Claude Code / Codex plugin listings |
 | `og.svg`, `og.png` (1200×630) | Social share card (`og:image`, `twitter:image`), GitHub social preview |
 
-Rules: use the color mark on white or light gray only; on dark backgrounds use the white versions
-(the black tiles disappear on dark). Keep clear space of one tile's gap width × 4 around the mark.
+| `mark-small.svg` | Pixel-drawn mark on a 16-unit grid, for 32 px and under (favicon, IDE chips, tool lists) |
+| `mark-animated.svg` | Intro motion: upkeep tiles settle, the brown goal tile lands last; off under reduced motion |
+
+Rules:
+- Color mark on white or light gray only. On dark backgrounds use the white versions (black tiles vanish on dark).
+- Clear space: half the mark's width on every side. Nothing else enters it.
+- Minimum size: the full mark at 24 px and up; at 32 px and under use `mark-small.svg`.
+- In logo rows and partner pages, use the one-color versions; the off-center plus keeps it recognizable.
+- Don't rotate, recolor, re-center the plus, add effects, or put the mark in a container other than the app squircle.
 The wordmark is Inter Bold set as text; outline it (`inkscape --export-text-to-path`) before print.
 
 Not yet made: `favicon.ico` (needs ImageMagick; `.svg` + PNGs cover modern browsers), a designer pass.
