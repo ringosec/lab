@@ -29,3 +29,17 @@ Rules:
 The wordmark is Inter Bold set as text; outline it (`inkscape --export-text-to-path`) before print.
 
 Not yet made: `favicon.ico` (needs ImageMagick; `.svg` + PNGs cover modern browsers), a designer pass.
+
+## Accessibility (WCAG 2.2)
+`python3 kit/check-contrast.py` exits 1 if any color pair falls below its bar. Every variant passes AA:
+3:1 for the mark against its background (1.4.11), 4.5:1 for text, 7:1 for the wordmark (AAA).
+WCAG has no AAA level for graphics, so the `-aaa` variants hold every tile to 4.5:1.
+
+| Use | AA file | AAA file |
+|---|---|---|
+| Mark on light | `mark.svg` (gray 3.16:1) | `mark-aaa.svg` (gray #5E6166, 6.22:1) |
+| Mark on dark | `mark-dark.svg` (brown 3.57:1) | `mark-dark-aaa.svg` (brown #D06A38, 5.17:1) |
+| Avatar (YC-wall style) | `avatar-brown.svg` (upkeep #E9D4CA, 3.69:1) | `avatar-aaa.svg` (black circle, 5.92:1) |
+| Text | brown #A8552A on white 5.25:1 (AA) | #7F3D1C on white 8.12:1 |
+
+Never: gray tiles on cream (2.74:1) or brown text on black (3.57:1).
