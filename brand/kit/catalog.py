@@ -31,15 +31,16 @@ h=lambda y,t: f'<text x="54" y="{y}" font-size="27" font-weight="700" fill="{K}"
 cap=lambda x,y,t,c='#555': f'<text x="{x}" y="{y}" text-anchor="middle" font-size="17" fill="{c}">{t}</text>'
 # 1. logo wall
 s+=h(60,'Ringo on a YC-style logo wall (circle crop)')
-wall=[(K,None,'coat on black','AA'),(W,'#DDD','on white, in its coat','AA'),(CREAM,None,'on cream, in its coat','AA'),
-      (PAPER,'#DDD','on paper, in its coat','AA'),(K,'mono','white on black','AAA'),(W,'monok','black on white','AAA')]
+# the mark sits straight on the circle, no black disc (Ofri, 2026-12-13)
+wall=[(W,'#DDD','on white','AA'),(CREAM,None,'on cream','AA'),(B,'field','on brown: goal turns white','AA'),
+      (K,None,'on black','AA'),(K,'mono','white on black','AAA'),(W,'monok','black on white','AAA')]
 for i,(bg,ring,t,lvl) in enumerate(wall):
     cx=146+i*262
     s+=f'<circle cx="{cx}" cy="200" r="88" fill="{bg}"'+(f' stroke="{ring}" stroke-width="2"' if ring and ring.startswith('#') else '')+'/>'
     if ring=='mono': s+=mark(W,W,W,W,cx-2,201.5,92)
     elif ring=='monok': s+=f'<circle cx="{cx}" cy="200" r="88" fill="none" stroke="#DDD" stroke-width="2"/>'+mark(K,K,K,K,cx-2,201.5,92)
-    elif bg==K: s+=ringo(cx-2,201.5,92)
-    else: s+=f'<circle cx="{cx}" cy="200" r="66" fill="{K}"/>'+ringo(cx-1.5,201,74)
+    elif ring=='field': s+=mark(G,W,W,G,cx-2,201.5,92,K)  # brown field is the goal, so the goal tile goes white
+    else: s+=ringo(cx-2,201.5,92)
     s+=cap(cx,322,t)+cap(cx,346,lvl,'#8A8A8A')
 # 2. nav bars
 s+=h(440,'Nav-bar lockup, like Port, Contour, Sun, Orion (~22px mark)')
