@@ -23,7 +23,7 @@
 | 16 px | Passes (rendered) |
 | One color | Passes; the off-center plus still shows |
 | Unique outline | **Weakest point.** A four-square grid sits close to Microsoft's; the offset plus is what makes it ours. Needs a trademark search before launch (Ofri). |
-| System | Kit exists: mark, wordmark, OG card, icons. Still missing: clear-space and minimum-size rules, motion. |
-| Grid plus optical fixes | Grid yes; optical pass still owed |
+| System | Mark, wordmark, OG card, icons, clear-space and minimum-size rules, motion: done |
+| Grid plus optical fixes | Pixel-drawn 16 px version: done. Full-size optical pass: designer |
 | Quiet meaning | Brown (the goal) gets the most room; the upkeep tiles get less |
-| Context | Squircle, light and dark: passes. Round-avatar crop: not checked yet. |
+| Context | Squircle, light and dark, round avatar crop: passes |
