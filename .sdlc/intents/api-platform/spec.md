@@ -173,6 +173,33 @@ with a single monorepo, if it will become bigger we will split it."
   lazily ([NestJS serverless FAQ](https://docs.nestjs.com/faq/serverless)). Measure before tuning:
   `packages/api-core` logs bootstrap time once per instance, and the target is a cold
   `GET /v1/repos` under 1 s at p95 on staging.
+- **R20 — Staff reach customer data only through WorkOS impersonation.** Ringo uses WorkOS for
+  identity. Staff never use a customer's API key; they impersonate from the WorkOS dashboard, which
+  requires a reason, lasts 60 minutes and puts an `act` claim in the access token
+  ([impersonation](https://workos.com/docs/authkit/impersonation)). The API reads `act`, rejects
+  writes to keys, webhook secrets and billing from an impersonated session, and audits every
+  request made under one (R22).
+- **R21 — The back office is a separate app, never part of the public API.** Staff tools live in
+  `apps/admin`, sign in through WorkOS with required MFA, and map staff to WorkOS dashboard roles,
+  Support Viewer by default ([roles](https://workos.com/docs/dashboard/members-and-roles)). No
+  `/admin`, `/internal` or `/staff` path appears in `openapi.yaml`.
+- **R22 — Audit logs go to WorkOS Audit Logs.** Every write by API key, dashboard user, staff or
+  impersonated session is one event: `action` (`resource.past_verb`, the webhook names), `actor`
+  `{type, id}`, `targets[]`, `context`, `occurred_at`
+  ([audit logs](https://workos.com/docs/audit-logs)). Customers export or stream them through the
+  Admin Portal.
+- **R23 — Customer IT admins use the WorkOS Admin Portal.** SSO, directory sync, domain
+  verification and log streams are Admin Portal intents; the link is minted by a Ringo endpoint
+  that requires the organization admin role, and expires after 5 minutes
+  ([admin portal](https://workos.com/docs/admin-portal)).
+- **R24 — WorkOS applications are per Ringo surface; Ringo API keys are Ringo's own.** One WorkOS
+  application each for the dashboard and the back office
+  ([applications](https://workos.com/docs/authkit/applications)). Customer API keys (R10) are issued
+  by Ringo: many per organization, named, shown once, revocable, with `last_used_at`. Per-endpoint
+  limits stricter than the per-key default are written on the operation as
+  `x-ringo-rate-limit: "<n>/<seconds>s per key|ip|organization"`, as WorkOS lists its own
+  ([rate limits](https://workos.com/docs/reference/rate-limits)). No OAuth client credentials until a
+  customer needs them.
 
 
 Workload assumed at launch: 1M requests/month, 50 ms CPU and ~300 ms wall time each, 1 GB memory.

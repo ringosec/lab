@@ -46,6 +46,7 @@ paths:
                   data: { type: array, items: { $ref: '#/components/schemas/Repo' } }
                   list_metadata: { $ref: '#/components/schemas/ListMetadata' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
   /v1/repos/{repo_id}:
     get:
@@ -69,6 +70,7 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Repo' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
   /v1/webhook_endpoints:
@@ -78,6 +80,7 @@ paths:
       description: Ringo signs every delivery with the endpoint's whsec_ secret.
       tags: [webhook_endpoints]
       x-ringo-scopes: ['webhook_endpoints:write']
+      x-ringo-rate-limit: 100/60s per organization
       parameters:
         - $ref: '#/components/parameters/RingoVersion'
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -103,6 +106,7 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/WebhookEndpoint' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/IdempotencyConflict' }
         '422': { $ref: '#/components/responses/ValidationFailed' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
@@ -213,7 +217,14 @@ components:
       schema: { type: integer }
   responses:
     Unauthorized:
-      description: Missing, invalid or revoked key, or a key without the operation's scope.
+      description: Missing, invalid or revoked key.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/X-Request-Id' }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: A valid key without the operation's scope, or a write from an impersonated session.
       headers:
         X-Request-Id: { $ref: '#/components/headers/X-Request-Id' }
       content:

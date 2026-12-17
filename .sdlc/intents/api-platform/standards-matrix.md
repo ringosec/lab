@@ -11,6 +11,9 @@ Clerk's Backend API reference pages returned 404, so the Clerk column relies on 
 its published OpenAPI file ([C-oas]), which was cut off partway. A Clerk n/d may therefore be a
 gap in what was read, not in what Clerk does.
 
+Ringo uses WorkOS for identity (decided 2026-12-17), so rows 58–80 (rate limits in detail, staff
+access, back office, applications) adopt WorkOS's products, and Clerk was not researched for them: "—".
+
 How to choose: if both companies agree, Ringo does the same. If they differ, Ringo takes the
 option a client can use without reading our docs first. Where neither documents a convention,
 Ringo takes the published standard (IETF, Standard Webhooks) or Stripe's.
@@ -53,7 +56,7 @@ Ringo takes the published standard (IETF, Standard Webhooks) or Stripe's.
 | 34 | Expand / include | n/d [W-ref] | n/d [C-oas] | — | No expand; return ids and let the client fetch | R4 · review |
 | 35 | Error body | Status codes only; body n/d [W-err] | `{errors:[{code,message,long_message,meta}]}` [C-err] | Only Clerk has a body | `{code, message, errors?:[{field,code,message}]}` | R5 · `ringo-error-envelope`, `ringo-error-ref` |
 | 36 | Error codes | n/d [W-err] | Stable snake_case `code`, e.g. `access_policies_not_enabled` [C-err] | — | Stable snake_case `code`; `message` may change | R5 · review |
-| 37 | Status mapping | 400, 401, 403, 404, 422, 429, 5xx [W-err] | 400–423, 429, 500, 503 [C-err] | Clerk uses more codes | 401 on every op; 404 by id; 409 conflict; 422 validation; 429 | R5 · `ringo-unauthorized`, `ringo-validation-422` |
+| 37 | Status mapping | 400, 401, 403, 404, 422, 429, 5xx [W-err] | 400–423, 429, 500, 503 [C-err] | Clerk uses more codes | 401 and 403 on every op; 404 by id; 409 conflict; 422 validation; 429 | R5 · `ringo-unauthorized`, `ringo-forbidden`, `ringo-validation-422` |
 | 38 | Validation errors | 422 "Validation failed", no detail [W-err] | 422 with `meta.param_name` [C-err] | Only Clerk names the field | 422 with `errors[].field` | R5 · `ringo-validation-422` |
 | 39 | Rate-limit unit | 6,000 / 60 s per key; stricter per endpoint [W-rl] | 2,000 / 10 s per instance; stricter per endpoint [C-lim] | Per key vs per instance | Per key, published per endpoint | R9 · review |
 | 40 | 429 behaviour | `Retry-After` if present, else backoff with jitter [W-rl] | `Retry-After` seconds; some 429s omit it [C-lim] | — | 429 always sends `Retry-After` | R9 · `ringo-rate-limited` |
@@ -74,6 +77,29 @@ Ringo takes the published standard (IETF, Standard Webhooks) or Stripe's.
 | 55 | Webhook endpoints | `webhook_endpoint` (`we_`): `endpoint_url`, `secret`, `status`, `events[]` [W-whe] | Managed in the Svix dashboard [C-wh] | API vs dashboard | `webhook_endpoint` resource (`we_`): `url`, `events`, secret on create | R8 · `ringo-id-prefix` |
 | 56 | SDK languages | 10 languages [W-sdk] | JavaScript backend SDK [C-be] | Breadth | TypeScript first, then on demand | R11 · review |
 | 57 | SDK generation | n/d [W-sdk] | Generated from the spec (inferred from `x-speakeasy-*`) [C-oas] | — | Generated from `openapi.yaml`, zero runtime dependencies | R11 · review |
+| 58 | Rate-limit key | Per API key; per IP for unauthenticated sign-in endpoints [W-rl] | Per instance [C-lim] | Per key vs per instance | Per key; per IP only where there is no key | R9 · review |
+| 59 | Stricter endpoint limits | Listed per endpoint, e.g. `DELETE /organizations` 50 / 60 s, `/user_management` writes 500 / 10 s [W-rl] | Some endpoints stricter, not listed [C-lim] | WorkOS publishes the numbers | Written on the operation: `x-ringo-rate-limit: 100/60s per organization` | R24 · `ringo-rate-limit-format` |
+| 60 | Raising a limit | Sandbox quota lifted by billing or support; others n/d [W-rl] | — | — | Same numbers in test and live; raised per organization on request | R9 · review |
+| 61 | 401 vs 403 | 401 missing or wrong key; 403 valid key without permission [W-keys] | 401 / 403 [C-err] | — | 401 for a missing or bad key; 403 for a missing scope or an impersonated write | R10 · `ringo-unauthorized`, `ringo-forbidden` |
+| 62 | Staff impersonation | AuthKit impersonation, off by default, an Admin turns it on per environment [W-imp] | — | — | WorkOS impersonation is the only way staff reach customer data | R20 · review |
+| 63 | Impersonation reason | Required; recorded on `session.created` [W-imp] | — | — | Required, and also written to the Ringo audit log | R20, R22 · review |
+| 64 | Impersonation lifetime | 60 minutes [W-imp] | — | — | 60 minutes (WorkOS's limit) | R20 · review |
+| 65 | Actor marking | `act` claim with the impersonator's email; `impersonator{email,reason}` on authenticate [W-imp] | — | — | The API reads `act`; the dashboard shows a staff banner | R20 · review |
+| 66 | Impersonated access | Same access as the user; customize for sensitive apps [W-imp] | — | — | No writes to keys, webhook secrets or billing (403) | R20 · `ringo-forbidden` |
+| 67 | Staff roles | Admin, Developer, Sandbox Developer, Support, Support Viewer [W-roles] | — | — | Staff get Support Viewer by default; Admin only for the founders | R21 · review |
+| 68 | Staff sign-in | Dashboard SSO and required MFA [W-dauth] | — | — | Required MFA; SSO once Ringo has its own IdP | R21 · review |
+| 69 | Back-office surface | The WorkOS dashboard; no internal API published [W-sec] | — | — | `apps/admin`, signed in through WorkOS; no `/admin`, `/internal`, `/staff` paths in the public spec | R21 · `ringo-no-internal-paths` |
+| 70 | Audit event shape | `action`, `actor{type,id}`, `targets[]`, `context{location,user_agent}`, `occurred_at` [W-audit] | — | — | WorkOS Audit Logs, that schema; `action` uses the webhook names | R22 · review |
+| 71 | What is audited | Customer-defined [W-audit] | — | — | Every write by key, user, staff or impersonated session; key create and revoke | R22 · review |
+| 72 | Audit retention | 30 days default; 1 month to 10 years; never shortened [W-audit] | — | — | 1 year (cost is Ofri's call, queued) | R22 · review |
+| 73 | Audit export | CSV up to 31 days; Log Streams to a SIEM [W-audit] | — | — | Through the Admin Portal `audit_logs` and `log_streams` intents | R22, R23 · review |
+| 74 | Customer IT admin | Admin Portal link per organization and intent; expires in 5 minutes; revoke by `external_user_id` [W-portal] | — | — | Admin Portal; the link endpoint requires the organization admin role | R23 · review |
+| 75 | Domain verification | Admin Portal `domain_verification` intent [W-portal] | — | — | Same | R23 · review |
+| 76 | Applications | A default application per environment, more with their own client id, keys and sessions [W-apps] | — | — | One WorkOS application each for the dashboard and the back office | R24 · review |
+| 77 | Customer API keys | `sk_`, one per application per environment, shown once [W-keys] | `sk_test_` / `sk_live_` [C-prod] | — | Ringo's own keys: many per organization, named, shown once, revocable, `last_used_at` | R10, R24 · review |
+| 78 | Machine clients | n/d [W-connect] | M2M tokens `mt_` [C-m2m] | — | None; secret keys cover server-to-server until a customer asks | R24 · review |
+| 79 | Permission names | Custom roles with permissions in the session JWT [W-rbac] | `org:feature:action` [C-oas] | Format | WorkOS RBAC with `resource:read\|write`, the same strings as key scopes | R10 · `ringo-scopes` |
+| 80 | IP allowlists | n/d [W-sec] | — | — | None; keys and scopes are the control | R10 · review |
 
 ## Sources
 
@@ -94,6 +120,15 @@ WorkOS
 - [W-org-create]: https://workos.com/docs/reference/organization/create
 - [W-conn]: https://workos.com/docs/reference/sso/connection
 - [W-sdk]: https://workos.com/docs/reference/client-libraries
+- [W-imp]: https://workos.com/docs/authkit/impersonation
+- [W-roles]: https://workos.com/docs/dashboard/members-and-roles
+- [W-dauth]: https://workos.com/docs/dashboard/authentication
+- [W-sec]: https://workos.com/docs/dashboard/security
+- [W-audit]: https://workos.com/docs/audit-logs
+- [W-portal]: https://workos.com/docs/admin-portal
+- [W-apps]: https://workos.com/docs/authkit/applications
+- [W-connect]: https://workos.com/docs/reference/workos-connect
+- [W-rbac]: https://workos.com/docs/rbac
 
 Clerk
 - [C-be]: https://clerk.com/docs/reference/backend/overview

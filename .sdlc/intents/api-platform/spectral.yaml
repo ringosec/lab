@@ -305,3 +305,21 @@ rules:
     then:
       function: schema
       functionOptions: { schema: { required: [type, scheme], properties: { type: { const: http }, scheme: { const: bearer } } } }
+
+  ringo-forbidden:
+    description: R10/R20. Every operation documents 403 for a key without the scope or an impersonated write; 401 is only for a missing or bad key.
+    severity: error
+    given: $.paths[*][get,put,post,patch,delete].responses
+    then: { field: '403', function: truthy }
+
+  ringo-rate-limit-format:
+    description: R24. A stricter per-endpoint limit reads "<n>/<seconds>s per key|ip|organization", as WorkOS lists its own.
+    severity: error
+    given: $.paths[*][get,put,post,patch,delete].x-ringo-rate-limit
+    then: { function: pattern, functionOptions: { match: '^\d+/\d+s per (key|ip|organization)$' } }
+
+  ringo-no-internal-paths:
+    description: R21. Back-office and staff endpoints never appear in the public spec.
+    severity: error
+    given: $.paths
+    then: { field: '@key', function: pattern, functionOptions: { notMatch: '^/(v\d+/)?(admin|internal|staff)(/|$)' } }

@@ -24,7 +24,7 @@ stops firing on `fixtures/bad.yaml`.
 the source of truth (R1).
 
 Where each rule comes from: [`standards-matrix.md`](../../../.sdlc/intents/api-platform/standards-matrix.md)
-lists 57 WorkOS and Clerk conventions, each with a source link, where the two differ, and Ringo's pick.
+lists 80 WorkOS and Clerk conventions, each with a source link, where the two differ, and Ringo's pick.
 Read it before you change a rule or add one that WorkOS or Clerk already covers.
 
 ## R1 — OpenAPI 3.1, spec-first `[ringo-openapi-3-1, ringo-info-version-date]`
@@ -121,7 +121,7 @@ The signed content is `<webhook-id>.<webhook-timestamp>.<raw body>`, signed with
 - Source: WorkOS [rate limits](https://workos.com/docs/reference/rate-limits); Clerk
   [system limits](https://clerk.com/docs/guides/how-clerk-works/system-limits).
 
-## R10 — Scoped secret keys `[ringo-bearer-auth, ringo-bearer-scheme, ringo-scopes]`
+## R10 — Scoped secret keys `[ringo-bearer-auth, ringo-bearer-scheme, ringo-scopes, ringo-forbidden]`
 - Do: send `Authorization: Bearer sk_test_…` or `sk_live_…`. Every operation declares
   `x-ringo-scopes: [<resource>:read|write]`.
 - Don't: unauthenticated operations (other than the static verdict API, which lives outside this
@@ -149,9 +149,24 @@ get:
 - **R19 — One function per NestJS app.** Create the Nest app once per instance and reuse it.
   Measure cold-start time before tuning it.
 
+Identity is WorkOS (R20–R24 in the spec). Spectral holds the back-office boundary
+`[ringo-no-internal-paths]`, per-endpoint limits `[ringo-rate-limit-format]` and 403 `[ringo-forbidden]`;
+check the rest in review:
+- **R20 — Staff access.** Only through WorkOS impersonation (reason required, 60 min, `act` claim).
+  An impersonated session can't write keys, webhook secrets or billing; every request it makes is audited.
+- **R21 — Back office.** Lives in `apps/admin` with WorkOS sign-in and required MFA. Staff get
+  Support Viewer by default. Never add `/admin`, `/internal` or `/staff` paths to `openapi.yaml`.
+- **R22 — Audit logs.** Every write is a WorkOS Audit Logs event: `action` (webhook name), `actor{type,id}`,
+  `targets[]`, `context`, `occurred_at`.
+- **R23 — Customer admins.** Use WorkOS Admin Portal links, minted only for the organization admin role.
+- **R24 — Applications and limits.** One WorkOS application per Ringo surface. API keys are Ringo's own
+  (named, shown once, revocable, `last_used_at`). A stricter limit goes on the operation as
+  `x-ringo-rate-limit: <n>/<s>s per key|ip|organization`.
+
 ## Review checklist
 1. Spectral exits 0 on the changed `openapi.yaml`.
 2. The handler's responses match the spec: IDs, `object`, error codes and headers.
 3. New POSTs dedupe on `Idempotency-Key`.
 4. New webhook events are added to the spec's `webhooks:` and signed.
 5. Any breaking change has a new `Ringo-Version` date and a changelog entry.
+6. New writes emit an audit event and return 403 to an impersonated session where R20 says so.

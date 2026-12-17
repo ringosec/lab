@@ -4,6 +4,10 @@ info: { title: bad, version: '1', description: d, contact: { name: x, url: 'http
 servers: [{ url: 'http://x.test/api' }]
 tags: [{ name: t, description: d }]
 paths:
+  /v1/admin/impersonate:
+    post:
+      x-ringo-rate-limit: lots
+      responses: { '200': { description: ok } }
   /getRepos/:
     get:
       operationId: get_repos
