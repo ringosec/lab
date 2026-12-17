@@ -1,6 +1,6 @@
 # Intent — the scanner as a GitHub Action
 
-**Status:** open · **Opened:** 2026-12-16 · **Owner:** `@ofri-peretz`
+**Status:** shipped (ringosec/scan v1.0.0, 2026-12-17) · **Opened:** 2026-12-16 · **Owner:** `@ofri-peretz`
 
 ## What is wanted
 `uses: ringosec/scan@v1` in any repo's workflow runs the ringosec scanner on that repo's code and
