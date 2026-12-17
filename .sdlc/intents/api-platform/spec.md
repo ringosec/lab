@@ -98,7 +98,7 @@ rule, so we name what we follow instead.
   every preview deployment ([CI guide](https://schemathesis.readthedocs.io/en/stable/guides/cicd/)).
 
 ### Environments and CI
-- **R13 — Four environments, each with its own data and secrets.**
+- **R13 — Four environments, per app, each with its own data and secrets.**
 
   | Environment | Deploys on | Database | Secrets live in |
   |---|---|---|---|
@@ -132,7 +132,47 @@ rule, so we name what we follow instead.
   - Migrations are expand-then-contract: a release only adds; removals ship one release later, so
     promoting an older deployment never meets a schema it cannot read.
 
-## Design — hosting compared
+### Monorepo (Ofri, 2026-12-16)
+Ofri's words: "NestJS will be our default tech stack inside a turborepo monorepo," and "we can start
+with a single monorepo, if it will become bigger we will split it."
+
+- **R15 — One Turborepo monorepo in the ringosec org, cut so it can split later.**
+  ```
+  apps/<name>-api/        one NestJS app each = one Vercel project = one function
+  apps/web/               the dashboard
+  packages/api-spec/      openapi.yaml + spectral.yaml + check.mjs (this folder, moved)
+  packages/api-sdk/       generated types + fetch client, zero runtime deps (R11)
+  packages/api-core/      error envelope (R5), prefixed ULID ids (R3), pagination (R4), signing (R8)
+  ```
+  Apps import only `packages/*`, never another app, so each app can move to its own repo with its
+  packages; a lint rule fails any `apps/* → apps/*` import. `api-spec`, `api-sdk` and `api-core` are
+  versioned like published packages from day one (own `package.json`, no relative paths into the
+  tree), so a split is a publish, not a rewrite.
+- **R16 — Deploy only what changed.** Each Vercel project sets its Ignored Build Step to
+  `npx turbo-ignore`, so a PR that touches only `apps/web` builds no API preview
+  ([turbo-ignore](https://turborepo.com/docs/reference/turbo-ignore),
+  [Turborepo on Vercel](https://vercel.com/docs/monorepos/turborepo)). CI runs
+  `turbo run lint test build --affected`, and `deploy.yml` loops over affected apps.
+- **R17 — Turbo remote cache in GHA.** CI reads Vercel Remote Cache with `TURBO_TEAM` and
+  `TURBO_TOKEN` ([remote caching](https://turborepo.com/docs/core-concepts/remote-caching)). The
+  token is a read/write cache credential, not a deploy one, but it is still a secret: PR workflows
+  from forks run without it (cache misses, never a failure), and same-repo PRs get a read-only
+  token if Vercel offers one at adoption.
+- **R18 — Secrets at the scope where they are shared.** Secrets used by every repo (`TURBO_TOKEN`,
+  the Vercel team id) are org secrets restricted to the repos that need them; per-app values
+  (`DATABASE_URL` per environment) live in that repo's GitHub environments. While there is one
+  repo, both sit at repo level; they move to org level at the first split.
+- **R19 — Each NestJS app is one function, bootstrapped once per instance.** Vercel's NestJS
+  support builds one function from `src/main.ts`
+  ([NestJS on Vercel](https://vercel.com/docs/frameworks/backend/nestjs)). The handler keeps the
+  created Nest app in module scope and reuses it, so only a cold instance pays `NestFactory.create`;
+  Fluid compute serves many requests per instance, which makes cold starts rarer than one per
+  request. Cold-start cost is cut by bundling the app into one file and importing heavy modules
+  lazily ([NestJS serverless FAQ](https://docs.nestjs.com/faq/serverless)). Measure before tuning:
+  `packages/api-core` logs bootstrap time once per instance, and the target is a cold
+  `GET /v1/repos` under 1 s at p95 on staging.
+
+
 Workload assumed at launch: 1M requests/month, 50 ms CPU and ~300 ms wall time each, 1 GB memory.
 
 | | Vercel Pro (Fluid compute) | AWS Lambda + API Gateway (SST) | Cloudflare Workers Paid |
@@ -159,8 +199,9 @@ branching costs $0.01344 per branch-hour, about $9.81 per always-on branch per m
 Vercel lists.
 
 ## Verification
-**Check:** `node .sdlc/intents/api-platform/check.mjs` (run from that folder; CI:
-`.github/workflows/api-spec.yml`). It lints [`openapi.yaml`](./openapi.yaml) with
+**Check:** `node .sdlc/intents/api-platform/check.mjs` (run from that folder). Its CI job is
+[`workflows/lab-api-spec.yml`](./workflows/lab-api-spec.yml), waiting to be copied to
+`.github/workflows/api-spec.yml`: the agent's token cannot write workflow files. It lints [`openapi.yaml`](./openapi.yaml) with
 [`spectral.yaml`](./spectral.yaml) and fails on any error, then lints
 [`fixtures/bad.yaml`](./fixtures/bad.yaml) and fails unless every `ringo-*` rule fires there, so a
 rule that silently stops matching fails the check. The check caught two real gaps on 2026-12-16:
@@ -169,7 +210,7 @@ first no rule fired, because the ruleset targeted only OpenAPI 3.1 and the fixtu
 stayed silent because Spectral skips a `pattern` check on a missing field (they now use `schema`
 with `required`). Now: 19 rules, 0 errors on the sample, 19 of 19 fire on the fixture.
 
-The workflow templates pass `zizmor --min-severity low` and the active one passes
+The workflow templates pass `zizmor --min-severity low` and `lab-api-spec.yml` passes
 `sh check-public-ci.sh`. The templates are not run here: they need the API repo, a Vercel project
 and a Neon project (see Open questions).
 

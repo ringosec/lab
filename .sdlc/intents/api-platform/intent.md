@@ -31,6 +31,8 @@ costs a document; changing them after customers integrate costs a migration and 
   static JSON on a CDN. This intent covers only the authenticated platform API.
 
 ## Constraints
+- Stack (Ofri, 2026-12-16): NestJS in one Turborepo monorepo in the ringosec org, split into more
+  monorepos only when it grows too big.
 - Budget: the whole company runs on ~$500–600/month (`foundation/strategy`). The API's share at
   launch should be under $50/month.
 - PRINCIPLES.md: packages, not services; zero external dependencies in what ships to customers;
