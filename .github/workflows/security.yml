@@ -35,3 +35,11 @@ jobs:
       - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           sarif_file: scorecard.sarif
+  ringosec:
+    # Dogfood: our own Action on our own code. Findings show as annotations on the PR.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ringosec/scan@b11a1c96768976b8916f7c2b9995bd6fdb3bd552 # v1.0.0
