@@ -6,6 +6,10 @@ session cookie, `canBuy`). This intent adds the one host every app signs in thro
 the profile page and sign-out everywhere. It reuses the workos helpers, secrets and test users.
 
 ## What is wanted
+**Goal (Ofri):** RingoSec is ready to run many applications on one identity. Each app registers as a
+client: an id, its allowed `return_to` origins and a name, kept as data in one file. Adding an app is one
+entry and needs no code change. The profile, the orgs and billing belong to the user, never to one app.
+
 `accounts.ringosec.com` is the one place a person signs up, signs in and signs out of Ringo Security.
 Any ringosec app (ringosec.com, a future dashboard, the MCP connectors' web consent step) sends the user to
 `https://accounts.ringosec.com/signin?return_to=<url>`, and the user comes back to that URL signed in.
@@ -30,7 +34,7 @@ and its own sign-out. One host, planned before the first app builds sign-in, mea
 - **Highly simple.** No database. Plain `fetch` and WebCrypto, as in the workos spec. Interlace design
   system for the page.
 - **No open redirect.** `return_to` must parse as an absolute `https:` URL whose origin is on a fixed
-  allowlist of ringosec origins. Anything else lands on the profile page.
+  allowlist: the origins the requesting client registered. Anything else is refused.
 - **PKCE (S256) and `state` on every redirect** to the provider, checked on the way back.
 - **Cookies are `HttpOnly; Secure; SameSite=Lax`**, host-only (`__Host-` prefix), and sealed.
 - **Sign-out works from every app** and is covered by the check: after it, the app shows signed-out and the
@@ -43,6 +47,9 @@ and its own sign-out. One host, planned before the first app builds sign-in, mea
   staging, using test users from `ringosec/test/fixtures.json`, and exits non-zero on any failure.
 - The same command attacks each security rule above (bad `return_to`, wrong `state`, cross-origin POST, portal
   for an org the user doesn't administer) and sees each one refused.
+- The same command proves two different registered apps share one sign-in (signing in on one signs the
+  user in on the other with no second provider visit, and both show the same account), and that an
+  unregistered origin is refused.
 - `ringosec/TESTING.md` lists the command, its environment and its secrets.
 
 ## Open questions
