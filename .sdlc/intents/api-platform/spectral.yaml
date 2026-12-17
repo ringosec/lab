@@ -190,3 +190,118 @@ rules:
             - contains: { properties: { $ref: { const: '#/components/parameters/WebhookId' } }, required: [$ref] }
             - contains: { properties: { $ref: { const: '#/components/parameters/WebhookTimestamp' } }, required: [$ref] }
             - contains: { properties: { $ref: { const: '#/components/parameters/WebhookSignature' } }, required: [$ref] }
+
+  # Added from standards-matrix.md: each rule names the matrix row it enforces.
+  ringo-server-https-root:
+    description: R2. Servers are https origins with no path; the version lives in paths (/v1).
+    severity: error
+    given: $.servers[*]
+    then: { field: url, function: pattern, functionOptions: { match: '^https://[^/]+$' } }
+
+  ringo-query-param-snake:
+    description: R4. Query parameters (filters, pagination) are snake_case.
+    severity: error
+    given: $..parameters[?(@ && @.in == 'query')]
+    then: { field: name, function: casing, functionOptions: { type: snake } }
+
+  ringo-limit-bounds:
+    description: R4. limit is an integer from 1 to 100, default 10, as WorkOS.
+    severity: error
+    given: $.components.parameters.Limit.schema
+    then:
+      function: schema
+      functionOptions:
+        schema: { required: [minimum, maximum, default], properties: { minimum: { const: 1 }, maximum: { const: 100 }, default: { const: 10 } } }
+
+  ringo-order-enum:
+    description: R4. order is asc|desc, default desc, as WorkOS (not Clerk's order_by=-field).
+    severity: error
+    given: $.components.parameters.Order.schema
+    then:
+      function: schema
+      functionOptions:
+        schema: { required: [enum, default], properties: { enum: { const: [asc, desc] }, default: { const: desc } } }
+
+  ringo-object-const:
+    description: R3. The `object` property is a const naming the type, e.g. const repo.
+    severity: error
+    given: $.components.schemas[*].properties.object
+    then: { field: const, function: truthy }
+
+  ringo-unauthorized:
+    description: R5/R10. Every operation documents 401 for a missing, bad or under-scoped key.
+    severity: error
+    given: $.paths[*][get,put,post,patch,delete].responses
+    then: { field: '401', function: truthy }
+
+  ringo-validation-422:
+    description: R5. Every write documents 422 with the errors[] envelope.
+    severity: error
+    given: $.paths[*][put,post,patch].responses
+    then: { field: '422', function: truthy }
+
+  ringo-idempotency-conflict:
+    description: R6. Every POST documents 409 for an Idempotency-Key reused with another body.
+    severity: error
+    given: $.paths[*].post.responses
+    then: { field: '409', function: truthy }
+
+  ringo-request-id-errors:
+    description: R9. Error responses send X-Request-Id too.
+    severity: error
+    given: $.components.responses[*]
+    then:
+      function: schema
+      functionOptions: { schema: { required: [headers], properties: { headers: { required: [X-Request-Id] } } } }
+
+  ringo-info-version-date:
+    description: R1/R7. info.version is the API version date (YYYY-MM-DD), as Clerk's dated spec files.
+    severity: error
+    given: $.info
+    then: { field: version, function: pattern, functionOptions: { match: '^\d{4}-\d{2}-\d{2}$' } }
+
+  ringo-deprecation-sunset:
+    description: R7. A deprecated operation names its removal date in x-ringo-sunset.
+    severity: error
+    given: $.paths[*][?(@.deprecated === true)]
+    then:
+      function: schema
+      functionOptions: { schema: { required: [x-ringo-sunset], properties: { x-ringo-sunset: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$' } } } }
+
+  ringo-event-envelope:
+    description: R8. A webhook body is { id, object, type, created_at, data }.
+    severity: error
+    given: $.webhooks[*].post
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          required: [requestBody]
+          properties:
+            requestBody:
+              required: [content]
+              properties:
+                content:
+                  required: [application/json]
+                  properties:
+                    application/json:
+                      required: [schema]
+                      properties:
+                        schema:
+                          required: [required]
+                          properties:
+                            required:
+                              allOf:
+                                - contains: { const: id }
+                                - contains: { const: object }
+                                - contains: { const: type }
+                                - contains: { const: created_at }
+                                - contains: { const: data }
+
+  ringo-bearer-scheme:
+    description: R10. The only security scheme is HTTP bearer (secret keys), never api keys in a query.
+    severity: error
+    given: $.components.securitySchemes[*]
+    then:
+      function: schema
+      functionOptions: { schema: { required: [type, scheme], properties: { type: { const: http }, scheme: { const: bearer } } } }

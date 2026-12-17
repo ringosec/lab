@@ -23,12 +23,16 @@ stops firing on `fixtures/bad.yaml`.
 **Order of work:** change `openapi.yaml` first, run Spectral, then write the handler. The spec is
 the source of truth (R1).
 
-## R1 — OpenAPI 3.1, spec-first `[ringo-openapi-3-1]`
+Where each rule comes from: [`standards-matrix.md`](../../../.sdlc/intents/api-platform/standards-matrix.md)
+lists 57 WorkOS and Clerk conventions, each with a source link, where the two differ, and Ringo's pick.
+Read it before you change a rule or add one that WorkOS or Clerk already covers.
+
+## R1 — OpenAPI 3.1, spec-first `[ringo-openapi-3-1, ringo-info-version-date]`
 - Do: `openapi: 3.1.0`. Edit the spec in the same PR as the handler, and edit it first.
 - Don't: generate the spec from NestJS decorators, or ship a route the spec does not declare.
 - Source: Clerk publishes dated OpenAPI files, [clerk/openapi-specs](https://github.com/clerk/openapi-specs).
 
-## R2 — Resource-oriented REST `[ringo-path-shape, ringo-operation-id-camel, ringo-snake-case-fields]`
+## R2 — Resource-oriented REST `[ringo-path-shape, ringo-operation-id-camel, ringo-snake-case-fields, ringo-server-https-root]`
 - Do: `/v1/<plural_snake_case>/{id}`, camelCase `operationId`, snake_case JSON fields.
 - Don't: verbs in paths (`/getRepos`), camelCase fields (`fullName`).
 ```http
@@ -37,7 +41,7 @@ GET /v1/webhook_endpoints/we_01JF8Y…   operationId: getWebhookEndpoint
 ```
 - Source: WorkOS [User object](https://workos.com/docs/reference/authkit/user).
 
-## R3 — Prefixed IDs, `object`, ISO timestamps `[ringo-id-prefix, ringo-object-field, ringo-timestamps-iso]`
+## R3 — Prefixed IDs, `object`, ISO timestamps `[ringo-id-prefix, ringo-object-field, ringo-object-const, ringo-timestamps-iso]`
 - Do: `id` is `<type>_<ULID>` and its schema has a `pattern` starting with that prefix. Every
   resource has `object: "<type>"`. Every `*_at` field is `format: date-time`.
 - Don't: bare UUIDs, integer epoch timestamps, resources without `object`.
@@ -48,7 +52,7 @@ GET /v1/webhook_endpoints/we_01JF8Y…   operationId: getWebhookEndpoint
 - Source: WorkOS IDs are prefix + ULID with `object` ([User](https://workos.com/docs/reference/authkit/user));
   Clerk prefixes too and returns `object` ([Backend API](https://clerk.com/docs/reference/backend/overview.md)).
 
-## R4 — Cursor pagination `[ringo-list-params, ringo-list-envelope]`
+## R4 — Cursor pagination `[ringo-list-params, ringo-list-envelope, ringo-limit-bounds, ringo-order-enum, ringo-query-param-snake]`
 - Do: list endpoints take `before`, `after`, `limit` (1–100, default 10) and `order`, and return
   the list envelope.
 - Don't: `page`/`offset`, a bare array, `items`, `total_count`.
@@ -61,7 +65,7 @@ GET /v1/repos?limit=2&after=repo_01JF…
   ([paginated response](https://clerk.com/docs/reference/backend/types/paginated-resource-response));
   we do not, because offsets skip or repeat rows when data changes between pages.
 
-## R5 — One error envelope `[ringo-error-ref, ringo-error-envelope]`
+## R5 — One error envelope `[ringo-error-ref, ringo-error-envelope, ringo-unauthorized, ringo-validation-422]`
 - Do: every 4xx/5xx is a `$ref` to `#/components/responses/*`, and the body is `Error`.
 - Don't: inline error schemas, `{ "detail": … }`, HTML error pages.
 ```json
@@ -72,7 +76,7 @@ GET /v1/repos?limit=2&after=repo_01JF…
   ([errors](https://clerk.com/docs/guides/development/errors/backend-api.md)); WorkOS documents
   status codes only ([errors](https://workos.com/docs/reference/errors)).
 
-## R6 — Idempotency keys `[ringo-idempotency-key]`
+## R6 — Idempotency keys `[ringo-idempotency-key, ringo-idempotency-conflict]`
 - Do: every POST declares the `Idempotency-Key` header. The same key with the same body within
   24 hours replays the first response; the same key with a different body returns 409.
 - Don't: a POST that can create two resources when it is retried.
@@ -83,14 +87,14 @@ Idempotency-Key: 5d1c…    → 201 the first time, the same 201 on retry
 - Source: neither WorkOS nor Clerk documents this; we follow
   [Stripe](https://docs.stripe.com/api/idempotent_requests).
 
-## R7 — Dated versions `[ringo-version-header]`
+## R7 — Dated versions `[ringo-version-header, ringo-deprecation-sunset]`
 - Do: every operation accepts `Ringo-Version: YYYY-MM-DD`. A request without it uses the version
   pinned to its key. A breaking change ships as a new date.
 - Don't: `/v2` for a field change, or a breaking change without a new date (oasdiff fails the PR).
 - Source: Clerk `Clerk-API-Version`
   ([versioning](https://clerk.com/docs/guides/development/upgrading/versioning)).
 
-## R8 — Signed webhooks `[ringo-webhook-event-name, ringo-webhook-signed]`
+## R8 — Signed webhooks `[ringo-webhook-event-name, ringo-webhook-signed, ringo-event-envelope]`
 - Do: name events `<resource>.<past_verb>`. Sign them per [Standard Webhooks](https://www.standardwebhooks.com/)
   with a `whsec_` secret. Keep `webhook-id` the same across retries. Receivers reject timestamps
   more than 5 minutes old.
@@ -105,7 +109,7 @@ The signed content is `<webhook-id>.<webhook-timestamp>.<raw body>`, signed with
 - Source: Clerk via Svix ([webhooks](https://clerk.com/docs/guides/development/webhooks/overview));
   WorkOS `WorkOS-Signature: t=…,v1=…` ([webhooks](https://workos.com/docs/events/data-syncing/webhooks)).
 
-## R9 — Rate limits and request IDs `[ringo-rate-limited, ringo-success-headers]`
+## R9 — Rate limits and request IDs `[ringo-rate-limited, ringo-success-headers, ringo-request-id-errors]`
 - Do: every operation declares a 429 response with `Retry-After`. Every 2xx declares
   `X-Request-Id` and `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset`.
 - Don't: return a 429 without `Retry-After`, or omit the request ID that support needs to trace
@@ -117,7 +121,7 @@ The signed content is `<webhook-id>.<webhook-timestamp>.<raw body>`, signed with
 - Source: WorkOS [rate limits](https://workos.com/docs/reference/rate-limits); Clerk
   [system limits](https://clerk.com/docs/guides/how-clerk-works/system-limits).
 
-## R10 — Scoped secret keys `[ringo-bearer-auth, ringo-scopes]`
+## R10 — Scoped secret keys `[ringo-bearer-auth, ringo-bearer-scheme, ringo-scopes]`
 - Do: send `Authorization: Bearer sk_test_…` or `sk_live_…`. Every operation declares
   `x-ringo-scopes: [<resource>:read|write]`.
 - Don't: unauthenticated operations (other than the static verdict API, which lives outside this

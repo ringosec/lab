@@ -1,7 +1,7 @@
 # Breaks every ringo-* rule at least once. check.mjs asserts each rule fires here.
 openapi: 3.0.3
 info: { title: bad, version: '1', description: d, contact: { name: x, url: 'https://x.test' } }
-servers: [{ url: 'https://x.test' }]
+servers: [{ url: 'http://x.test/api' }]
 tags: [{ name: t, description: d }]
 paths:
   /getRepos/:
@@ -10,9 +10,11 @@ paths:
       summary: s
       description: d
       tags: [t]
+      deprecated: true
       x-ringo-scopes: [everything]
       parameters:
         - { name: page, in: query, schema: { type: integer } }
+        - { name: pageSize, in: query, schema: { type: integer } }
       responses:
         '200':
           description: ok
@@ -39,6 +41,13 @@ webhooks:
       responses:
         '200': { description: ok }
 components:
+  securitySchemes:
+    key: { type: apiKey, in: query, name: key }
+  parameters:
+    Limit: { name: limit, in: query, schema: { type: integer, maximum: 1000 } }
+    Order: { name: order, in: query, schema: { type: string, enum: [ASC, DESC] } }
+  responses:
+    Oops: { description: no request id }
   schemas:
     Error:
       type: object
@@ -50,3 +59,8 @@ components:
         id: { type: string, format: uuid }
         fullName: { type: string }
         created_at: { type: integer }
+    Team:
+      type: object
+      properties:
+        id: { type: string }
+        object: { type: string }

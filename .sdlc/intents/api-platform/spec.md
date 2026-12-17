@@ -14,6 +14,8 @@ small always-on database.
 
 ## Requirements
 
+[`standards-matrix.md`](./standards-matrix.md) maps every WorkOS and Clerk convention to the rule below that holds it.
+
 ### API standard (enforced by [`spectral.yaml`](./spectral.yaml))
 Rule names in brackets. "Neither documents it" means we read both providers' docs and found no
 rule, so we name what we follow instead.

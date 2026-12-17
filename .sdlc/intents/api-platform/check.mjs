@@ -6,7 +6,10 @@ import { readFileSync } from 'node:fs';
 const lint = (file) => {
   try {
     return JSON.parse(execFileSync('npx', ['-y', '@stoplight/spectral-cli@6.17.1', 'lint', '-q', '-r', 'spectral.yaml', '-f', 'json', file], { encoding: 'utf8' }) || '[]');
-  } catch (e) { return JSON.parse(e.stdout || '[]'); } // spectral exits 1 when it finds errors
+  } catch (e) { // spectral exits 1 when it finds errors; any other exit is a crash, not a pass
+    if (e.status !== 1) throw new Error(`spectral crashed on ${file}: ${e.stderr}`);
+    return JSON.parse(e.stdout);
+  }
 };
 
 const rules = [...readFileSync('spectral.yaml', 'utf8').matchAll(/^  (ringo-[a-z0-9-]+):/gm)].map((m) => m[1]);
