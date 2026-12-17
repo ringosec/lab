@@ -1,0 +1,192 @@
+# Ringo API standard, as lint rules. Every rule below is a spec.md requirement (R-number in the
+# description) and is proven to fire by fixtures/bad.yaml (check.mjs). Run:
+#   npx -y @stoplight/spectral-cli@6 lint --ruleset spectral.yaml openapi.yaml
+extends: [[spectral:oas, recommended]]
+formats: [oas3] # 3.0 too, so ringo-openapi-3-1 can reject it
+rules:
+  # Spec-first on OpenAPI 3.1 (R1).
+  ringo-openapi-3-1:
+    description: R1. The spec is OpenAPI 3.1.
+    severity: error
+    given: $
+    then: { field: openapi, function: pattern, functionOptions: { match: '^3\.1\.' } }
+
+  # Resource-oriented paths: /v1, then snake_case plural nouns and {snake_id} params (R2).
+  ringo-path-shape:
+    description: R2. Paths are /v1/<snake_case resources>/{param}; no verbs, no trailing slash.
+    message: '{{property}} is not /v1/<snake_case>/{param}'
+    severity: error
+    given: $.paths
+    then: { field: '@key', function: pattern, functionOptions: { match: '^/v1(/([a-z][a-z0-9_]*|\{[a-z][a-z0-9_]*\}))+$' } }
+
+  ringo-operation-id-camel:
+    description: R2. operationId is camelCase; SDK method names come from it.
+    severity: error
+    given: $.paths[*][get,put,post,patch,delete]
+    then: { field: operationId, function: casing, functionOptions: { type: camel } }
+
+  ringo-snake-case-fields:
+    description: R2. JSON fields are snake_case, as WorkOS and Clerk use.
+    severity: error
+    given: $..properties
+    then: { field: '@key', function: casing, functionOptions: { type: snake } }
+
+  # Prefixed IDs and an `object` discriminator on every resource (R3).
+  ringo-id-prefix:
+    description: R3. Resource ids carry a type prefix, e.g. pattern '^repo_[0-9A-HJKMNP-TV-Z]{26}$'.
+    severity: error
+    given: $.components.schemas[*].properties.id
+    then: { function: schema, functionOptions: { schema: { required: [pattern], properties: { pattern: { pattern: '^\^[a-z][a-z_]*_' } } } } }
+
+  ringo-object-field:
+    description: R3. A resource with an id also has `object` naming its type.
+    severity: error
+    given: $.components.schemas[?(@.properties && @.properties.id)].properties
+    then: { field: object, function: truthy }
+
+  ringo-timestamps-iso:
+    description: R3. *_at fields are ISO 8601 date-time strings.
+    severity: error
+    given: $..properties[?(@property.match(/_at$/))]
+    then: { function: schema, functionOptions: { schema: { required: [format], properties: { format: { const: date-time } } } } }
+
+  # Cursor pagination on every collection GET (R4).
+  ringo-list-params:
+    description: R4. A collection GET takes before, after, limit and order.
+    severity: error
+    resolved: false
+    given: $.paths[?(!@property.match(/\}$/))].get
+    then:
+      field: parameters
+      function: schema
+      functionOptions:
+        schema:
+          type: array
+          allOf:
+            - contains: { properties: { $ref: { const: '#/components/parameters/Before' } }, required: [$ref] }
+            - contains: { properties: { $ref: { const: '#/components/parameters/After' } }, required: [$ref] }
+            - contains: { properties: { $ref: { const: '#/components/parameters/Limit' } }, required: [$ref] }
+            - contains: { properties: { $ref: { const: '#/components/parameters/Order' } }, required: [$ref] }
+
+  ringo-list-envelope:
+    description: R4. A collection GET returns { object, data, list_metadata }.
+    severity: error
+    given: $.paths[?(!@property.match(/\}$/))].get.responses.200.content.application/json.schema
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          required: [properties]
+          properties: { properties: { required: [object, data, list_metadata] } }
+
+  # One error envelope (R5).
+  ringo-error-ref:
+    description: R5. Every 4xx/5xx response is a shared components/responses entry.
+    severity: error
+    resolved: false
+    given: $.paths[*][get,put,post,patch,delete].responses[?(@property.match(/^[45]/))]
+    then: { function: schema, functionOptions: { schema: { required: [$ref], properties: { $ref: { pattern: '^#/components/responses/' } } } } }
+
+  ringo-error-envelope:
+    description: R5. The Error schema is { code, message, errors[] }.
+    severity: error
+    given: $.components.schemas
+    then:
+      field: Error
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          required: [required, properties]
+          properties:
+            required: { allOf: [{ contains: { const: code } }, { contains: { const: message } }] }
+            properties: { required: [code, message, errors] }
+
+  ringo-rate-limited:
+    description: R9. Every operation documents 429 Too Many Requests.
+    severity: error
+    given: $.paths[*][get,put,post,patch,delete].responses
+    then: { field: '429', function: truthy }
+
+  # Idempotency keys on POST (R6).
+  ringo-idempotency-key:
+    description: R6. Every POST accepts Idempotency-Key.
+    severity: error
+    resolved: false
+    given: $.paths[*].post
+    then:
+      field: parameters
+      function: schema
+      functionOptions:
+        schema:
+          type: array
+          contains: { properties: { $ref: { const: '#/components/parameters/IdempotencyKey' } }, required: [$ref] }
+
+  # Date versioning in a header (R7).
+  ringo-version-header:
+    description: R7. Every operation accepts the Ringo-Version date header.
+    severity: error
+    resolved: false
+    given: $.paths[*][get,put,post,patch,delete]
+    then:
+      field: parameters
+      function: schema
+      functionOptions:
+        schema:
+          type: array
+          contains: { properties: { $ref: { const: '#/components/parameters/RingoVersion' } }, required: [$ref] }
+
+  # Request id and rate-limit headers on success (R9).
+  ringo-success-headers:
+    description: R9. 2xx responses send X-Request-Id and RateLimit-Limit/Remaining/Reset.
+    severity: error
+    given: $.paths[*][get,put,post,patch,delete].responses[?(@property.match(/^2/))]
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          required: [headers]
+          properties:
+            headers: { required: [X-Request-Id, RateLimit-Limit, RateLimit-Remaining, RateLimit-Reset] }
+
+  # Key scopes (R10).
+  ringo-scopes:
+    description: R10. Every operation names the API key scopes it needs, as resource:read|write.
+    severity: error
+    given: $.paths[*][get,put,post,patch,delete]
+    then:
+      field: x-ringo-scopes
+      function: schema
+      functionOptions:
+        schema: { type: array, minItems: 1, items: { type: string, pattern: '^[a-z_]+:(read|write)$' } }
+
+  ringo-bearer-auth:
+    description: R10. The API authenticates with a bearer secret key, globally.
+    severity: error
+    given: $
+    then: { field: security, function: truthy }
+
+  # Signed webhooks (R8), as OpenAPI 3.1 `webhooks`.
+  ringo-webhook-event-name:
+    description: R8. Webhook events are named resource.past_tense_verb, e.g. verdict.created.
+    severity: error
+    given: $.webhooks
+    then: { field: '@key', function: pattern, functionOptions: { match: '^[a-z_]+\.[a-z_]+$' } }
+
+  ringo-webhook-signed:
+    description: R8. Every webhook carries the Standard Webhooks id, timestamp and signature headers.
+    severity: error
+    resolved: false
+    given: $.webhooks[*].post
+    then:
+      field: parameters
+      function: schema
+      functionOptions:
+        schema:
+          type: array
+          allOf:
+            - contains: { properties: { $ref: { const: '#/components/parameters/WebhookId' } }, required: [$ref] }
+            - contains: { properties: { $ref: { const: '#/components/parameters/WebhookTimestamp' } }, required: [$ref] }
+            - contains: { properties: { $ref: { const: '#/components/parameters/WebhookSignature' } }, required: [$ref] }

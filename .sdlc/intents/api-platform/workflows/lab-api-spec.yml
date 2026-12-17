@@ -1,0 +1,19 @@
+# Proves the API-platform Spectral ruleset (spec .sdlc/intents/api-platform/spec.md): the sample spec
+# passes and every ringo-* rule fails the bad fixture. Reads no secret.
+name: api-spec
+on:
+  pull_request:
+    paths: ['.sdlc/intents/api-platform/**', '.github/workflows/api-spec.yml']
+  push:
+    branches: [main]
+    paths: ['.sdlc/intents/api-platform/**', '.github/workflows/api-spec.yml']
+permissions:
+  contents: read
+jobs:
+  ruleset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: node check.mjs
+        working-directory: .sdlc/intents/api-platform

@@ -1,0 +1,293 @@
+openapi: 3.1.0
+info:
+  title: Ringo Security API (sample)
+  version: '2026-12-16'
+  description: >
+    The smallest spec that passes spectral.yaml. It shows each rule once: one collection, one
+    resource, one create, one webhook. The real API copies these shapes.
+  contact: { name: Ringo Security, url: 'https://ringosec.com' }
+  license: { name: FSL-1.1-ALv2, identifier: FSL-1.1-ALv2 }
+servers:
+  - url: https://api.ringosec.com
+security:
+  - secret_key: []
+tags:
+  - { name: repos, description: Repositories Ringo watches. }
+  - { name: webhook_endpoints, description: Where Ringo sends events. }
+paths:
+  /v1/repos:
+    get:
+      operationId: listRepos
+      summary: List repositories
+      description: Repositories the key's organization watches, newest first.
+      tags: [repos]
+      x-ringo-scopes: ['repos:read']
+      parameters:
+        - $ref: '#/components/parameters/RingoVersion'
+        - $ref: '#/components/parameters/Before'
+        - $ref: '#/components/parameters/After'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Order'
+      responses:
+        '200':
+          description: A page of repositories.
+          headers:
+            X-Request-Id: { $ref: '#/components/headers/X-Request-Id' }
+            RateLimit-Limit: { $ref: '#/components/headers/RateLimit-Limit' }
+            RateLimit-Remaining: { $ref: '#/components/headers/RateLimit-Remaining' }
+            RateLimit-Reset: { $ref: '#/components/headers/RateLimit-Reset' }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [object, data, list_metadata]
+                properties:
+                  object: { type: string, const: list }
+                  data: { type: array, items: { $ref: '#/components/schemas/Repo' } }
+                  list_metadata: { $ref: '#/components/schemas/ListMetadata' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/repos/{repo_id}:
+    get:
+      operationId: getRepo
+      summary: Get a repository
+      description: One repository by id.
+      tags: [repos]
+      x-ringo-scopes: ['repos:read']
+      parameters:
+        - $ref: '#/components/parameters/RingoVersion'
+        - { name: repo_id, in: path, required: true, schema: { $ref: '#/components/schemas/RepoId' } }
+      responses:
+        '200':
+          description: The repository.
+          headers:
+            X-Request-Id: { $ref: '#/components/headers/X-Request-Id' }
+            RateLimit-Limit: { $ref: '#/components/headers/RateLimit-Limit' }
+            RateLimit-Remaining: { $ref: '#/components/headers/RateLimit-Remaining' }
+            RateLimit-Reset: { $ref: '#/components/headers/RateLimit-Reset' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Repo' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/webhook_endpoints:
+    post:
+      operationId: createWebhookEndpoint
+      summary: Create a webhook endpoint
+      description: Ringo signs every delivery with the endpoint's whsec_ secret.
+      tags: [webhook_endpoints]
+      x-ringo-scopes: ['webhook_endpoints:write']
+      parameters:
+        - $ref: '#/components/parameters/RingoVersion'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url, events]
+              properties:
+                url: { type: string, format: uri }
+                events: { type: array, items: { type: string, example: verdict.created } }
+      responses:
+        '201':
+          description: The endpoint. `secret` is returned once.
+          headers:
+            X-Request-Id: { $ref: '#/components/headers/X-Request-Id' }
+            RateLimit-Limit: { $ref: '#/components/headers/RateLimit-Limit' }
+            RateLimit-Remaining: { $ref: '#/components/headers/RateLimit-Remaining' }
+            RateLimit-Reset: { $ref: '#/components/headers/RateLimit-Reset' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WebhookEndpoint' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/IdempotencyConflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+webhooks:
+  verdict.created:
+    post:
+      operationId: verdictCreated
+      summary: A verdict was created
+      description: Sent when Ringo finishes a verdict for a package a watched repo uses.
+      x-ringo-scopes: ['webhook_endpoints:read']
+      parameters:
+        - $ref: '#/components/parameters/RingoVersion'
+        - $ref: '#/components/parameters/WebhookId'
+        - $ref: '#/components/parameters/WebhookTimestamp'
+        - $ref: '#/components/parameters/WebhookSignature'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, object, type, created_at, data]
+              properties:
+                id: { type: string, pattern: '^evt_[0-9A-HJKMNP-TV-Z]{26}$' }
+                object: { type: string, const: event }
+                type: { type: string, const: verdict.created }
+                created_at: { type: string, format: date-time }
+                data: { type: object }
+      responses:
+        '200':
+          description: Return any 2xx within 15 s; anything else is retried.
+          headers:
+            X-Request-Id: { $ref: '#/components/headers/X-Request-Id' }
+            RateLimit-Limit: { $ref: '#/components/headers/RateLimit-Limit' }
+            RateLimit-Remaining: { $ref: '#/components/headers/RateLimit-Remaining' }
+            RateLimit-Reset: { $ref: '#/components/headers/RateLimit-Reset' }
+components:
+  securitySchemes:
+    secret_key:
+      type: http
+      scheme: bearer
+      description: 'A secret key: sk_test_… (test) or sk_live_… (live), each limited to its scopes.'
+  parameters:
+    RingoVersion:
+      name: Ringo-Version
+      in: header
+      required: false
+      description: API version date. Omitted, the version pinned on the key applies.
+      schema: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$', example: '2026-12-16' }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: Any unique string up to 255 chars. The first result is replayed for 24 hours.
+      schema: { type: string, maxLength: 255 }
+    Before:
+      name: before
+      in: query
+      description: Return the page before this object id.
+      schema: { type: string }
+    After:
+      name: after
+      in: query
+      description: Return the page after this object id.
+      schema: { type: string }
+    Limit:
+      name: limit
+      in: query
+      description: Page size.
+      schema: { type: integer, minimum: 1, maximum: 100, default: 10 }
+    Order:
+      name: order
+      in: query
+      description: Sort by created_at.
+      schema: { type: string, enum: [asc, desc], default: desc }
+    WebhookId:
+      name: webhook-id
+      in: header
+      required: true
+      description: Same across retries of one event; dedupe on it.
+      schema: { type: string }
+    WebhookTimestamp:
+      name: webhook-timestamp
+      in: header
+      required: true
+      description: Unix seconds. Reject if more than 300 s from now.
+      schema: { type: integer }
+    WebhookSignature:
+      name: webhook-signature
+      in: header
+      required: true
+      description: 'v1,<base64 HMAC-SHA256 of "{webhook-id}.{webhook-timestamp}.{body}">, space-separated during secret rotation.'
+      schema: { type: string }
+  headers:
+    X-Request-Id:
+      description: Quote this to support.
+      schema: { type: string, pattern: '^req_' }
+    RateLimit-Limit:
+      description: Requests allowed in the window.
+      schema: { type: integer }
+    RateLimit-Remaining:
+      description: Requests left in the window.
+      schema: { type: integer }
+    RateLimit-Reset:
+      description: Seconds until the window resets.
+      schema: { type: integer }
+    Retry-After:
+      description: Seconds to wait before retrying.
+      schema: { type: integer }
+  responses:
+    Unauthorized:
+      description: Missing, invalid or revoked key, or a key without the operation's scope.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/X-Request-Id' }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: No such object for this key's organization.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/X-Request-Id' }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    IdempotencyConflict:
+      description: The Idempotency-Key was reused with a different body.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/X-Request-Id' }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    ValidationFailed:
+      description: The body is invalid; `errors[]` lists each field.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/X-Request-Id' }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    TooManyRequests:
+      description: Rate limited.
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/X-Request-Id' }
+        Retry-After: { $ref: '#/components/headers/Retry-After' }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string, description: Stable, machine-readable, e.g. validation_failed. }
+        message: { type: string, description: For people; may change. }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [code, message]
+            properties:
+              field: { type: string }
+              code: { type: string }
+              message: { type: string }
+    ListMetadata:
+      type: object
+      required: [before, after]
+      properties:
+        before: { type: ['string', 'null'] }
+        after: { type: ['string', 'null'] }
+    RepoId:
+      type: string
+      pattern: '^repo_[0-9A-HJKMNP-TV-Z]{26}$'
+    Repo:
+      type: object
+      required: [id, object, full_name, created_at]
+      properties:
+        id: { type: string, pattern: '^repo_[0-9A-HJKMNP-TV-Z]{26}$' }
+        object: { type: string, const: repo }
+        full_name: { type: string, example: acme/api }
+        created_at: { type: string, format: date-time }
+    WebhookEndpoint:
+      type: object
+      required: [id, object, url, events, created_at]
+      properties:
+        id: { type: string, pattern: '^we_[0-9A-HJKMNP-TV-Z]{26}$' }
+        object: { type: string, const: webhook_endpoint }
+        url: { type: string, format: uri }
+        events: { type: array, items: { type: string } }
+        secret: { type: string, pattern: '^whsec_', description: Returned on create only. }
+        created_at: { type: string, format: date-time }

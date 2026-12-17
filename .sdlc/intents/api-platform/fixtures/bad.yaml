@@ -1,0 +1,52 @@
+# Breaks every ringo-* rule at least once. check.mjs asserts each rule fires here.
+openapi: 3.0.3
+info: { title: bad, version: '1', description: d, contact: { name: x, url: 'https://x.test' } }
+servers: [{ url: 'https://x.test' }]
+tags: [{ name: t, description: d }]
+paths:
+  /getRepos/:
+    get:
+      operationId: get_repos
+      summary: s
+      description: d
+      tags: [t]
+      x-ringo-scopes: [everything]
+      parameters:
+        - { name: page, in: query, schema: { type: integer } }
+      responses:
+        '200':
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/Repo' } }
+        '404':
+          description: inline error
+  /v1/repos:
+    post:
+      operationId: createRepo
+      summary: s
+      description: d
+      tags: [t]
+      responses:
+        '201': { description: created }
+webhooks:
+  VerdictCreated:
+    post:
+      operationId: verdictCreated
+      responses:
+        '200': { description: ok }
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        detail: { type: string }
+    Repo:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        fullName: { type: string }
+        created_at: { type: integer }

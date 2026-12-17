@@ -1,0 +1,43 @@
+# Template for the future API repo. main -> staging on every push; staging -> production by hand,
+# behind the `production` environment's required reviewer (the AI-SDLC Deploy gate).
+# Vercel auth is GitHub OIDC (no VERCEL_TOKEN); the only stored secrets are each environment's DB URL.
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deployment: { description: 'Staging deployment URL to promote', required: true }
+permissions:
+  contents: read
+concurrency: { group: deploy, cancel-in-progress: false }
+jobs:
+  staging:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: staging
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: npm ci
+      - run: npm run db:migrate # expand-only migrations; contract runs a release later
+        env: { DATABASE_URL: '${{ secrets.DATABASE_URL }}' }
+      - uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
+        with: { team: ringosec, policy: deploy-staging } # policy created by `vercel oidc-policies create`
+      - run: npx -y vercel@69.4.0 deploy --target=staging
+  production:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: production # required reviewer: @ofri-peretz
+    permissions: { contents: read, id-token: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: npm ci
+      - run: npm run db:migrate
+        env: { DATABASE_URL: '${{ secrets.DATABASE_URL }}' }
+      - uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
+        with: { team: ringosec, policy: promote-production }
+      - run: npx -y vercel@69.4.0 promote "$DEPLOYMENT" --yes
+        env: { DEPLOYMENT: '${{ inputs.deployment }}' }

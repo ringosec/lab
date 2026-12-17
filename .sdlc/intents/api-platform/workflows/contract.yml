@@ -1,0 +1,23 @@
+# Template for the future API repo. Vercel's Git integration builds each PR preview and the Neon
+# integration gives it its own database branch, so no PR workflow holds a deploy or DB secret.
+# Vercel reports the preview back as a GitHub deployment; this runs the OpenAPI contract against it.
+name: contract
+on:
+  deployment_status:
+permissions:
+  contents: read
+jobs:
+  schemathesis:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Preview'
+    runs-on: ubuntu-latest
+    environment: preview # holds the one secret below; no required reviewer (previews are disposable)
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: schemathesis/action@21bf6e21c84877e5623e649bef771f75693a82b8 # v3.3.0
+        with:
+          schema: openapi.yaml
+          base-url: ${{ github.event.deployment_status.environment_url }}
+          args: >-
+            --header "x-vercel-protection-bypass: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}"
+            --header "Authorization: Bearer ${{ secrets.RINGO_TEST_SECRET_KEY }}"

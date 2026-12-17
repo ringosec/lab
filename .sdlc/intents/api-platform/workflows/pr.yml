@@ -1,0 +1,34 @@
+# Template for the future API repo (copy to .github/workflows/). Runs on every PR, forks included,
+# so it reads NO secrets: Postgres is a throwaway service container, not a Neon branch.
+name: pr
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env: { POSTGRES_PASSWORD: postgres } # throwaway container, not a secret
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - run: npm ci
+      - run: npm run db:migrate # every migration applies cleanly from empty
+      - run: npm test
+      # Spec rules (spec.md R1-R10).
+      - run: npx -y @stoplight/spectral-cli@6.17.1 lint -r spectral.yaml openapi.yaml --fail-severity error
+      # R14: a breaking change against the base branch fails the PR.
+      - run: git show "origin/$BASE_REF:openapi.yaml" > "$RUNNER_TEMP/base.yaml"
+        env: { BASE_REF: '${{ github.base_ref }}' }
+      - uses: oasdiff/oasdiff-action/breaking@3fe3c9d05cf99c7b9e85983096bba7cfada9d1d9 # v0.2.8
+        with:
+          base: ${{ runner.temp }}/base.yaml
+          revision: openapi.yaml
+          fail-on: ERR
