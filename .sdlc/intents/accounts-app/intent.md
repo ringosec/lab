@@ -1,53 +1,55 @@
 # Intent: one accounts app for every ringosec app
 
 **Status:** proposed · **Opened:** 2026-12-17 · **Owner:** `@ofri-peretz`
-**Depends on:** [workos](../workos/intent.md) (identity provider). That intent isn't written yet, so this one
-assumes WorkOS AuthKit. If the workos intent picks something else, only the provider calls in the spec change.
+**Builds on:** [workos](../workos/intent.md) (WorkOS AuthKit, GitHub-only sign-in in production, sealed
+session cookie, `canBuy`). This intent adds the one host every app signs in through, a safe `return_to`,
+the profile page and sign-out everywhere. It reuses the workos helpers, secrets and test users.
 
 ## What is wanted
 `accounts.ringosec.com` is the one place a person signs up, signs in and signs out of Ringo Security.
 Any ringosec app (ringosec.com, a future dashboard, the MCP connectors' web consent step) sends the user to
 `https://accounts.ringosec.com/signin?return_to=<url>`, and the user comes back to that URL signed in.
-One profile page shows their name (editable), their linked GitHub account and orgs, the plan of each org
-(Team or free) with a **Manage billing** button that opens the Stripe customer portal, their active sessions,
-and **Sign out**.
+One profile page shows their name (editable), their GitHub login and the orgs they administer here, the plan
+of each org (Team or free) with a **Manage billing** button that opens that org's Stripe customer portal,
+their active sessions, and **Sign out**.
 
 ## Why now
-Checkout already ties a subscription to a GitHub org (`metadata.github_org`), but nothing ties a *person* to
-that org. Without that, anyone can open the portal for any org through the emailed login link, and the
-dashboard and connectors have no way to know who is asking. WorkOS is being planned for identity right now
-(`workos-ringosec`), so the accounts app should be designed on top of it before each app builds its own sign-in.
+The workos intent adds sign-in for checkout on ringosec.com. The dashboard and the connectors will need the
+same sign-in next. If each app gets its own `/api/auth/*`, each gets its own cookie, its own redirect handling
+and its own sign-out. One host, planned before the first app builds sign-in, means one copy of each.
 
 ## Affected users and systems
 - Everyone who pays for or uses ringosec past the free public-repo scan.
-- New Cloudflare Worker `ringosec-accounts` on `accounts.ringosec.com`, built from the `ringosec/ringosec`
-  repo (the site's repo, so it reuses the site's interlace design-system components and build).
-- ringosec.com gets a **Sign in** / **Sign out** control in its header. Nothing else in it changes.
-- WorkOS AuthKit (identity, sessions). Stripe (unchanged: still the record of entitlement). GitHub (orgs).
+- The existing `ringosec` Worker gains the route `accounts.ringosec.com` and answers there with the accounts
+  routes. It is the same repo, build, design system and helpers. There is no second Worker.
+- ringosec.com gets a **Sign in** / **Sign out** control in its header. The pricing form posts checkout to
+  the accounts host, so checkout sees the one session cookie.
+- WorkOS AuthKit (users, sessions, orgs). Stripe (unchanged: still the record of entitlement). GitHub (sign-in).
 
 ## Constraints
-- **Highly simple.** No database: WorkOS holds the user and sessions, Stripe holds plans, GitHub holds orgs.
-  No new paid service. Packages before code; the interlace design system for the UI.
+- **Highly simple.** No database. Plain `fetch` and WebCrypto, as in the workos spec. Interlace design
+  system for the page.
 - **No open redirect.** `return_to` must parse as an absolute `https:` URL whose origin is on a fixed
   allowlist of ringosec origins. Anything else lands on the profile page.
 - **PKCE (S256) and `state` on every redirect** to the provider, checked on the way back.
-- **Cookies are `HttpOnly; Secure; SameSite=Lax`**, host-only (`__Host-` prefix), and encrypted.
+- **Cookies are `HttpOnly; Secure; SameSite=Lax`**, host-only (`__Host-` prefix), and sealed.
 - **Sign-out works from every app** and is covered by the check: after it, the app shows signed-out and the
-  provider session is revoked.
+  WorkOS session is revoked.
 - No email address of ours anywhere (none exists yet). Never the employer's name.
-- Creating the WorkOS account, its keys and the DNS record are Ofri's steps.
+- WorkOS setup, DNS and secrets are Ofri's steps (the workos QUEUE entry plus two accounts lines).
 
 ## Success criteria
 - One command drives sign-up → redirect back to ringosec.com → profile name edit → sign-out against WorkOS
   staging, using test users from `ringosec/test/fixtures.json`, and exits non-zero on any failure.
-- The same command proves each security must above by attacking it (bad `return_to`, wrong `state`,
-  missing `code_verifier`, cross-origin POST) and seeing it refused.
-- `ringosec/TESTING.md` lists the command, its environment and its secret.
+- The same command attacks each security rule above (bad `return_to`, wrong `state`, cross-origin POST, portal
+  for an org the user doesn't administer) and sees each one refused.
+- `ringosec/TESTING.md` lists the command, its environment and its secrets.
 
 ## Open questions
-- **Does the workos intent pick AuthKit?** Default: yes (third-parties.md already lists WorkOS as planned).
-- **How do test users sign up without an inbox?** Default: the check creates each run's user through the
-  WorkOS API with `email_verified: true` on a reserved `example.com` address, signs in through the real
-  hosted page, and deletes the user at the end. The hosted *sign-up* form is checked by hand once we have
-  an address.
-- **Which repo?** Default: `ringosec/ringosec` (one repo per family; reuses the site's DS and build).
+- **Does checkout move to the accounts host?** Default: yes. The pricing form posts to
+  `accounts.ringosec.com/api/checkout`. `checkout()` from the workos spec doesn't change, only its host.
+  The other option is a cookie shared across subdomains, which is rejected in the spec.
+- **How do test users sign up without an inbox?** Default: the workos spec's way. Staging has password
+  sign-in on, and users are created through the API with `email_verified: true` on `example.com`. Each run
+  creates one fresh user, which is its sign-up, and deletes it at the end.
+- **Which repo?** Default: `ringosec/ringosec` (one repo per family; reuses the site's design system and build).
