@@ -1,6 +1,6 @@
 # Design — the scanner as a GitHub Action
 
-Intent: [`intent.md`](./intent.md). **Status:** draft.
+Intent: [`intent.md`](./intent.md). **Status:** accepted by Ofri 2026-12-16.
 
 ---
 
