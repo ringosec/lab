@@ -74,3 +74,41 @@ and treat an opt-in allowlist call as a guard.
 **Go/no-go: No-go.** Strict precision is 0% (4.8% on the old bar) against the 50% target on n=21. Taint from
 tool args removes the noise but finds nothing exploitable in this sample, so "verdicts others can't produce"
 is not an edge. Drift history (2e) is still the remaining candidate.
+
+## Drift (started 2026-12-21)
+The last candidate edge: a public, registry-wide record of MCP tool definitions changing over time.
+Incumbents (Snyk mcp-scan, Cisco) pin tool hashes on the client, per install. Nobody publishes the history.
+
+What runs (`snapshot.mjs`, `.github/workflows/drift.yml`, Mondays 05:41 UTC):
+- The same 200 npm servers (seed 42, `data/sample-seed42.json`). Each week the npm `latest` of every one is
+  installed in a container (registry access, no credentials, `--ignore-scripts`), then started over stdio in a
+  second container with no network, no env, a read-only filesystem, no capabilities, 512 MB.
+- `initialize`, then `tools/list` (paginated). Name, description and inputSchema of every tool, plus a sha256
+  of the three (canonical JSON), go to `snapshots/<date>/tools.json`.
+- `snapshot.mjs --diff` against the previous week writes `snapshots/<date>/drift.json`: per server, the tools
+  added, removed and changed (and which field). Committed here, in public.
+- `test/drift-planted.mjs` (in `npm test` and in the workflow) plants a changed description, a changed schema,
+  a removed tool and an added tool into the newest snapshot and fails unless the diff reports exactly those.
+  Proven red against a diff that ignores descriptions.
+
+Baseline, 2026-12-21: **133 of 200 servers answered `tools/list`, 2,151 tools.** The other 67: 58 exit
+on start (stderr is not kept, so the cause per server is unknown; a missing API key or config in env, which the sandbox never gives, is the likely one), 5 failed to install, 2 timed out
+twice at 60 s, 1 rejected `initialize`, 1 has no bin or main. A rerun of 12 answering servers gave 0 drift events
+on the 6 that answered both times; the other 6 timed out on a machine at load 62 and answered alone in 15 s,
+hence one retry at 60 s. So coverage week to week is the 133 minus whatever is flaky that day, and drift is
+counted only on servers that answered both weeks.
+
+Already seen before the first diff: 59 of 200 servers had an npm `latest` newer than the version the registry
+listed when the sample was drawn. Versions move. Whether tool definitions move with them is what the next four
+weeks measure.
+
+**Definitions.** A *meaningful drift event* is one server, answering `tools/list` in two consecutive weekly
+snapshots, whose tools differ: one added or removed, or a description or inputSchema hash changed. A new
+version with identical tools is not an event, and neither is a server that answered one week and not the
+next (`unknown` in `drift.json`). One server counts once per week, however many tools changed.
+
+**Kill line: 5 or more meaningful drift events per month across the 200 servers, or drift is not an edge.**
+A month is the first four weekly diffs (to 2027-01-18). Below 5, there is too little change for a public
+history to be worth more than the client-side hash pinning the incumbents already ship. Reaching 5 is
+necessary, not sufficient: the events then have to be read for whether any is something a user would want
+to be warned about (a description that now instructs the model, a new write or network tool).
