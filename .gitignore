@@ -13,4 +13,7 @@ data/history/
 data/private/
 # reach benchmark: downloaded advisories and tarballs, and per-repo verdicts (also hidden from the labeller)
 data/reach/cache/
-data/reach/verdicts.json # This repo is public: the benchmark files name other people's repos beside their vulnerable dependencies. data/reach/repos.json data/reach/alerts.json
+data/reach/verdicts.json
+# This repo is public: the benchmark files name other people's repos beside their vulnerable dependencies.
+data/reach/repos.json
+data/reach/alerts.json
