@@ -36,3 +36,4 @@ Kinds, from PRINCIPLES.md rule 2: we complement the platforms and beat every sma
 | @types/node | ringosec | types | types only |
 | @types/react | ringosec | types | types only |
 | @types/react-dom | ringosec | types | types only |
+| oxc-parser | lab | utility | parses repo and package source for `scripts/reach.mjs`, which never executes it |

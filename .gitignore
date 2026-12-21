@@ -11,3 +11,6 @@ data/bench/pair-review*.json
 data/bench/malskill-findings.json
 data/history/
 data/private/
+# reach benchmark: downloaded advisories and tarballs, and per-repo verdicts (also hidden from the labeller)
+data/reach/cache/
+data/reach/verdicts.json
