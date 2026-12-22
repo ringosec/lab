@@ -1,0 +1,11 @@
+name: weekly fix dry run
+on:
+  push:
+    branches: [sandbox/weekly-fix]
+permissions: { contents: read }
+jobs:
+  fix:
+    permissions: { contents: write, pull-requests: write }
+    uses: ringosec/scan/.github/workflows/fix.yml@429cb6696c93aa87c1ae2746eb56eab8ebafc492
+    with:
+      dry-run: true
