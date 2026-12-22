@@ -6,13 +6,15 @@
 // labeller reads: no verdicts, in seeded random order, so labelling the first N is a fair sample)
 // and verdicts.json (kept apart from the labeller, and out of git: per-repo findings stay private).
 // Repos are shallow-cloned one at a time into a temp folder, only read, and deleted.
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { reach, split } from './reach.mjs';
+import { promisify } from 'node:util';
+import { split } from './reach.mjs';
 
+const REACH = new URL('./reach.mjs', import.meta.url).pathname;
 const DIR = new URL('../data/reach/', import.meta.url).pathname;
 const MIN_ALERTS = 5;
 const LANGUAGES = ['JavaScript', 'TypeScript'];
@@ -50,6 +52,24 @@ const git = (cwd, ...args) => execFileSync('git', ['-c', 'core.symlinks=false', 
   env: { ...process.env, GIT_LFS_SKIP_SMUDGE: '1', GIT_TERMINAL_PROMPT: '0' },
 }).toString().trim();
 
+/**
+ * reach() in a child process. Parsed packages and source stay in memory, and over twenty repos that ran
+ * out of heap; a child gives it all back, and one repo that dies is one skipped repo, not a lost run.
+ */
+export async function isolated(repo, { offline = false, heapMb = 4096 } = {}) {
+  const dir = mkdtempSync(join(tmpdir(), 'reach-out-'));
+  const out = join(dir, 'out.json');
+  try {
+    await promisify(execFile)(process.execPath, [`--max-old-space-size=${heapMb}`, REACH, repo, '--out', out, ...(offline ? ['--offline'] : [])], { maxBuffer: 2 ** 25, timeout: 1_800_000 });
+    return JSON.parse(readFileSync(out, 'utf8'));
+  } catch (e) {
+    const line = String(e.stderr ?? '').split('\n').find((l) => /^(\w*Error\b.*:|FATAL ERROR:)/.test(l));
+    throw new Error(line?.replace(/^\w*Error(?: \[\w+\])?: /, '') ?? `reach ran out of memory or was killed (${e.signal ?? e.code})`);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 /** Clone at `sha` (or the default branch head), run reach, delete the clone. */
 async function analyse(full, sha) {
   const dir = mkdtempSync(join(tmpdir(), 'reach-repo-'));
@@ -57,7 +77,7 @@ async function analyse(full, sha) {
     git(dir, 'init', '-q', '--template='); // empty template: the clone gets no hooks
     git(dir, 'fetch', '-q', '--depth', '1', '--no-tags', `https://github.com/${full}.git`, sha ?? 'HEAD');
     git(dir, 'checkout', '-q', 'FETCH_HEAD');
-    return { sha: git(dir, 'rev-parse', 'HEAD'), result: await reach(dir) };
+    return { sha: git(dir, 'rev-parse', 'HEAD'), result: await isolated(dir) };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -71,7 +91,7 @@ async function precount(full) {
   const dir = mkdtempSync(join(tmpdir(), 'reach-lock-'));
   try {
     writeFileSync(join(dir, 'package-lock.json'), await res.text());
-    const { verdicts } = await reach(dir);
+    const { verdicts } = await isolated(dir);
     return verdicts.length >= MIN_ALERTS ? { alerts: verdicts.length } : { skip: `${verdicts.length} advisories` };
   } finally {
     rmSync(dir, { recursive: true, force: true });
