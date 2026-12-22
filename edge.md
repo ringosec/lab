@@ -98,10 +98,6 @@ on the 6 that answered both times; the other 6 timed out on a machine at load 62
 hence one retry at 60 s. So coverage week to week is the 133 minus whatever is flaky that day, and drift is
 counted only on servers that answered both weeks.
 
-Already seen before the first diff: 59 of 200 servers had an npm `latest` newer than the version the registry
-listed when the sample was drawn. Versions move. Whether tool definitions move with them is what the next four
-weeks measure.
-
 **Definitions.** A *meaningful drift event* is one server, answering `tools/list` in two consecutive weekly
 snapshots, whose tools differ: one added or removed, or a description or inputSchema hash changed. A new
 version with identical tools is not an event, and neither is a server that answered one week and not the

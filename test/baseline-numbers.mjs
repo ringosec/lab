@@ -25,13 +25,4 @@ assert.deepEqual(
   [all.length - count('ok'), ...['exit', 'install-failed', 'timeout', 'init-error', 'no-entry'].map(count)],
   'not answering: total, exit, install failed, timeout, init error, no entry');
 
-// "59 of 200 had a newer npm version" does not fully reproduce. The snapshot has no `latest` for a
-// failed install: 58 differ from the sampled version, 5 are unknown. All three figures are pinned.
-const newer = sample.filter((s) => servers[s.pkg].version && servers[s.pkg].version !== s.version).length;
-const unknown = all.filter((s) => !s.version).length;
-assert.deepEqual(
-  [...published(/(\d+) of (\d+) servers had an npm `latest` newer/), newer, unknown],
-  [59, all.length, 58, 5], 'newer version: published, sampled, in data, unknown');
-
 console.log('baseline numbers match edge.md');
-console.log(`NOT VERIFIED: edge.md says 59 had a newer version; committed data shows ${newer}, with ${unknown} unknown`);
