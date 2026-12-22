@@ -286,6 +286,9 @@ export async function reach(repoDir, { cache = DEFAULT_CACHE, offline = false } 
         analysis = () => ({ known: false, why, symbols: new Set(listed), exports: new Set(listed) });
       }
       const memo = new Map();
+      // ponytail: each analysis holds parsed ASTs, so only the last few stay (alerts arrive grouped by
+      // package). Keeping all of them ran out of 4 GB of heap on a real repo.
+      if (analyses.size >= 4) analyses.delete(analyses.keys().next().value);
       analyses.set(id, (subpath, mode) => {
         const k = `${mode}:${subpath}`;
         if (!memo.has(k)) memo.set(k, { ...analysis(subpath, mode), symbolSource });
