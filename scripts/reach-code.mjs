@@ -60,11 +60,16 @@ function analyseFile(file, code, program) {
   const line = lineOf(code);
   const out = { file, imports: [], uses: [], dynamic: [], localDynamic: false, reexports: [], strings: [] };
   const bindings = new Map(); // local name -> [{spec, mode, path}]
+  // ponytail: no scope analysis, so `n = n.next; n = n.parent` collects every path combination (one real
+  // repo ran out of heap). A name keeps 64 values; past that its packages are reported as not followed.
+  const overflow = new Map();
   const bind = (name, values) => {
     const have = bindings.get(name) ?? [];
     let grew = false;
     for (const v of values) {
-      if (v.path.length < 8 && !have.some((h) => h.spec === v.spec && h.mode === v.mode && h.path.join() === v.path.join())) { have.push(v); grew = true; }
+      if (v.path.length >= 8 || have.some((h) => h.spec === v.spec && h.mode === v.mode && h.path.join() === v.path.join())) continue;
+      if (have.length >= 64) overflow.set(`${v.mode} ${v.spec}`, { spec: v.spec, mode: v.mode });
+      else { have.push(v); grew = true; }
     }
     if (have.length) bindings.set(name, have);
     return grew;
@@ -123,6 +128,8 @@ function analyseFile(file, code, program) {
       }
     }
   }
+
+  for (const v of overflow.values()) out.uses.push({ kind: 'overflow', ...v, path: [], line: 1 });
 
   const exported = new Set(); // expression nodes already accounted for as re-exports
   const exportValue = (name, node) => {
@@ -339,6 +346,7 @@ export function analyseRepo(root, known) {
         // A value re-exported through two modules of the repo is beyond what we follow.
         if (v.hops > 1) of(name).escapes.push({ ...at, why: 're-exported more than one level' });
         else if (u.kind === 'ref') of(name).refs.push({ ...at, path: v.path });
+        else if (u.kind === 'overflow') of(name).escapes.push({ ...at, why: 'one name holds too many values of this package to follow' });
         else if (u.kind === 'escape') of(name).escapes.push({ ...at, why: 'the module value is passed to code we do not follow' });
         else of(name).escapes.push({ ...at, why: 'dynamic member access' });
       }

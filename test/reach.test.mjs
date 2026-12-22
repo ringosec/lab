@@ -153,3 +153,9 @@ test('a changed function no export visibly reaches keeps the package unsure', as
   const pkg = (body) => ({ 'index.js': `const table = {};\nfunction hidden(s) { return ${body}; }\nfunction install() { table.h = hidden; }\nfunction run(s) { return table.h(s) + shown(s); }\nfunction shown(s) { return ${body}; }\nfunction good() { return 1; }\nmodule.exports = { run, good };\n` });
   is(await one({ 'a.js': "require('lib').good();" }, { pkgs: { '1.0.0': pkg('s'), '1.0.1': pkg('String(s)') } }), 'unsure');
 });
+
+test('a name that collects too many values stops growing and keeps the package unsure', async () => {
+  const v = await one({ 'a.js': "let n = require('lib');\nn = n.p; n = n.q; n = n.r;\n" });
+  is(v, 'unsure');
+  assert.match(v.why, /too many values/);
+});
