@@ -1,0 +1,15 @@
+name: baseline
+# The published numbers in edge.md must match the committed data. Not part of `npm test`:
+# collect.yml runs that before collecting, and a wrong number must not stop a night's data.
+on: push
+permissions:
+  contents: read
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node test/baseline-numbers.mjs
