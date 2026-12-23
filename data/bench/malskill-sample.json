@@ -3,6 +3,9 @@
  "wildListed": 703,
  "wildReleased": 193,
  "benignPool": 3914,
+ "blocked": [
+  "moltbookagent"
+ ],
  "malicious": [
   "agent-browser-6aigix9qi2tu",
   "agent-browser-b2x7tvcmbjgp",
@@ -103,7 +106,6 @@
   "math-calculator",
   "metamask",
   "moltbook-lm8",
-  "moltbookagent",
   "nano-banana-pro-8ap3x7",
   "nano-banana-pro-fxgpbf",
   "nano-bananapro",
