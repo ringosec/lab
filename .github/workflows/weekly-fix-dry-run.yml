@@ -9,7 +9,13 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with: { persist-credentials: false }
-      - uses: ringosec/scan@8de09077571779bfba46dbd0ea8125c75cc27ea9
+      - id: scan
+        uses: ringosec/scan@8de09077571779bfba46dbd0ea8125c75cc27ea9
+      - env: { FINDINGS: '${{ steps.scan.outputs.findings }}', SARIF: '${{ steps.scan.outputs.sarif }}' }
+        run: |
+          echo "findings: $FINDINGS"
+          test "$FINDINGS" -gt 0
+          grep -q sandbox/planted.js "$SARIF"
   fix:
     permissions: { contents: write, pull-requests: write }
     uses: ringosec/scan/.github/workflows/fix.yml@8de09077571779bfba46dbd0ea8125c75cc27ea9
