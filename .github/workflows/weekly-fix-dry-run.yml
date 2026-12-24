@@ -4,8 +4,14 @@ on:
     branches: [sandbox/weekly-fix]
 permissions: { contents: read }
 jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: { persist-credentials: false }
+      - uses: ringosec/scan@8de09077571779bfba46dbd0ea8125c75cc27ea9
   fix:
     permissions: { contents: write, pull-requests: write }
-    uses: ringosec/scan/.github/workflows/fix.yml@9f5bb7287feda3e8637b3e4a273ba00bbb4a40b8
+    uses: ringosec/scan/.github/workflows/fix.yml@8de09077571779bfba46dbd0ea8125c75cc27ea9
     with:
       dry-run: true
