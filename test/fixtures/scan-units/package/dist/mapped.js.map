@@ -1,0 +1,1 @@
+{"version":3,"sources":["../src/tool.ts","../node_modules/zod/index.js"],"sourcesContent":["export const tool = 1;\n","new Function(\"x\")\n"],"mappings":""}

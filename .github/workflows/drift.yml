@@ -1,0 +1,43 @@
+name: drift
+# Weekly runtime snapshot of tools/list for the 200-server sample (seed 42), and the drift against the
+# previous snapshot. Tool definitions are what any client sees, so snapshots and drift.json are committed
+# here in public: this is the public drift record (edge.md, "Drift"). Each server is installed with no
+# credentials and no install scripts, then run with no network, no env and a read-only filesystem.
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: drift
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # zizmor: ignore[artipacked] the commit step pushes with this token; no artifacts are uploaded
+          persist-credentials: true
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: docker pull node:24-bookworm-slim
+      - name: snapshot and diff
+        run: |
+          prev=$(ls -d snapshots/????-??-?? | sort | tail -1)
+          node snapshot.mjs --jobs 4
+          cur=$(ls -d snapshots/????-??-?? | sort | tail -1)
+          [ "$prev" = "$cur" ] && exit 0
+          node snapshot.mjs --diff "$prev/tools.json" "$cur/tools.json" > "$cur/drift.json"
+          node -e 'const d=require(process.argv[1]);console.log({from:d.from,to:d.to,compared:d.compared,events:d.events,lines:d.lines})' "$PWD/$cur/drift.json"
+      - run: node test/drift-planted.mjs
+      - name: commit
+        run: |
+          git add snapshots
+          git diff --cached --quiet && exit 0
+          git -c user.name='ringosec-drift[bot]' -c user.email='ringosec-drift@users.noreply.github.com' \
+            commit -q -m "data: drift snapshot $(date -u +%F)"
+          git pull -q --rebase && git push -q
