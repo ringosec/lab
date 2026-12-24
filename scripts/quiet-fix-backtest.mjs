@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { registryUrl } from '../npm-url.mjs';
 
 const [mode, work] = process.argv.slice(2);
 const IN = new URL('../data/bench/advisory-lag.json', import.meta.url).pathname;
@@ -52,7 +53,6 @@ async function getJson(url, opts) {
 }
 const semverCmp = (a, b) => { const p = (v) => v.split(/[-+]/)[0].split('.').map(Number); const x = p(a), y = p(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return (x[i] || 0) - (y[i] || 0); return 0; };
 const bumpOf = (prev, v) => { const x = prev.split('.').map(Number), y = v.split('-')[0].split('.').map(Number); return x[0] !== y[0] ? 'major' : x[1] !== y[1] ? 'minor' : 'patch'; };
-const encName = (n) => n.replace('/', '%2f');
 
 async function osvFixed(pkg) {
   const fixed = new Set(); let token;
@@ -125,7 +125,7 @@ async function collect() {
     idx++;
     if (seenPkgs.has(pkg) || idx % n !== k) continue;
     console.error('pkg', pkg);
-    const doc = await getJson(`https://registry.npmjs.org/${encName(pkg)}`);
+    const doc = await getJson(registryUrl(pkg));
     if (!doc) { skipped.push({ package: pkg, why: 'registry doc unavailable' }); continue; }
     const fixed = await osvFixed(pkg);
     if (!fixed) { skipped.push({ package: pkg, why: 'osv unavailable' }); continue; }

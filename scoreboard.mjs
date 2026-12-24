@@ -3,6 +3,7 @@
 // usage: node scoreboard.mjs [--no-write]
 import { readFileSync, readdirSync, appendFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { readIfExists } from './npm-url.mjs';
 
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8' }).trim();
 const json = (p) => JSON.parse(readFileSync(p, 'utf8'));
@@ -44,7 +45,8 @@ const row = {
 };
 
 const hist = 'data/scoreboard.jsonl';
-const last = existsSync(hist) ? JSON.parse(readFileSync(hist, 'utf8').trim().split('\n').at(-1)) : null;
+const rows = readIfExists(() => readFileSync(hist, 'utf8'));
+const last = rows ? JSON.parse(rows.trim().split('\n').at(-1)) : null;
 console.log(JSON.stringify(row, null, 2));
 if (last) console.log(`\nvs ${last.date}: npm ${last.npmWeekly} → ${row.npmWeekly}, servers ${last.data.servers} → ${row.data.servers}`);
 if (!process.argv.includes('--no-write')) appendFileSync(hist, JSON.stringify(row) + '\n');

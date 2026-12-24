@@ -3,9 +3,10 @@
 // installed, required or run.
 // Usage: node history.mjs [--date YYYY-MM-DD] [--limit N] [--dir data/history]
 //        node history.mjs --parse <file.tgz>      (print the tools found in one tarball)
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { gzipSync as gz } from 'node:zlib';
 import { DAY, load as loadDay } from './drift.mjs';
+import { readIfExists, registryUrl } from './npm-url.mjs';
 import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -187,7 +188,7 @@ async function listNpm() {
 
 // ---------- one server version ----------
 async function record(v) {
-  const meta = await getJson(`https://registry.npmjs.org/${v.pkg.replace('/', '%2f')}/${encodeURIComponent(v.version)}`);
+  const meta = await getJson(registryUrl(v.pkg, v.version));
   if (!meta?.dist?.tarball) return { ...v, extract: 'fetch-error', tarballSha256: null, integrityOk: null, tools: [] };
   const r = await fetch(meta.dist.tarball);
   if (!r.ok) throw new Error(`tarball ${r.status}`); // transient: not recorded, retried next run
@@ -223,7 +224,7 @@ async function main() {
   // ponytail: reads every day file to know what is recorded; add a seen-index when this gets slow
   const seen = new Set();
   for (const f of days) for (const k of Object.keys(loadDay(join(dir, f)).versions)) seen.add(k);
-  const today = existsSync(todayFile) ? loadDay(todayFile) : { versions: {} };
+  const today = readIfExists(() => loadDay(todayFile)) ?? { versions: {} };
   const prev = days.filter((f) => f.slice(0, 10) < date).at(-1);
   // While a backlog remains, walk the whole registry; after that only what changed since the last
   // run, overlapping one day so nothing published near midnight is missed (seen dedupes).
