@@ -1,0 +1,26 @@
+# Throwaway check: do apt-get and docker compose work from the weekly fix's test-command, and do containers outlive an attempt?
+name: try setup
+on:
+  push:
+    branches: [sandbox/try-setup]
+permissions: {}
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          mkdir scan app
+          curl -fsSL https://codeload.github.com/ringosec/scan/tar.gz/1d2d4d2a059b2ba4492bcb5ca0ebae924915926f | tar -xz --strip-components=1 -C scan
+          cd app
+          echo '{"name":"a","version":"1.0.0"}' > package.json
+          npm install --package-lock-only
+          printf 'services:\n  r:\n    image: redis:7-alpine\n    healthcheck:\n      test: redis-cli ping\n      interval: 1s\n' > compose.yml
+          node -e 'fs.writeFileSync("../plan.json", JSON.stringify({ upgrades: [], group: { "package.json": JSON.stringify({ name: "a", version: "1.0.0", description: "b" }) }, leaveOneOut: [] }))'
+          count='docker compose exec -T r redis-cli incr n | sed s/^/COUNT=/'
+          export PLAN_FILE=$PWD/../plan.json TARGET_PATH=. RINGOSEC_TRY_SECONDS=400
+          PLAN_SHA256=$(sha256sum "$PLAN_FILE" | cut -d' ' -f1); export PLAN_SHA256
+          echo "== up only"
+          TEST_COMMAND="sudo apt-get update && sudo apt-get install -y sl && test -x /usr/games/sl && docker compose up -d --wait && $count" bash ../scan/try/try.sh
+          echo "== down first"
+          TEST_COMMAND="docker compose down -v && docker compose up -d --wait && $count" bash ../scan/try/try.sh
