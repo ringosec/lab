@@ -65,6 +65,39 @@ test('a mention that is no trigger passes', () => {
   assert.equal(planted(`on: push\n${SECRET}      - if: github.event_name != 'pull_request'\n        run: echo hi\n`).status, 0);
 });
 
+const using = (line) => `${JOB}        env:\n          KEY: ${line}\n`;
+const CALL = 'jobs:\n  a:\n    uses: ./.github/workflows/b.yml\n';
+const passed = {
+  'single quotes': using("${{ secrets['KEY'] }}"),
+  'double quotes': using('${{ secrets["KEY"] }}'),
+  spaces: using("${{ secrets [ 'KEY' ] }}"),
+  'other case': using('${{ Secrets.KEY }}'),
+  'all of them': using('${{ toJSON(secrets) }}'),
+  'a # line inside a script': `${JOB}      - run: |\n          # \${{ secrets['KEY'] }}\n`,
+  inherit: `${CALL}    secrets: inherit\n`,
+  'inherit, quoted and spaced': `${CALL}    "secrets" :  'inherit' # all\n`,
+};
+for (const [form, job] of Object.entries(passed)) {
+  test(`a secret in a pull_request workflow is refused: ${form}`, () => {
+    const r = planted(`on: pull_request\n${job}`);
+    assert.equal(r.status, 1, r.stderr);
+    assert.match(r.stderr, /w\.yml: secrets in a PR-triggered workflow/);
+    assert.equal(planted(`on: push\n${job}`).status, 0);
+  });
+}
+
+test('the word secrets in a comment passes', () => {
+  assert.equal(planted(`# secrets: inherit is not used, and no secrets.\non: pull_request # no secrets\n${JOB}`).status, 0);
+});
+
+test('a paid model key is refused however it is written', () => {
+  for (const key of ['secrets.OPENAI_API_KEY', "secrets['OPENAI_API_KEY']", 'secrets[ "ANTHROPIC_API_KEY" ]']) {
+    const r = planted(`on: push\n${using(`\${{ ${key} }}`)}`);
+    assert.equal(r.status, 1, key);
+    assert.match(r.stderr, /w\.yml: paid model API key/);
+  }
+});
+
 test("today's workflows pass", () => {
   const r = check(root);
   assert.equal(r.status, 0, r.stderr);
