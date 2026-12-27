@@ -1,0 +1,13 @@
+# The workflow file as it is now: it lets the first job read the saved results.
+name: graph new caller
+on:
+  push:
+    branches: [sandbox/fix-graph]
+permissions: { contents: read }
+concurrency: { group: sandbox-fix-graph, cancel-in-progress: false }
+jobs:
+  fix:
+    permissions: { contents: write, pull-requests: write, actions: read }
+    uses: ringosec/scan/.github/workflows/fix.yml@2da93d37a9cb42298891a240cdbfefe58fbaea68
+    with:
+      dry-run: true
