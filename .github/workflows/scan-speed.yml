@@ -1,0 +1,38 @@
+name: scan speed
+# Sandbox branch only, never merged: times three ways to scan one public repo of ours. Prints counts, no findings.
+on:
+  push:
+    branches: [sandbox/scan-speed]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ofri-peretz/burgee
+          ref: 48a9be202394420c264d6a2671ef88fee6d4db9f # a change to 3 files, one parent
+          fetch-depth: 2
+          path: .speed/repo
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ringosec/scan
+          ref: 2452c0573576eb7060ed4fbf84b3458cc5e4750e
+          path: .speed/before
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ringosec/scan
+          ref: 71ab13ed21381bd98def3439cb7194486cdaaa8b
+          path: .speed/after
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node sandbox/scan-speed/measure.mjs .speed/repo .speed/before .speed/after 3
